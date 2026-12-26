@@ -15,7 +15,7 @@ window.addEventListener("error", function(e){
 }, true);
 window.addEventListener("unhandledrejection", function(e){ window.showErr("오류: " + (e.reason && e.reason.message || e.reason)); });
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>전 세계 실시간 라이브 & 추천 장소 영상 Map - 나눔N</title>
 <meta name="description" content="전 세계 지도 위에서 실시간 현장 라이브 스트리밍과 추천 장소를 공유하고 소통하는 오픈 플랫폼 나눔N입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -44,6 +44,7 @@ body { margin: 0; padding: 20px; background: #f1f5f9; font-family: "Pretendard V
 .search { display: flex; gap: 8px; }
 .search input, .modal input, .modal textarea { flex: 1; width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; outline: none; font-family: inherit; }
 .search input:focus, .modal input:focus, .modal textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+.search-hint { font-size: 11px; color: #64748b; font-weight: 600; line-height: 1.45; margin: -6px 2px 0; }
 .tab-group { display: flex; background: #e2e8f0; padding: 4px; border-radius: 12px; gap: 4px; }
 .tab-btn { flex: 1; padding: 8px 12px; font-size: 13px; font-weight: 700; border-radius: 8px; background: transparent; color: #64748b; border: 0; cursor: pointer; }
 .tab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
@@ -75,7 +76,24 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
 .help { font-size: 12px; color: #64748b; line-height: 1.55; margin-top: 8px; }
 .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #ffe4e6; color: #e11d48; margin-left: 4px; font-weight: 800; }
 .badge-purple { background: #f3e8ff; color: #7c3aed; }
-@media(max-width: 900px){ body { padding: 10px; } .container { padding: 16px; border-radius: 18px; } .main-layout { grid-template-columns: 1fr; } #map { height: 50vh; min-height: 320px; } .right-panel { height: auto; max-height: 580px; } }
+.item-info { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.item-meta { font-size: 11px; color: #2563eb; font-weight: 600; white-space: nowrap; }
+@media(max-width: 900px){
+  body { padding: 10px; }
+  .container { padding: 16px; border-radius: 18px; }
+  .hero-header { padding: 14px 16px; gap: 12px; }
+  .hero-header h1 { font-size: 19px; line-height: 1.3; }
+  .hero-header .sub { font-size: 13px; }
+  .hero-header > div:last-child { width: 100%; }
+  .hero-header button { padding: 8px 12px; font-size: 13px; }
+  .main-layout { grid-template-columns: 1fr; }
+  #map { height: 50vh; min-height: 320px; }
+  .toolbar { gap: 6px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .toolbar button { white-space: nowrap; flex-shrink: 0; padding: 7px 11px; font-size: 12px; }
+  .toolbar .status { white-space: nowrap; flex-shrink: 0; font-size: 12px; }
+  .search input { font-size: 14px; }
+  .right-panel { height: auto; max-height: 580px; }
+}
 </style>
 </head>
 <body>
@@ -84,7 +102,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
   <div class="hero-header">
     <div class="hero-title-group">
       <h1>전 세계 실시간 라이브 & 추천 장소 영상 Map</h1>
-      <div class="sub">서울부터 전 세계 주요 도시까지 실시간 라이브 스트리밍을 확인하세요.</div>
+      <div class="sub">서울부터 전 세계 주요 도시까지 실시간 라이브 스트리밍을 확인하세요. · 지도 800곳 표시, 검색 시 등록 2,000곳 전체 조회</div>
     </div>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
       <div id="userStatusBox" style="display: none;" class="user-status-badge">
@@ -103,7 +121,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       <div class="toolbar">
         <button class="btn-light" id="myLocationBtn">내 위치</button>
         <button class="btn-light" id="clearSearchBtn">검색 결과 지우기</button>
-        <button class="btn-danger" id="clearAllBtn">전체 삭제(관리자)</button>
+        <button class="btn-danger" id="clearAllBtn" style="display: none;">전체 삭제(관리자)</button>
         <button class="btn-light" id="togAttr">🏛️ 명소</button>
         <button class="btn-light" id="togHotel">🏨 호텔</button>
         <button class="btn-light" id="togFood">🍽️ 식당</button>
@@ -114,9 +132,10 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
 
     <div class="right-panel">
       <div class="search">
-        <input id="keyword" type="text" placeholder="장소 검색 (예: 서울, 도쿄, 뉴욕, 타임스퀘어)" autocomplete="off">
+        <input id="keyword" type="text" placeholder="장소 검색 (예: 이시가키, 서울, 도쿄, 뉴욕)" autocomplete="off">
         <button class="btn-primary" id="searchBtn">검색</button>
       </div>
+      <div class="search-hint" id="searchHint">지도에 표시되지 않은 등록 장소도 검색됩니다 · 등록 2,000곳 전체 조회</div>
 
       <div class="tab-group">
         <button class="tab-btn active" id="tabPlaces">등록 장소 <span id="count" class="badge">0</span></button>
@@ -150,7 +169,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 12px; color: #334155; line-height: 1.6; margin-bottom: 14px;">
       <h4 style="margin: 0 0 6px; color: #2563eb; font-size: 13px;">[공지] 서비스 이용 규칙 및 안내</h4>
       <ul style="padding-left: 18px; margin: 0 0 8px;">
-        <li>본 서비스는 로그인한 사용자만 장소 등록, 영상 요청, **답글 작성**이 가능합니다.</li>
+        <li>본 서비스는 로그인한 사용자만 장소 등록, 영상 요청, <b>답글 작성</b>이 가능합니다.</li>
         <li><b>법적 책임 안내:</b> 등록된 모든 게시글 및 링크에 대한 민·형사상 책임은 작성자 본인에게 있습니다.</li>
       </ul>
     </div>
@@ -158,7 +177,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       <label for="userNickname">닉네임</label>
       <input id="userNickname" type="text" placeholder="사용할 닉네임을 입력하세요">
       <label for="userContact">연락처 (이메일 또는 휴대폰 번호)</label>
-      <input id="userContact" type="text" placeholder="예: jeon0617@naver.com 또는 010-1234-5678">
+      <input id="userContact" type="text" placeholder="예: name@example.com 또는 010-1234-5678">
       <div style="margin-top: 16px; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 10px;">
         <label style="display: flex; align-items: flex-start; gap: 8px; margin: 0; cursor: pointer; font-size: 12px; color: #1e3a8a; font-weight: 600; line-height: 1.4;">
           <input type="checkbox" id="agreeCheckbox" style="margin-top: 2px; width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;">
@@ -671,8 +690,9 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     }
 
     updateAuthUI();
-    if (!isLoggedIn()) {
-      document.getElementById("signupModal").style.display = "flex";
+    if (new URLSearchParams(location.search).get("admin") === "1") {
+      const ca = document.getElementById("clearAllBtn");
+      if (ca) ca.style.display = "inline-flex";
     }
 
     if(db) {
@@ -687,6 +707,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     initPlaceLayers();
     if(map) map.on("popupclose", () => setParam("p", ""));
     openFromParam();
+    ensureSearchIndex(); // 전체 등록 장소 검색 인덱스(streams_index.json)를 미리 불러 둡니다
     const q0 = new URLSearchParams(location.search).get("q");
     if(q0){ $("keyword").value = q0; status(`"${q0}" 검색 중...`); $("searchBtn").click(); }
   });
@@ -697,6 +718,11 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
   let activeTab = "places";
   let currentFilter = "";
   let externalResultsCache = [];
+  let searchIndex = null;          // 전체 등록 장소 검색 인덱스(streams_index.json) — 불러오면 배열
+  let searchIndexPromise = null;
+  let searchIndexFailed = false;
+  const INDEX_URL = "./streams_index.json";
+  const INDEX_MAX_SHOW = 100;      // '검색된 등록 장소' 섹션에 표시할 최대 개수
 
   const $ = id => document.getElementById(id);
   const status = msg => { $("status").textContent = msg || ""; };
@@ -785,7 +811,6 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       updateAuthUI();
       renderList();
       status("로그아웃 되었습니다.");
-      openLoginModal();
     }
   });
 
@@ -856,7 +881,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
         const old = streams[key];
         if (ch.type === "removed") {
           mem.delete(key);
-          if (!memNew.has(key) && !memOld.has(key)) {          // 두 목록 어디에도 없을 때만 지도에서 뺍니다
+          if (!memNew.has(key) && !memOld.has(key) && !(old && old.indexed)) {          // 두 목록 어디에도 없을 때만 지도에서 뺍니다 (검색 인덱스로 연 항목은 유지)
             if (old && old.marker && map) cluster.removeLayer(old.marker);
             delete streams[key];
           }
@@ -869,12 +894,12 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       if(firstSync && ++parts >= 2){
         firstSync = false;
         Object.keys(streams).forEach(k => {
-          if(!memNew.has(k) && !memOld.has(k)){ if(streams[k].marker && map) cluster.removeLayer(streams[k].marker); delete streams[k]; }
+          if(!memNew.has(k) && !memOld.has(k) && !streams[k].indexed){ if(streams[k].marker && map) cluster.removeLayer(streams[k].marker); delete streams[k]; }
         });
       }
       scheduleRender();
       saveCache();
-      status(`등록 장소 ${Object.keys(streams).length}개 (최신 ${STREAM_LIMIT} + 오래된 ${OLDEST_LIMIT}) · 화면 준비 ${(t0 / 1000).toFixed(1)}초 + 서버 데이터 ${((performance.now() - t0) / 1000).toFixed(1)}초`);
+      status(`등록 장소 ${Object.keys(streams).length}개 표시 (최신 ${STREAM_LIMIT} + 오래된 ${OLDEST_LIMIT}) · 검색 시 등록 ${searchIndex ? searchIndex.length.toLocaleString() : "2,000"}곳 전체 조회 · 화면 준비 ${(t0 / 1000).toFixed(1)}초 + 서버 데이터 ${((performance.now() - t0) / 1000).toFixed(1)}초`);
     };
     const onErr = (error) => {
       console.error("Firestore Streams Error:", error);
@@ -1022,13 +1047,14 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     if(!s) return;
     selectedKey = key;
     const actionBtn = `<button class="btn-primary" onclick="openWebLink('${key}')">▶ 영상 보기</button>`;
+    const ownerBtns = isMine(s) ? `
+        <button class="btn-light" onclick="editStream('${key}')">✏️ 수정</button>
+        <button class="btn-gray" onclick="deleteStream('${key}')">삭제</button>` : "";
     const buttons = `
       <div style="font-weight:800;margin-bottom:6px;font-size:14px;color:#0f172a;">${escapeHtml(s.title)}<span style="font-size:11px;color:#2563eb;font-weight:600;"> · 조회수 ${s.views || 0}</span></div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
         ${actionBtn}
-        <button class="btn-light" onclick="copyLink()">🔗 링크 복사</button>
-        <button class="btn-light" onclick="editStream('${key}')">✏️ 수정</button>
-        <button class="btn-gray" onclick="deleteStream('${key}')">삭제</button>
+        <button class="btn-light" onclick="copyLink()">🔗 링크 복사</button>${ownerBtns}
       </div>`;
     L.popup().setLatLng([s.lat, s.lng]).setContent(buttons).openOn(map);
     setParam("p", key);
@@ -1169,6 +1195,10 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     const nq = norm(q);
     const sk = Object.keys(streams).find(k => norm(streams[k].title).includes(nq));
     if(sk){ map.setView([streams[sk].lat, streams[sk].lng], 12); showStreamPopup(sk); return; }
+    // 지도에 표시된 800곳에 없으면 전체 검색 인덱스(2,000곳)에서 찾아서 이동
+    let ik = indexMatches(q)[0];
+    if(!ik && !searchIndex && !searchIndexFailed){ await loadSearchIndex(); if(my !== searchSeq || q !== currentFilter) return; ik = indexMatches(q)[0]; }
+    if(ik){ focusIndexedStream(ik.k); return; }
     status(results === null ? "지도 검색에 실패했어요. 잠시 후 다시 시도해 주세요." : "찾는 장소가 없어요.");
   }
 
@@ -1286,7 +1316,10 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       geoResults = [];
       try { const u = new URL(location.href); currentFilter ? u.searchParams.set("q", currentFilter) : u.searchParams.delete("q"); history.replaceState(null, "", u); } catch(e) {}
       renderList();
-      if(currentFilter && map) await geocodeSearch(currentFilter);
+      if(currentFilter){
+        ensureSearchIndex();   // 전체 등록 장소 인덱스가 없으면 불러와서 다시 검색 (다 불러오면 renderList 재실행)
+        if(map) await geocodeSearch(currentFilter);
+      }
     });
 
     $("keyword").addEventListener("keyup", e => {
@@ -1388,6 +1421,88 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     showStreamPopup(key);
   };
 
+  // ===== 전체 등록 장소 검색 인덱스 (streams_index.json — 등록된 2,000곳) =====
+  // 지도에는 최신 500 + 오래된 300 = 800곳만 표시하지만, 검색은 등록된 2,000곳 전체에서 찾습니다.
+  // 인덱스 파일을 못 불러와도(실패해도) 기존 검색·재생은 그대로 동작합니다.
+  function loadSearchIndex(){
+    if(searchIndex) return Promise.resolve(searchIndex);
+    if(searchIndexPromise) return searchIndexPromise;
+    searchIndexPromise = fetch(INDEX_URL)
+      .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(j => {
+        const arr = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []);
+        searchIndex = arr.filter(x => x && x.k && x.t && isFinite(Number(x.la)) && isFinite(Number(x.ln))).map(x => ({
+          k: String(x.k), t: String(x.t), v: x.v || "", la: Number(x.la), ln: Number(x.ln), r: x.r || "", _nt: norm(x.t)
+        }));
+        searchIndexFailed = false;
+        return searchIndex;
+      })
+      .catch(e => { console.warn("전체 검색 인덱스 불러오기 실패(기존 검색은 그대로 동작):", e); searchIndexFailed = true; searchIndexPromise = null; return null; });
+    return searchIndexPromise;
+  }
+
+  function ensureSearchIndex(){
+    if(searchIndex) return Promise.resolve(searchIndex);
+    return loadSearchIndex().then(list => {
+      if(list){
+        const hint = $("searchHint");
+        if(hint) hint.textContent = `지도에 표시되지 않은 등록 장소도 검색됩니다 · 등록 ${list.length.toLocaleString()}곳 전체 조회`;
+        if(activeTab === "places" && currentFilter) renderList();
+      }
+      return list;
+    });
+  }
+
+  // 검색어에 맞는 전체 등록 장소 중 아직 streams(지도 표시 800곳)에 없는 항목
+  function indexMatches(q){
+    if(!searchIndex || !q) return [];
+    const nq = norm(q);
+    if(!nq) return [];
+    const samples = allSamples();
+    const out = [];
+    for(const x of searchIndex){
+      if(!x._nt.includes(nq)) continue;
+      if(streams[x.k]) continue;                                            // 이미 지도·목록에 있는 항목은 기존 '등록 장소' 목록에서 표시
+      const smp = samples[x.k];
+      if(smp && norm(smp.title + (smp.koTitle || "")).includes(nq)) continue;   // 내장 샘플로 이미 보여 주는 항목
+      out.push(x);
+    }
+    return out;
+  }
+
+  // 검색 결과에서 전체 인덱스 항목을 클릭했을 때: 지도에 마커를 올리고 팝업을 엽니다
+  window.focusIndexedStream = async function(key){
+    if(!searchIndex) await loadSearchIndex();
+    const item = (searchIndex || []).find(x => x.k === key);
+    if(!item) return;
+    if(!streams[key] && map){
+      // 인덱스 정보(t, v, la, ln, rawUrl)로 바로 지도에 표시 — Firestore 읽기 없이 재생 가능
+      addStreamToMap(key, {
+        title: item.t,
+        rawUrl: item.v ? "https://www.youtube.com/watch?v=" + item.v : "",
+        videoId: item.v || "",
+        lat: item.la, lng: item.ln, views: 0, owner: "", indexed: true
+      });
+    }
+    if(map) map.setView([item.la, item.ln], 14);
+    showStreamPopup(key);
+    // 최신 제목·조회수만 단건 조회(1건)로 보강 — 실패해도 인덱스 값으로 재생 가능
+    if(db && !item._fetched && streams[key] && streams[key].indexed){
+      item._fetched = true;
+      try {
+        const d = await getDoc(doc(db, "streams", key));
+        if(d.exists() && streams[key]){
+          const cur = streams[key];
+          const merged = { ...cur, ...d.data(), indexed: false };
+          streams[key] = merged;
+          if(cur.marker) cur.marker.setTooltipContent(`${escapeHtml(merged.title)} (조회수 ${merged.views || 0})`);
+          if(selectedKey === key) showStreamPopup(key);
+          scheduleRender();
+        }
+      } catch(e) { console.warn("장소 최신 정보 조회 실패(인덱스 값으로 표시):", e); }
+    }
+  };
+
   function searchExtras(){
     if(!currentFilter) return "";
     const q = norm(currentFilter);
@@ -1414,6 +1529,21 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       samples.slice(0, 80).forEach(([k, d]) => {
         out += `<div class="item" style="cursor:pointer;" onclick="focusSample('${k}')"><div class="item-info"><div class="item-title">📍 ${escapeHtml(d.title)}</div></div></div>`;
       });
+    }
+    // 전체 등록 장소 검색 인덱스(지도에 표시되지 않은 등록 장소 중 제목이 맞는 곳)
+    if(!searchIndex){
+      if(searchIndexPromise && !searchIndexFailed) out += head("전체 등록 장소 목록을 불러와 검색 중...");
+    } else {
+      const idx = indexMatches(currentFilter);
+      if(idx.length){
+        out += head(`검색된 등록 장소 ${idx.length}곳` + (idx.length > INDEX_MAX_SHOW ? ` (상위 ${INDEX_MAX_SHOW}곳 표시)` : ""));
+        idx.slice(0, INDEX_MAX_SHOW).forEach(x => {
+          out += `<div class="item" style="cursor:pointer;" onclick="focusIndexedStream('${escapeHtml(x.k)}')"><div class="item-info"><div class="item-title">📍 ${escapeHtml(x.t)}</div>${x.r ? `<span style="font-size:11px;color:#64748b;">${escapeHtml(x.r)}</span>` : ""}</div></div>`;
+        });
+        if(idx.length > INDEX_MAX_SHOW){
+          out += `<div style="font-size:11px;color:#64748b;padding:2px 2px 10px;line-height:1.5;">표시하지 못한 등록 장소가 ${idx.length - INDEX_MAX_SHOW}곳 더 있습니다. 검색어를 더 좁혀 보세요.</div>`;
+        }
+      }
     }
     return out;
   }
@@ -1445,25 +1575,34 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       if(html && keys.length) html += `<div style="font-size:12px;font-weight:800;color:#64748b;margin:12px 2px 8px;">등록 장소 ${keys.length}곳</div>`;
       keys.forEach(key => {
         const s = streams[key];
-        const viewText = `<span style="font-size:11px;color:#2563eb;font-weight:600;">${fmtDate(s) ? fmtDate(s) + " · " : ""}조회수 ${s.views || 0}</span>`;
+        const viewText = `<span class="item-meta">${fmtDate(s) ? fmtDate(s) + " · " : ""}조회수 ${s.views || 0}</span>`;
         html += `
           <div class="item" style="cursor:pointer;" onclick="map.setView([${s.lat}, ${s.lng}], 12); showStreamPopup('${key}');">
             <div class="item-info">
               <div class="item-title">📍 ${escapeHtml(s.title)}</div>
-              ${viewText}
-              ${isMine(s) ? `<button class="btn-light" style="padding:3px 8px;font-size:12px;" title="수정" onclick="event.stopPropagation(); editStream('${key}')">✏️</button>` : ""}
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                ${viewText}
+                ${isMine(s) ? `<button class="btn-light" style="padding:3px 8px;font-size:12px;" title="수정" onclick="event.stopPropagation(); editStream('${key}')">✏️</button>` : ""}
+              </div>
             </div>
           </div>`;
       });
 
       $("streamList").innerHTML = html;
     } else {
-      if(!requests.length){
-        $("streamList").innerHTML = `<div class="empty">등록된 영상 요청이 없습니다.</div>`;
+      let filteredReqs = requests;
+      if (currentFilter) {
+        const nq = norm(currentFilter);
+        filteredReqs = requests.filter(r => norm(r.place).includes(nq) || norm(r.content).includes(nq) || norm(r.nickname).includes(nq));
+      }
+      if(!filteredReqs.length){
+        $("streamList").innerHTML = currentFilter
+          ? `<div class="empty">"${escapeHtml(currentFilter)}" 관련 영상 요청이 없습니다.</div>`
+          : `<div class="empty">등록된 영상 요청이 없습니다.</div>`;
         return;
       }
       let html = "";
-      requests.forEach(r => {
+      filteredReqs.forEach(r => {
         let repliesHtml = "";
         if(r.replies && r.replies.length > 0) {
           r.replies.forEach(rep => {
@@ -1474,6 +1613,11 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
               </div>`;
           });
         }
+        const isMyReq = isLoggedIn() && r.nickname && r.nickname === myNick();
+        const reqOwnerBtns = isMyReq ? `
+              <button class="btn-light" style="padding:4px 8px; font-size:11px;" onclick="editRequest('${r.id}')">✏️ 수정</button>
+              <button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteRequest('${r.id}')">🗑️ 삭제</button>` : "";
+        const replyLabel = isLoggedIn() ? "답글 달기" : "답글 달기 (로그인 필요)";
 
         html += `
           <div class="item">
@@ -1483,10 +1627,8 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
             </div>
             <div style="font-size:12px;color:#334155;line-height:1.4;">${linkify(r.content)}</div>
             ${repliesHtml}
-            <div style="margin-top:6px; text-align:right; display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">
-              <button class="btn-light" style="padding:4px 8px; font-size:11px;" onclick="editRequest('${r.id}')">✏️ 수정</button>
-              <button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteRequest('${r.id}')">🗑️ 삭제</button>
-              <button class="btn-light" style="padding:4px 8px; font-size:11px;" onclick="addReply('${r.id}')">답글 달기 (로그인필요)</button>
+            <div style="margin-top:6px; text-align:right; display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">${reqOwnerBtns}
+              <button class="btn-light" style="padding:4px 8px; font-size:11px;" onclick="addReply('${r.id}')">${replyLabel}</button>
             </div>
           </div>`;
       });
