@@ -102,7 +102,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
   <div class="hero-header">
     <div class="hero-title-group">
       <h1>전 세계 실시간 라이브 & 추천 장소 영상 Map</h1>
-      <div class="sub">서울부터 전 세계 주요 도시까지 실시간 라이브 스트리밍을 확인하세요. · 지도 800곳 표시, 검색 시 등록 2,000곳 전체 조회</div>
+      <div class="sub">서울부터 전 세계 주요 도시까지 실시간 라이브 스트리밍을 확인하세요. · 지도 800곳 표시, 검색 시 등록 2,228곳 전체 조회</div>
     </div>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
       <div id="userStatusBox" style="display: none;" class="user-status-badge">
@@ -135,7 +135,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
         <input id="keyword" type="text" placeholder="장소 검색 (예: 이시가키, 서울, 도쿄, 뉴욕)" autocomplete="off">
         <button class="btn-primary" id="searchBtn">검색</button>
       </div>
-      <div class="search-hint" id="searchHint">지도에 표시되지 않은 등록 장소도 검색됩니다 · 등록 2,000곳 전체 조회</div>
+      <div class="search-hint" id="searchHint">지도에 표시되지 않은 등록 장소도 검색됩니다 · 등록 2,228곳 전체 조회</div>
 
       <div class="tab-group">
         <button class="tab-btn active" id="tabPlaces">등록 장소 <span id="count" class="badge">0</span></button>
@@ -899,7 +899,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       }
       scheduleRender();
       saveCache();
-      status(`등록 장소 ${Object.keys(streams).length}개 표시 (최신 ${STREAM_LIMIT} + 오래된 ${OLDEST_LIMIT}) · 검색 시 등록 ${searchIndex ? searchIndex.length.toLocaleString() : "2,000"}곳 전체 조회 · 화면 준비 ${(t0 / 1000).toFixed(1)}초 + 서버 데이터 ${((performance.now() - t0) / 1000).toFixed(1)}초`);
+      status(`등록 장소 ${Object.keys(streams).length}개 표시 (최신 ${STREAM_LIMIT} + 오래된 ${OLDEST_LIMIT}) · 검색 시 등록 ${searchIndex ? searchIndex.length.toLocaleString() : "2,228"}곳 전체 조회 · 화면 준비 ${(t0 / 1000).toFixed(1)}초 + 서버 데이터 ${((performance.now() - t0) / 1000).toFixed(1)}초`);
     };
     const onErr = (error) => {
       console.error("Firestore Streams Error:", error);
@@ -1195,7 +1195,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     const nq = norm(q);
     const sk = Object.keys(streams).find(k => norm(streams[k].title).includes(nq));
     if(sk){ map.setView([streams[sk].lat, streams[sk].lng], 12); showStreamPopup(sk); return; }
-    // 지도에 표시된 800곳에 없으면 전체 검색 인덱스(2,000곳)에서 찾아서 이동
+    // 지도에 표시된 800곳에 없으면 전체 검색 인덱스(2,228곳)에서 찾아서 이동
     let ik = indexMatches(q)[0];
     if(!ik && !searchIndex && !searchIndexFailed){ await loadSearchIndex(); if(my !== searchSeq || q !== currentFilter) return; ik = indexMatches(q)[0]; }
     if(ik){ focusIndexedStream(ik.k); return; }
@@ -1421,8 +1421,8 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     showStreamPopup(key);
   };
 
-  // ===== 전체 등록 장소 검색 인덱스 (streams_index.json — 등록된 2,000곳) =====
-  // 지도에는 최신 500 + 오래된 300 = 800곳만 표시하지만, 검색은 등록된 2,000곳 전체에서 찾습니다.
+  // ===== 전체 등록 장소 검색 인덱스 (streams_index.json — 등록된 2,228곳) =====
+  // 지도에는 최신 500 + 오래된 300 = 800곳만 표시하지만, 검색은 등록된 2,228곳(내가 예전에 올린 글 포함) 전체에서 찾습니다.
   // 인덱스 파일을 못 불러와도(실패해도) 기존 검색·재생은 그대로 동작합니다.
   function loadSearchIndex(){
     if(searchIndex) return Promise.resolve(searchIndex);
@@ -1432,7 +1432,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       .then(j => {
         const arr = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []);
         searchIndex = arr.filter(x => x && x.k && x.t && isFinite(Number(x.la)) && isFinite(Number(x.ln))).map(x => ({
-          k: String(x.k), t: String(x.t), v: x.v || "", la: Number(x.la), ln: Number(x.ln), r: x.r || "", _nt: norm(x.t)
+          k: String(x.k), t: String(x.t), v: x.v || "", u: x.u || "", la: Number(x.la), ln: Number(x.ln), r: x.r || "", _nt: norm(x.t + " " + (x.a || ""))
         }));
         searchIndexFailed = false;
         return searchIndex;
@@ -1447,7 +1447,9 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       if(list){
         const hint = $("searchHint");
         if(hint) hint.textContent = `지도에 표시되지 않은 등록 장소도 검색됩니다 · 등록 ${list.length.toLocaleString()}곳 전체 조회`;
-        if(activeTab === "places" && currentFilter) renderList();
+        const sub = document.querySelector(".hero-header .sub");
+        if(sub) sub.textContent = sub.textContent.replace(/등록 [\d,]+곳 전체 조회/, `등록 ${list.length.toLocaleString()}곳 전체 조회`);
+        renderList();   // 탭 배지(지도 표시 / 전체 검색)와 검색 결과 갱신
       }
       return list;
     });
@@ -1479,7 +1481,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       // 인덱스 정보(t, v, la, ln, rawUrl)로 바로 지도에 표시 — Firestore 읽기 없이 재생 가능
       addStreamToMap(key, {
         title: item.t,
-        rawUrl: item.v ? "https://www.youtube.com/watch?v=" + item.v : "",
+        rawUrl: item.u || (item.v ? "https://www.youtube.com/watch?v=" + item.v : ""),
         videoId: item.v || "",
         lat: item.la, lng: item.ln, views: 0, owner: "", indexed: true
       });
@@ -1555,7 +1557,11 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       keys = keys.filter(k => norm(streams[k].title + (streams[k].koTitle || "")).includes(norm(currentFilter)));
     }
 
-    $("count").textContent = Object.keys(streams).length;
+    const shownCount = Object.keys(streams).length;
+    // 검색 인덱스(streams_index.json)를 불러오면 "지도 표시 / 전체 검색" 숫자로 보여 줍니다 (예: 800 / 2,228)
+    $("count").textContent = (searchIndex && shownCount > 0)
+      ? `${shownCount} / ${searchIndex.length.toLocaleString()}`
+      : shownCount;
     $("reqCount").textContent = requests.length;
 
     if(activeTab === "places"){
