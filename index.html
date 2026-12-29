@@ -282,10 +282,12 @@ label.file-btn:active { transform: translateY(0); }
     </div>
     <video id="liveHostVideo" autoplay playsinline muted></video>
     <div id="liveHostStatus" style="font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;line-height:1.5;"></div>
-    <div class="actions" style="justify-content:space-between;flex-wrap:wrap;">
+    <div class="actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <button type="button" class="btn-light" id="liveSwitchCamBtn">🔄 카메라 전환</button>
+      <button type="button" class="btn-primary" id="liveHostShareBtn" style="flex:1 1 130px;">📤 생방 공유</button>
       <button type="button" class="btn-live" id="liveStopBtn">⏹ 생방 종료</button>
     </div>
+    <div id="liveHostShareHint" style="display:none;font-size:12px;font-weight:800;color:#16a34a;margin-top:8px;text-align:center;line-height:1.4;"></div>
   </div>
 </div>
 
@@ -1427,6 +1429,9 @@ label.file-btn:active { transform: translateY(0); }
   let hostStream = null;           // 카메라·마이크 로컬 스트림
   let hostToken = 0;               // 송출을 새로 시작/종료할 때마다 올려 늦게 끝난 준비 작업을 버림
   let hostStarting = false;
+  let hostShareKey = null;         // 📤 생방 공유 버튼이 쓸 방 key — openLiveHost를 시작하면 바로 채워집니다
+  let hostShareTitle = "";         // 공유 시 함께 보여 줄 생방송 제목
+  let hostShareHintTimer = null;   // #liveHostShareHint 문구를 잠시 보여 준 뒤 지우는 타이머
   let liveFacing = "environment";  // "environment"(후면) ↔ "user"(전면)
   const hostPeers = {};            // viewerId -> RTCPeerConnection
   const hostPeerCands = {};        // viewerId -> viewerCandidates 구독 해제 함수
@@ -1435,6 +1440,19 @@ label.file-btn:active { transform: translateY(0); }
   function setLiveHostStatus(msg, color){
     const el = $("liveHostStatus");
     if(el){ el.textContent = msg || ""; el.style.color = color || "#2563eb"; }
+  }
+
+  // 송출 모달 안(버튼 바로 아래)에 공유 결과를 잠시 보여 줍니다 — 모달 뒤의 status 토스트는 가려지기 때문입니다
+  function flashHostShare(msg, color){
+    const modal = $("liveHostModal");
+    if(!modal || modal.style.display !== "flex") return;
+    const el = $("liveHostShareHint");
+    if(!el) return;
+    el.textContent = msg || "";
+    el.style.color = color || "#16a34a";
+    el.style.display = msg ? "block" : "none";
+    clearTimeout(hostShareHintTimer);
+    if(msg) hostShareHintTimer = setTimeout(() => { el.textContent = ""; el.style.display = "none"; }, 2800);
   }
 
   function updateHostViewerCount(){
@@ -1545,6 +1563,11 @@ label.file-btn:active { transform: translateY(0); }
     const stream = hostStream;
     hostStream = null;
     hostKey = null;
+    hostShareKey = null;
+    hostShareTitle = "";
+    clearTimeout(hostShareHintTimer);
+    const shareHint = $("liveHostShareHint");
+    if(shareHint){ shareHint.textContent = ""; shareHint.style.display = "none"; }
     if(stream){ try { stream.getTracks().forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){} }
     const v = $("liveHostVideo");
     if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} }
@@ -1564,6 +1587,10 @@ label.file-btn:active { transform: translateY(0); }
     hostStarting = true;
     liveFacing = "environment";
     $("liveHostTitle").textContent = title;
+    hostShareKey = key;
+    hostShareTitle = title;
+    const shareHintStart = $("liveHostShareHint");
+    if(shareHintStart){ shareHintStart.textContent = ""; shareHintStart.style.display = "none"; }
     updateHostViewerCount();
     setLiveHostStatus("카메라와 마이크를 준비하는 중... 권한 허용 창이 뜨면 허용을 눌러 주세요.", "#2563eb");
     const v = $("liveHostVideo"); if(v) v.srcObject = null;
@@ -1665,6 +1692,10 @@ label.file-btn:active { transform: translateY(0); }
   if($("liveStopBtn")) $("liveStopBtn").addEventListener("click", () => { stopLiveHost(); });
   if($("liveHostClose")) $("liveHostClose").addEventListener("click", () => { stopLiveHost(); });
   if($("liveSwitchCamBtn")) $("liveSwitchCamBtn").addEventListener("click", switchLiveCamera);
+  if($("liveHostShareBtn")) $("liveHostShareBtn").addEventListener("click", function(){
+    if(!hostKey || !hostShareKey){ flashHostShare("카메라 연결이 끝나면 공유할 수 있어요. 잠시만 기다려 주세요.", "#d97706"); return; }
+    shareLiveRoom(hostKey, hostShareTitle, this);
+  });
   window.addEventListener("pagehide", () => { if(hostKey) stopLiveHost(); });   // 탭을 닫거나 앱을 벗어나면 방송 종료
 
   window.startRegister = function(key, lat, lng){
@@ -1875,9 +1906,9 @@ label.file-btn:active { transform: translateY(0); }
     $("playerHelp").textContent = help || "";
     const actions = $("playerActions");
     actions.innerHTML = "";
-    [...buttons, ["닫기", "btn-gray", () => closeModal("playerModal")]].forEach(([label, cls, fn]) => {
+    [...buttons, ["닫기", "btn-gray", () => closeModal("playerModal")]].forEach(([label, cls, fn, id]) => {
       const b = document.createElement("button");
-      b.className = cls; b.textContent = label; b.addEventListener("click", fn);
+      b.className = cls; b.textContent = label; if(id) b.id = id; b.addEventListener("click", fn);
       actions.appendChild(b);
     });
     renderAffiliateSlot(title);   // 제휴 링크 버튼(유튜브·직접 업로드 영상·사진·생방송 모두 이 모달을 씀)
@@ -2164,7 +2195,8 @@ label.file-btn:active { transform: translateY(0); }
        <video id="liveViewerVideo" autoplay playsinline muted controls style="width:100%;max-height:70vh;border-radius:12px;background:#000;"></video>
        <div id="liveViewerStatus" class="help" style="margin-top:8px;font-weight:700;color:#2563eb;">연결 중...</div>`,
       "",
-      [["🔊 소리 켜기", "btn-light", toggleLiveViewerSound]]);
+      [["🔊 소리 켜기", "btn-light", toggleLiveViewerSound],
+       ["📤 공유", "btn-light", () => shareLiveRoom(key, title, $("liveViewerShareBtn")), "liveViewerShareBtn"]]);
     liveSoundBtn = $("playerActions") ? $("playerActions").querySelector("button") : null;
     const lv = {
       key,
@@ -2238,6 +2270,7 @@ label.file-btn:active { transform: translateY(0); }
       $("playerBody").innerHTML = "";
       const slot = $("affiliateSlot");
       if(slot){ slot.innerHTML = ""; slot.style.display = "none"; }
+      setParam("live", "");   // ?p=<key>&live=1 로 바로 연 생방송을 닫으면 주소에서 live 파라미터를 정리합니다
     }
   }
   document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
@@ -2372,16 +2405,81 @@ label.file-btn:active { transform: translateY(0); }
     else prompt("아래 주소를 복사하세요", location.href);
   };
 
+  // 📤 생방송 공유: ?p=<key>&live=1 주소로 보내면 받은 사람이 지도에서 그 방을 찾아 시청 모달을 바로 엽니다
+  const liveShareUrl = (key) => { const u = new URL(location.origin + location.pathname); u.searchParams.set("p", key); u.searchParams.set("live", "1"); return u.toString(); };
+  const isLiveShareItem = s => Boolean(s && (s.mediaType === "live" || /^live:\/\//i.test(String(s.rawUrl || ""))));
+
+  function flashShareDone(btn, msg){
+    if(btn){
+      if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = "✓ 링크 복사됨";
+      clearTimeout(btn._shareTimer);
+      btn._shareTimer = setTimeout(() => { if(btn.dataset.label) btn.textContent = btn.dataset.label; }, 2200);
+    }
+    status(msg);
+    flashHostShare(msg);
+  }
+
+  function shareLiveRoom(key, title, btn){
+    if(!key) return Promise.resolve();
+    const url = liveShareUrl(key);
+    const shareTitle = (title || "현장 생방송") + " · 나눔N 생방송";
+    const copied = () => flashShareDone(btn, "✓ 생방송 링크를 복사했어요. 다른 사람에게 붙여넣어 보내 보세요.");
+    const copyFallback = () => {
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, () => prompt("아래 생방송 주소를 복사하세요", url));
+      else prompt("아래 생방송 주소를 복사하세요", url);
+    };
+    if(navigator.share){
+      try {
+        return Promise.resolve(navigator.share({ title: shareTitle, text: shareTitle, url })).then(
+          () => flashShareDone(btn, "✓ 생방송 링크를 공유했어요."),
+          err => {
+            if(err && err.name === "AbortError") return;   // 사용자가 공유 시트를 닫았을 때는 조용히 넘어갑니다
+            copyFallback();                                  // 그 밖의 공유 실패는 클립보드 복사로 폴백
+          }
+        );
+      } catch(e) { /* navigator.share가 동기적으로 실패하면 클립보드 복사로 폴백 */ }
+    }
+    copyFallback();
+    return Promise.resolve();
+  }
+  window.shareLiveRoom = shareLiveRoom;
+
   async function openFromParam(){
     const p = pendingP;
     if(!p || !map) return;
     pendingP = null;
+    const wantsLive = new URLSearchParams(location.search).get("live") === "1";
     const pi = PLACE_LIST.findIndex(x => coordKey(x[3], x[4]) === p);
-    if(pi >= 0){ focusPlace(pi); return; }
+    if(pi >= 0 && !wantsLive){ focusPlace(pi); return; }
     if(!streams[p] && db){
       try { const d = await getDoc(doc(db, "streams", p)); if(d.exists()) addStreamToMap(p, d.data()); } catch(e) {}
     }
-    if(streams[p]){ map.setView([streams[p].lat, streams[p].lng], 14); showStreamPopup(p); }
+    if(!streams[p] && wantsLive){
+      // Firestore 단건 조회가 안 될 때(한도 초과 등)만 정적 검색 인덱스에서 같은 key 하나를 찾아 지도에 올립니다 — 컬렉션 전체 스캔 없음
+      try {
+        const list = await loadSearchIndex();
+        const item = (list || []).find(x => x.k === p);
+        if(item) addStreamToMap(p, {
+          title: item.t,
+          rawUrl: item.u || (item.v ? "https://www.youtube.com/watch?v=" + item.v : ""),
+          videoId: item.v || "",
+          lat: item.la, lng: item.ln, views: 0, owner: "", indexed: true
+        });
+      } catch(e) {}
+    }
+    if(streams[p]){
+      map.setView([streams[p].lat, streams[p].lng], 14);
+      if(wantsLive){
+        if(isLiveShareItem(streams[p])) openWebLink(p);   // ?p=<key>&live=1 → 생방송 시청 모달 자동 열기
+        else { showStreamPopup(p); setParam("live", ""); status("이 장소는 생방송이 아니라 일반 영상이에요."); }
+      } else {
+        showStreamPopup(p);
+      }
+    } else if(wantsLive){
+      setParam("live", "");
+      status("생방송을 찾지 못했어요. 이미 종료됐거나 주소가 잘못됐어요.");
+    }
   }
 
   window.focusPlace = function(i){
