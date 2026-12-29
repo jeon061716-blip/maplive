@@ -79,6 +79,12 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
 .badge-purple { background: #f3e8ff; color: #7c3aed; }
 .item-info { display: flex; flex-direction: column; gap: 4px; width: 100%; }
 .item-meta { font-size: 11px; color: #2563eb; font-weight: 600; overflow-wrap: anywhere; }
+label.file-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: all 0.2s ease; background: #fff; border: 1px solid #cbd5e1; color: #334155; user-select: none; -webkit-user-select: none; }
+label.file-btn:hover { transform: translateY(-2px); }
+label.file-btn:active { transform: translateY(0); }
+#inPageCamModal { z-index: 10000; }
+#inPageCamModal .modal-card { width: min(640px, 100%); }
+#inPageCamVideo { width: 100%; max-height: 60vh; background: #000; border-radius: 14px; display: block; object-fit: contain; }
 @media(max-width: 900px){
   body { padding: 8px; }
   .container { padding: 12px; border-radius: 16px; width: 100%; max-width: 100%; }
@@ -205,10 +211,10 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     <label for="title">장소 / 현장 이름</label>
     <input id="title" type="text" placeholder="예: 뉴욕 타임스퀘어 라이브">
     <label>현장 영상·사진 바로 올리기</label>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <button type="button" class="btn-light" id="camVideoBtn">🎥 영상 찍기</button>
       <button type="button" class="btn-light" id="camPhotoBtn">📷 사진 찍기</button>
-      <button type="button" class="btn-light" id="galleryBtn">📁 앨범 선택</button>
+      <label for="galleryInput" id="galleryBtn" class="file-btn">📁 앨범 선택</label>
       <input type="file" id="camVideoInput" accept="video/*" capture="environment" style="display:none">
       <input type="file" id="camPhotoInput" accept="image/*" capture="environment" style="display:none">
       <input type="file" id="galleryInput" accept="image/*,video/*" style="display:none">
@@ -221,6 +227,31 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     <div class="actions">
       <button class="btn-gray" data-close="broadcastModal">취소</button>
       <button class="btn-live" id="saveBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 브라우저 안 카메라 촬영 모달 (카메라 앱을 다녀오지 않아 안드로이드에서 사진이 사라지지 않도록) -->
+<div id="inPageCamModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head"><span id="inPageCamTitle">📷 사진 찍기</span><span class="close" id="inPageCamClose">×</span></div>
+    <div style="position:relative;">
+      <video id="inPageCamVideo" autoplay playsinline muted></video>
+      <div id="inPageCamTimer" style="display:none;position:absolute;top:10px;left:10px;background:rgba(220,38,38,.9);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;">⏺ 30초</div>
+    </div>
+    <div id="inPageCamStatus" style="font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;"></div>
+    <div id="inPageCamControls" style="display:none;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" class="btn-live" id="inPageCamShotBtn" style="flex:1;min-width:120px;">📸 촬영</button>
+      <button type="button" class="btn-live" id="inPageCamRecBtn" style="display:none;flex:1;min-width:120px;">⏺ 녹화 시작</button>
+      <button type="button" class="btn-gray" id="inPageCamCancelBtn">취소</button>
+    </div>
+    <div id="inPageCamFallback" style="display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px;">
+      <div id="inPageCamFallbackMsg" class="help" style="margin-top:0;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+        <label for="camPhotoInput" id="inPageCamFallbackPhoto" class="file-btn">📷 기본 카메라 앱으로 열기</label>
+        <label for="camVideoInput" id="inPageCamFallbackVideo" class="file-btn" style="display:none;">🎥 기본 카메라 앱으로 열기</label>
+        <button type="button" class="btn-gray" id="inPageCamFallbackCancel">취소</button>
+      </div>
     </div>
   </div>
 </div>
@@ -732,6 +763,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     if(map) map.on("popupclose", () => setParam("p", ""));
     openFromParam();
     ensureSearchIndex(); // 전체 등록 장소 검색 인덱스(streams_index.json)를 미리 불러 둡니다
+    restoreRegDraft();   // 안드로이드가 카메라 사용 중 탭을 재시작했으면 작성 중이던 등록 모달을 다시 엽니다
     const q0 = new URLSearchParams(location.search).get("q");
     if(q0){ $("keyword").value = q0; status(`"${q0}" 검색 중...`); $("searchBtn").click(); }
   });
@@ -984,6 +1016,22 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     return String(url).replace("/upload/", "/upload/" + param + "/");
   }
 
+  function showUploadPreview(url, type){
+    const isVideo = type === "video";
+    const st = $("uploadStatus"), pv = $("uploadPreview");
+    if(st){
+      st.style.display = "block";
+      st.style.color = "#16a34a";
+      st.textContent = (isVideo ? "🎥 영상" : "📷 사진") + " 업로드 완료! 아래 저장 버튼을 눌러 등록하세요.";
+    }
+    if(pv){
+      pv.style.display = "block";
+      pv.innerHTML = isVideo
+        ? '<video controls playsinline muted preload="metadata" style="width:100%;max-height:180px;border-radius:10px;background:#000;" src="' + escapeHtml(url) + '"></video>'
+        : '<img style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0f172a;" src="' + escapeHtml(url) + '" alt="">';
+    }
+  }
+
   function uploadToCloudinary(file, type){
     if(uploading){ alert("업로드가 끝날 때까지 잠시 기다려 주세요."); return; }
     const isVideo = type === "video";
@@ -1022,12 +1070,8 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
         const url = cloudinaryOptimized(res.secure_url, type);
         pendingMediaType = type;
         $("url").value = url;
-        st.style.color = "#16a34a";
-        st.textContent = (isVideo ? "🎥 영상" : "📷 사진") + " 업로드 완료! 아래 저장 버튼을 눌러 등록하세요.";
-        pv.style.display = "block";
-        pv.innerHTML = isVideo
-          ? '<video controls playsinline muted preload="metadata" style="width:100%;max-height:180px;border-radius:10px;background:#000;" src="' + escapeHtml(url) + '"></video>'
-          : '<img style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0f172a;" src="' + escapeHtml(url) + '" alt="">';
+        showUploadPreview(url, type);
+        saveRegDraft();   // 업로드가 끝난 주소까지 임시 저장해야 탭이 새로고침돼도 복구됩니다
       } else {
         st.style.color = "#dc2626";
         st.textContent = "업로드 실패: " + ((res && res.error && res.error.message) || ("HTTP " + xhr.status));
@@ -1048,15 +1092,287 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
       uploadToCloudinary(file, type);
     });
   }
-  if($("camVideoBtn")) $("camVideoBtn").addEventListener("click", () => $("camVideoInput").click());
-  if($("camPhotoBtn")) $("camPhotoBtn").addEventListener("click", () => $("camPhotoInput").click());
-  if($("galleryBtn")) $("galleryBtn").addEventListener("click", () => $("galleryInput").click());
+  // ===== 등록 모달 임시 상태 복구 (sessionStorage) — 안드로이드가 카메라 사용 중 탭을 재시작해도 사라지지 않게 =====
+  const REG_DRAFT_KEY = "nanumn_reg_draft";
+  const REG_DRAFT_TTL = 15 * 60 * 1000;   // 15분 안의 임시 저장만 복구
+
+  function saveRegDraft(){
+    try {
+      if(!selectedKey) return;
+      const bm = $("broadcastModal");
+      if(!bm || bm.style.display === "none") return;   // 모달이 닫혀 있으면 남기지 않습니다(업로드 중 취소한 경우 등)
+      sessionStorage.setItem(REG_DRAFT_KEY, JSON.stringify({
+        key: selectedKey,
+        lat: window.tempLat,
+        lng: window.tempLng,
+        title: $("title") ? $("title").value : "",
+        url: $("url") ? $("url").value : "",
+        ts: Date.now()
+      }));
+    } catch(e) {}
+  }
+
+  function clearRegDraft(){
+    try { sessionStorage.removeItem(REG_DRAFT_KEY); } catch(e) {}
+  }
+
+  function restoreRegDraft(){
+    let d = null;
+    try {
+      const raw = sessionStorage.getItem(REG_DRAFT_KEY);
+      if(raw) d = JSON.parse(raw);
+    } catch(e) {}
+    if(!d) return;
+    if(!d.key || !d.ts || Date.now() - d.ts > REG_DRAFT_TTL){ clearRegDraft(); return; }
+    selectedKey = d.key;
+    window.tempLat = d.lat;
+    window.tempLng = d.lng;
+    resetUploadUI();
+    $("title").value = d.title || "";
+    $("url").value = d.url || "";
+    if(d.url){
+      const isVideoUrl = /\/video\/upload\//.test(d.url) || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(d.url);
+      const isImageUrl = /\/image\/upload\//.test(d.url) || /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(d.url);
+      if(isVideoUrl || isImageUrl){
+        pendingMediaType = isVideoUrl ? "video" : "image";
+        showUploadPreview(d.url, pendingMediaType);
+      }
+    }
+    $("broadcastModal").style.display = "flex";
+    if(map) map.closePopup();
+    status("작성 중이던 등록 내용을 복구했어요.");
+    saveRegDraft();   // 다시 열었으니 시간을 새로 갱신
+  }
+
+  // ===== 브라우저 안 카메라(사진·영상) — 카메라 앱으로 화면을 떠나지 않아 안드로이드에서 사진이 사라지지 않습니다 =====
+  const INCAM_MAX_SEC = 30;
+  let inCamToken = 0;          // 모달을 새로 열 때마다 올려서 늦게 도착한 getUserMedia 결과를 버립니다
+  let inCamStream = null;
+  let inCamRecorder = null;
+  let inCamChunks = [];
+  let inCamRecording = false;
+  let inCamDiscard = false;
+  let inCamTimerId = null;
+
+  function inCamStatus(msg, color){
+    const el = $("inPageCamStatus");
+    if(el){ el.textContent = msg || ""; el.style.color = color || "#2563eb"; }
+  }
+
+  function clearInCamTimer(){
+    if(inCamTimerId){ clearInterval(inCamTimerId); inCamTimerId = null; }
+  }
+
+  function stopInCamStream(){
+    if(inCamStream){
+      try { inCamStream.getTracks().forEach(t => { try { t.stop(); } catch(e) {} }); } catch(e) {}
+      inCamStream = null;
+    }
+    const v = $("inPageCamVideo");
+    if(v){ try { v.pause(); } catch(e) {} try { v.srcObject = null; } catch(e) {} }
+  }
+
+  function inCamShowFallback(msg){
+    clearInCamTimer();
+    stopInCamStream();
+    const v = $("inPageCamVideo"); if(v) v.style.display = "none";
+    const ctr = $("inPageCamControls"); if(ctr) ctr.style.display = "none";
+    const tm = $("inPageCamTimer"); if(tm) tm.style.display = "none";
+    const msgEl = $("inPageCamFallbackMsg"); if(msgEl) msgEl.textContent = msg || "";
+    const fb = $("inPageCamFallback"); if(fb) fb.style.display = "block";
+    inCamStatus("");
+    saveRegDraft();
+  }
+
+  function closeInPageCam(){
+    inCamToken++;
+    clearInCamTimer();
+    const rec = inCamRecorder;
+    inCamRecorder = null;
+    inCamRecording = false;
+    if(rec && rec.state !== "inactive"){
+      inCamDiscard = true;     // 취소로 닫을 때는 녹화분을 올리지 않습니다
+      try { rec.stop(); } catch(e) {}
+    }
+    stopInCamStream();
+    inCamChunks = [];
+    const modal = $("inPageCamModal"); if(modal) modal.style.display = "none";
+    const v = $("inPageCamVideo"); if(v) v.style.display = "block";
+    const ctr = $("inPageCamControls"); if(ctr) ctr.style.display = "none";
+    const fb = $("inPageCamFallback"); if(fb) fb.style.display = "none";
+    const tm = $("inPageCamTimer"); if(tm) tm.style.display = "none";
+    inCamStatus("");
+  }
+
+  async function openInPageCam(mode){
+    if(uploading){ alert("업로드가 끝날 때까지 잠시 기다려 주세요."); return; }
+    const isVideo = mode === "video";
+    const modal = $("inPageCamModal");
+    if(!modal) return;
+    saveRegDraft();
+    inCamDiscard = false;
+    $("inPageCamTitle").textContent = isVideo ? "🎥 영상 찍기" : "📷 사진 찍기";
+    const shotBtn = $("inPageCamShotBtn"), recBtn = $("inPageCamRecBtn");
+    if(shotBtn) shotBtn.style.display = isVideo ? "none" : "inline-flex";
+    if(recBtn){ recBtn.style.display = isVideo ? "inline-flex" : "none"; recBtn.textContent = "⏺ 녹화 시작"; }
+    const fbPhoto = $("inPageCamFallbackPhoto"), fbVideo = $("inPageCamFallbackVideo");
+    if(fbPhoto) fbPhoto.style.display = isVideo ? "none" : "inline-flex";
+    if(fbVideo) fbVideo.style.display = isVideo ? "inline-flex" : "none";
+    const v = $("inPageCamVideo"); if(v) v.style.display = "block";
+    const ctr = $("inPageCamControls"); if(ctr) ctr.style.display = "none";
+    const fb = $("inPageCamFallback"); if(fb) fb.style.display = "none";
+    const tm = $("inPageCamTimer"); if(tm) tm.style.display = "none";
+    modal.style.display = "flex";
+    inCamStatus("후면 카메라를 준비하는 중...");
+
+    const token = ++inCamToken;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      inCamShowFallback("이 브라우저에서는 화면 안 카메라를 쓸 수 없어요. 아래 버튼으로 기본 카메라 앱을 열어 주세요.");
+      return;
+    }
+    if(isVideo && typeof MediaRecorder === "undefined"){
+      inCamShowFallback("이 브라우저에서는 화면 안 영상 녹화를 지원하지 않아요. 아래 버튼으로 기본 카메라 앱을 열어 주세요.");
+      return;
+    }
+
+    const videoConstraints = { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+    try {
+      let stream = null;
+      if(isVideo){
+        try { stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: true }); }
+        catch(e1){ stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false }); }
+      } else {
+        stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+      }
+      if(token !== inCamToken){   // 기다리는 사이 모달이 닫혔으면 스트림을 바로 끕니다
+        try { stream.getTracks().forEach(t => t.stop()); } catch(e) {}
+        return;
+      }
+      inCamStream = stream;
+      v.srcObject = stream;
+      try { await v.play(); } catch(e) {}
+      if(ctr) ctr.style.display = "flex";
+      inCamStatus(isVideo ? "⏺ 녹화 시작을 누르면 최대 30초까지 녹화돼요." : "📸 촬영 버튼을 누르면 사진이 바로 등록 화면으로 올라갑니다.");
+    } catch(err){
+      if(token !== inCamToken) return;
+      const nm = err && err.name;
+      let msg = "카메라를 열지 못했어요.";
+      if(nm === "NotAllowedError" || nm === "SecurityError") msg = "카메라 권한이 거부됐어요. 브라우저의 사이트 설정에서 카메라를 허용하거나, 아래 버튼으로 기본 카메라 앱을 열어 주세요.";
+      else if(nm === "NotFoundError" || nm === "OverconstrainedError") msg = "사용할 수 있는 카메라를 찾지 못했어요. 아래 버튼으로 기본 카메라 앱을 열어 주세요.";
+      else if(nm === "NotReadableError") msg = "카메라가 다른 앱에서 쓰이고 있어요. 다른 앱을 닫고 다시 시도하거나 기본 카메라 앱을 열어 주세요.";
+      else msg += " 아래 버튼으로 기본 카메라 앱을 열어 주세요.";
+      inCamShowFallback(msg);
+    }
+  }
+
+  function captureInPagePhoto(){
+    const v = $("inPageCamVideo");
+    if(!v || !v.videoWidth || !v.videoHeight){ inCamStatus("카메라 화면이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.", "#dc2626"); return; }
+    if(uploading){ alert("업로드가 끝날 때까지 잠시 기다려 주세요."); return; }
+    const MAX_SIDE = 1600;
+    const scale = Math.min(1, MAX_SIDE / Math.max(v.videoWidth, v.videoHeight));
+    const w = Math.round(v.videoWidth * scale), h = Math.round(v.videoHeight * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    try { canvas.getContext("2d").drawImage(v, 0, 0, w, h); }
+    catch(e){ inCamStatus("사진을 만들지 못했어요: " + (e && e.message || e), "#dc2626"); return; }
+    canvas.toBlob(blob => {
+      if(!blob){ inCamStatus("사진을 만들지 못했어요. 다시 시도해 주세요.", "#dc2626"); return; }
+      closeInPageCam();   // 카메라 스트림을 바로 끄고
+      const file = new File([blob], "photo_" + Date.now() + ".jpg", { type: "image/jpeg" });
+      uploadToCloudinary(file, "image");   // 등록 모달에서 바로 업로드
+    }, "image/jpeg", 0.85);
+  }
+
+  function pickVideoMime(){
+    const cands = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm;codecs=vp9,opus", "video/webm"];
+    for(const c of cands){
+      try { if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) return c; } catch(e) {}
+    }
+    return "";
+  }
+
+  function startInPageRecording(){
+    if(!inCamStream || inCamRecording) return;
+    const mime = pickVideoMime();
+    let rec;
+    try { rec = mime ? new MediaRecorder(inCamStream, { mimeType: mime }) : new MediaRecorder(inCamStream); }
+    catch(e){
+      try { rec = new MediaRecorder(inCamStream); }   // 고른 코덱으로 실패하면 기본 설정으로 한 번 더
+      catch(e2){ inCamStatus("녹화를 시작하지 못했어요: " + (e2 && e2.message || e2), "#dc2626"); return; }
+    }
+
+    inCamChunks = [];
+    inCamDiscard = false;
+    inCamRecorder = rec;
+    const fallbackMime = mime || "video/webm";
+
+    rec.ondataavailable = e => { if(e.data && e.data.size) inCamChunks.push(e.data); };
+    rec.onerror = e => { inCamStatus("녹화 오류: " + (e && e.error && e.error.message || e), "#dc2626"); };
+    rec.onstop = () => {
+      clearInCamTimer();
+      const discard = inCamDiscard;
+      inCamDiscard = false;
+      inCamRecording = false;
+      if(inCamRecorder === rec) inCamRecorder = null;
+      const rb = $("inPageCamRecBtn"); if(rb) rb.textContent = "⏺ 녹화 시작";
+      const tm = $("inPageCamTimer"); if(tm) tm.style.display = "none";
+      if(discard){ inCamChunks = []; return; }     // 취소로 닫은 경우
+      stopInCamStream();
+      const modal = $("inPageCamModal"); if(modal) modal.style.display = "none";
+      const blobType = String(rec.mimeType || fallbackMime).split(";")[0] || "video/webm";
+      const blob = new Blob(inCamChunks, { type: blobType });
+      inCamChunks = [];
+      if(!blob.size){ alert("녹화된 영상이 비어 있어요. 다시 시도해 주세요."); return; }
+      const ext = /mp4/i.test(blobType) ? "mp4" : "webm";
+      const file = new File([blob], "video_" + Date.now() + "." + ext, { type: blobType });
+      uploadToCloudinary(file, "video");
+    };
+
+    try { rec.start(1000); }
+    catch(e){ inCamRecorder = null; inCamStatus("녹화를 시작하지 못했어요: " + (e && e.message || e), "#dc2626"); return; }
+
+    inCamRecording = true;
+    const startedAt = Date.now();
+    const rb = $("inPageCamRecBtn"); if(rb) rb.textContent = "⏹ 정지";
+    const tm = $("inPageCamTimer"); if(tm){ tm.style.display = "block"; tm.textContent = "⏺ " + INCAM_MAX_SEC + "초"; }
+    inCamStatus("녹화 중... " + INCAM_MAX_SEC + "초가 지나면 자동으로 멈춥니다.", "#dc2626");
+    clearInCamTimer();
+    inCamTimerId = setInterval(() => {
+      if(!inCamRecording) return;
+      const elapsed = (Date.now() - startedAt) / 1000;
+      const remain = Math.max(0, Math.ceil(INCAM_MAX_SEC - elapsed));
+      if(tm) tm.textContent = "⏺ " + remain + "초";
+      if(elapsed >= INCAM_MAX_SEC) stopInPageRecording();
+    }, 250);
+  }
+
+  function stopInPageRecording(){
+    const rec = inCamRecorder;
+    inCamRecording = false;
+    clearInCamTimer();
+    if(rec && rec.state !== "inactive"){ try { rec.stop(); } catch(e) {} }
+  }
+
+  if($("camVideoBtn")) $("camVideoBtn").addEventListener("click", () => openInPageCam("video"));
+  if($("camPhotoBtn")) $("camPhotoBtn").addEventListener("click", () => openInPageCam("image"));
+  // 📁 앨범 선택은 <label for="galleryInput"> 로 바꿔 브라우저 기본 동작으로 파일 창을 엽니다
   if($("camVideoInput")) handleMediaInput($("camVideoInput"), "video");
   if($("camPhotoInput")) handleMediaInput($("camPhotoInput"), "image");
   if($("galleryInput")) handleMediaInput($("galleryInput"), "");
+  if($("inPageCamClose")) $("inPageCamClose").addEventListener("click", closeInPageCam);
+  if($("inPageCamCancelBtn")) $("inPageCamCancelBtn").addEventListener("click", closeInPageCam);
+  if($("inPageCamFallbackCancel")) $("inPageCamFallbackCancel").addEventListener("click", closeInPageCam);
+  if($("inPageCamShotBtn")) $("inPageCamShotBtn").addEventListener("click", captureInPagePhoto);
+  if($("inPageCamRecBtn")) $("inPageCamRecBtn").addEventListener("click", () => { if(inCamRecording) stopInPageRecording(); else startInPageRecording(); });
+  ["inPageCamFallbackPhoto", "inPageCamFallbackVideo"].forEach(id => {
+    if($(id)) $(id).addEventListener("click", () => closeInPageCam());   // 기본 카메라 앱으로 넘기기 전에 모달·스트림 정리
+  });
+  if($("title")) $("title").addEventListener("input", saveRegDraft);
   if($("url")) $("url").addEventListener("input", () => {
     // 주소를 직접 고치면 업로드로 정해 둔 미디어 종류는 다시 판별하게 둡니다
     if(!uploading) pendingMediaType = "";
+    saveRegDraft();
   });
 
   window.startRegister = function(key, lat, lng){
@@ -1067,6 +1383,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     $("url").value = "";
     resetUploadUI();
     $("broadcastModal").style.display = "flex";
+    saveRegDraft();   // 안드로이드에서 탭이 재시작돼도 남도록 임시 저장
     if(map) map.closePopup();
   };
 
@@ -1406,7 +1723,14 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
     try { await deleteDoc(doc(db, "streams", key)); if(map) map.closePopup(); status("삭제되었습니다."); } catch(e) { alert("삭제 실패: " + e.message); }
   };
 
-  function closeModal(id){ $(id).style.display = "none"; if(id === "playerModal") $("playerBody").innerHTML = ""; }
+  function closeModal(id){
+    if(id === "broadcastModal"){
+      closeInPageCam();   // 브라우저 안 카메라가 열려 있으면 스트림을 정리합니다
+      clearRegDraft();    // 취소·저장 완료 시 임시 드래프트를 지웁니다
+    }
+    $(id).style.display = "none";
+    if(id === "playerModal") $("playerBody").innerHTML = "";
+  }
   document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
 
   // 답글 달기 기능 (로그인 검증 추가 완료)
