@@ -803,6 +803,13 @@ label.file-btn:active { transform: translateY(0); }
     initSearchAndTabs();
     initPlaceLayers();
     if(map) map.on("popupclose", () => setParam("p", ""));
+    // 지도 이동·확대가 끝나면(디바운스 180ms) 현재 화면 안 영상 목록을 다시 그립니다 (zoomend도 moveend에 포함)
+    if(map && typeof map.on === "function"){
+      map.on("moveend", () => {
+        clearTimeout(boundsMoveTimer);
+        boundsMoveTimer = setTimeout(() => { boundsMoveTimer = null; handleMapMoveEnd(); }, BOUNDS_DEBOUNCE_MS);
+      });
+    }
     openFromParam();
     ensureSearchIndex(); // 전체 등록 장소 검색 인덱스(streams_index.json)를 미리 불러 둡니다
     restoreRegDraft();   // 안드로이드가 카메라 사용 중 탭을 재시작했으면 작성 중이던 등록 모달을 다시 엽니다
@@ -820,7 +827,11 @@ label.file-btn:active { transform: translateY(0); }
   let searchIndexPromise = null;
   let searchIndexFailed = false;
   const INDEX_URL = "./streams_index.json";
-  const INDEX_MAX_SHOW = 100;      // '검색된 등록 장소' 섹션에 표시할 최대 개수
+  const INDEX_MAX_SHOW = 100;      // '검색된 등록 장소' 섹션/지도 화면 안 목록에 표시할 최대 개수
+  const BOUNDS_MIN_ZOOM = 5;       // 이 줌 이상으로 확대하면 '현재 지도 화면 안' 영상만 목록에 표시합니다
+  const BOUNDS_DEBOUNCE_MS = 180;  // moveend 후 목록 갱신까지 기다리는 시간
+  let boundsMoveTimer = null;
+  let lastBoundsKeysSig = "__all__";   // 마지막 목록 렌더 상태(지도 경계 필터 결과 키 목록 / 비-경계 모드)
 
   const $ = id => document.getElementById(id);
   const status = msg => { $("status").textContent = msg || ""; };
@@ -1522,31 +1533,93 @@ label.file-btn:active { transform: translateY(0); }
     }
   }
 
+  // 안드로이드·삼성 브라우저는 한 번에 카메라 1개만 열 수 있어, 새 카메라를 열기 전에 기존 카메라를 먼저 끕니다
   async function switchLiveCamera(){
     if(!hostStream || !hostKey) return;
+    const token = hostToken;
     const next = liveFacing === "environment" ? "user" : "environment";
     const btn = $("liveSwitchCamBtn");
     if(btn) btn.disabled = true;
     setLiveHostStatus("카메라를 전환하는 중...", "#2563eb");
-    try {
-      const ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: next }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
-      const newTrack = ns.getVideoTracks()[0];
-      if(!newTrack) throw new Error("새 카메라를 찾지 못했어요");
-      const oldTrack = hostStream.getVideoTracks()[0];
-      const token = hostToken;
+    const v = $("liveHostVideo");
+    const W = 1280, H = 720;
+    const oldTrack = hostStream.getVideoTracks()[0] || null;
+    let oldDeviceId = "";
+    try { oldDeviceId = (oldTrack && oldTrack.getSettings && oldTrack.getSettings().deviceId) || ""; } catch(e) {}
+    const openCam = async (constraints) => {
+      const ns = await navigator.mediaDevices.getUserMedia(constraints);
+      const t = ns.getVideoTracks()[0];
+      if(!t){ try { ns.getTracks().forEach(x => x.stop()); } catch(e){} throw new Error("새 카메라를 찾지 못했어요"); }
+      return t;
+    };
+    // 영상 트랙을 hostStream·모든 시청자에게 교체하고 미리보기를 다시 붙입니다
+    const applyTrack = async (track) => {
+      try { if(oldTrack && hostStream.getVideoTracks().indexOf(oldTrack) >= 0) hostStream.removeTrack(oldTrack); } catch(e){}
+      hostStream.addTrack(track);
+      if(v){
+        v.srcObject = hostStream;
+        try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){}
+        v.style.transform = liveFacing === "user" ? "scaleX(-1)" : "none";
+      }
       await Promise.all(Object.keys(hostPeers).map(async id => {
         const pc = hostPeers[id];
         if(!pc) return;
-        const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
-        if(sender) await sender.replaceTrack(newTrack);   // 보내던 영상 트랙만 새 카메라로 교체
+        try {
+          const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+          if(sender) await sender.replaceTrack(track);   // 보내던 영상 트랙만 새 카메라로 교체
+        } catch(e) { console.warn("영상 트랙 교체 실패:", e); }
       }));
-      if(token !== hostToken){ try { newTrack.stop(); } catch(e){} return; }
-      if(oldTrack){ hostStream.removeTrack(oldTrack); try { oldTrack.stop(); } catch(e){} }
-      hostStream.addTrack(newTrack);
-      liveFacing = next;
-      const v = $("liveHostVideo");
-      if(v){ v.srcObject = hostStream; try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
-      setLiveHostStatus("🔴 생방 송출 중 · " + (next === "user" ? "전면" : "후면") + " 카메라로 전환했어요.", "#dc2626");
+    };
+    try {
+      // 0) 전환 전에 기존 카메라를 먼저 정지하고 안드로이드 하드웨어가 풀리길 잠깐 기다립니다
+      if(oldTrack){ try { oldTrack.stop(); } catch(e){} }
+      await new Promise(r => setTimeout(r, 150));
+      if(token !== hostToken) return;   // 그 사이 송출이 끝났으면 더 진행하지 않음
+
+      let newTrack = null, lastErr = null;
+      // ① 반대 방향(facingMode exact)
+      try { newTrack = await openCam({ video: { facingMode: { exact: next }, width: { ideal: W }, height: { ideal: H } }, audio: false }); }
+      catch(e1){ lastErr = e1; }
+      if(token !== hostToken){ if(newTrack){ try { newTrack.stop(); } catch(e){} } return; }
+      // ② enumerateDevices()로 현재와 다른 deviceId 카메라 선택
+      if(!newTrack && navigator.mediaDevices.enumerateDevices){
+        try {
+          const devs = await navigator.mediaDevices.enumerateDevices();
+          const others = (devs || []).filter(d => d && d.kind === "videoinput" && d.deviceId && d.deviceId !== oldDeviceId);
+          for(const target of others){
+            if(token !== hostToken) return;
+            try {
+              newTrack = await openCam({ video: { deviceId: { exact: target.deviceId }, width: { ideal: W }, height: { ideal: H } }, audio: false });
+              break;
+            } catch(e2){ lastErr = e2; }
+          }
+        } catch(e) { lastErr = lastErr || e; }
+      }
+      // ③ facingMode ideal 폴백
+      if(!newTrack){
+        try { newTrack = await openCam({ video: { facingMode: { ideal: next }, width: { ideal: W }, height: { ideal: H } }, audio: false }); }
+        catch(e3){ lastErr = e3; }
+      }
+      if(token !== hostToken){ if(newTrack){ try { newTrack.stop(); } catch(e){} } return; }
+
+      if(newTrack){
+        liveFacing = next;
+        await applyTrack(newTrack);
+        setLiveHostStatus(liveFacing === "user" ? "전면 카메라로 전환됐어요." : "후면 카메라로 전환됐어요.", "#16a34a");
+        return;
+      }
+
+      // 모든 시도 실패 → 원래 방향(liveFacing)으로 다시 열어 검은 화면으로 죽지 않게 복구
+      let back = null;
+      try { back = await openCam({ video: { facingMode: { ideal: liveFacing }, width: { ideal: W }, height: { ideal: H } }, audio: false }); }
+      catch(e4){ back = null; }
+      if(token !== hostToken){ if(back){ try { back.stop(); } catch(e){} } return; }
+      if(back){
+        await applyTrack(back);
+        setLiveHostStatus("카메라를 전환하지 못해 원래 " + (liveFacing === "user" ? "전면" : "후면") + " 카메라로 돌아왔어요. (" + liveMediaErrorMsg(lastErr) + ")", "#d97706");
+      } else {
+        setLiveHostStatus("카메라 전환 실패: " + liveMediaErrorMsg(lastErr), "#dc2626");
+      }
     } catch(e) {
       setLiveHostStatus("카메라 전환 실패: " + liveMediaErrorMsg(e), "#dc2626");
     } finally {
@@ -1570,7 +1643,7 @@ label.file-btn:active { transform: translateY(0); }
     if(shareHint){ shareHint.textContent = ""; shareHint.style.display = "none"; }
     if(stream){ try { stream.getTracks().forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){} }
     const v = $("liveHostVideo");
-    if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} }
+    if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} try { v.style.transform = ""; } catch(e){} }
     updateHostViewerCount();
     const modal = $("liveHostModal");
     if(modal) modal.style.display = "none";
@@ -1620,7 +1693,7 @@ label.file-btn:active { transform: translateY(0); }
     hostStarting = false;
     hostStream = stream;
     hostKey = key;
-    if(v){ v.srcObject = stream; try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
+    if(v){ v.srcObject = stream; try { v.style.transform = liveFacing === "user" ? "scaleX(-1)" : "none"; } catch(e){} try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
     setLiveHostStatus("생방송 방을 여는 중...", "#2563eb");
 
     const owner = localStorage.getItem("userNickname") || "";
@@ -2665,9 +2738,7 @@ label.file-btn:active { transform: translateY(0); }
       const idx = indexMatches(currentFilter);
       if(idx.length){
         out += head(`검색된 등록 장소 ${idx.length}곳` + (idx.length > INDEX_MAX_SHOW ? ` (상위 ${INDEX_MAX_SHOW}곳 표시)` : ""));
-        idx.slice(0, INDEX_MAX_SHOW).forEach(x => {
-          out += `<div class="item" style="cursor:pointer;" onclick="focusIndexedStream('${escapeHtml(x.k)}')"><div class="item-info"><div class="item-title">📍 ${escapeHtml(x.t)}</div>${x.r ? `<span style="font-size:11px;color:#64748b;">${escapeHtml(x.r)}</span>` : ""}</div></div>`;
-        });
+        idx.slice(0, INDEX_MAX_SHOW).forEach(x => { out += indexedItemHtml(x); });
         if(idx.length > INDEX_MAX_SHOW){
           out += `<div style="font-size:11px;color:#64748b;padding:2px 2px 10px;line-height:1.5;">표시하지 못한 등록 장소가 ${idx.length - INDEX_MAX_SHOW}곳 더 있습니다. 검색어를 더 좁혀 보세요.</div>`;
         }
@@ -2676,7 +2747,79 @@ label.file-btn:active { transform: translateY(0); }
     return out;
   }
 
+  // ===== 지도 확대 시 '현재 지도 화면 안' 영상만 목록에 표시 =====
+  // activeTab==='places' · 검색어 없음 · 줌 5 이상일 때만 동작합니다. 추가 Firestore 읽기 없이
+  // streams(지도에 로드된 800곳) + searchIndex(streams_index.json 전체)를 좌표 키(k)로 합쳐 씁니다.
+  function mapBoundsActive(){
+    if(!map || activeTab !== "places" || currentFilter) return false;
+    if(typeof map.getZoom !== "function" || typeof map.getBounds !== "function") return false;
+    return map.getZoom() >= BOUNDS_MIN_ZOOM;
+  }
+
+  function collectBoundsItems(){
+    if(!map || typeof map.getBounds !== "function") return [];
+    const bounds = map.getBounds();
+    const center = (typeof map.getCenter === "function") ? map.getCenter() : null;
+    const seen = new Set();
+    const items = [];
+    const add = (key, lat, lng, stream, idx) => {
+      if(!isFinite(lat) || !isFinite(lng)) return;
+      if(!bounds.contains([lat, lng])) return;
+      if(seen.has(key)) return;
+      seen.add(key);
+      items.push({ key, lat, lng, stream: stream || null, idx: idx || null, _d: 0 });
+    };
+    for(const key of Object.keys(streams)){
+      const s = streams[key];
+      add(key, Number(s.lat), Number(s.lng), s, null);
+    }
+    for(const x of (searchIndex || [])){
+      if(seen.has(x.k)) continue;
+      add(x.k, x.la, x.ln, streams[x.k] || null, x);
+    }
+    if(center){
+      // 지도 중심에서 가까운 순 (확대 탐색에 직관적) · 거리가 같으면 streams 항목 우선
+      const kx = Math.cos(center.lat * Math.PI / 180);
+      items.forEach(it => { const dy = it.lat - center.lat, dx = (it.lng - center.lng) * kx; it._d = dy * dy + dx * dx; });
+      items.sort((a, b) => (a._d - b._d) || ((a.stream ? 0 : 1) - (b.stream ? 0 : 1)));
+    }
+    return items;
+  }
+
+  function streamItemHtml(key){
+    const s = streams[key];
+    const viewText = `<span class="item-meta">${fmtDate(s) ? fmtDate(s) + " · " : ""}조회수 ${s.views || 0}</span>`;
+    return `
+          <div class="item" style="cursor:pointer;" onclick="map.setView([${s.lat}, ${s.lng}], 12); showStreamPopup('${key}');">
+            <div class="item-info">
+              <div class="item-title">📍 ${escapeHtml(s.title)}${liveTagHtml(s)}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                ${viewText}
+                ${isMine(s) ? `<button class="btn-light" style="padding:3px 8px;font-size:12px;" title="수정" onclick="event.stopPropagation(); editStream('${key}')">✏️</button>` : ""}
+              </div>
+            </div>
+          </div>`;
+  }
+
+  function indexedItemHtml(x){
+    return `<div class="item" style="cursor:pointer;" onclick="focusIndexedStream('${escapeHtml(x.k)}')"><div class="item-info"><div class="item-title">📍 ${escapeHtml(x.t)}</div>${x.r ? `<span style="font-size:11px;color:#64748b;">${escapeHtml(x.r)}</span>` : ""}</div></div>`;
+  }
+
+  // moveend(디바운스) 후: 같은 결과가 나오는 화면 변화(팝업 자동 이동 등)면 다시 그리지 않습니다
+  function handleMapMoveEnd(){
+    if(!map) return;
+    if(mapBoundsActive()){
+      const sig = collectBoundsItems().map(it => it.key).join("|");
+      if(sig === lastBoundsKeysSig) return;
+      renderList();
+      return;
+    }
+    if(lastBoundsKeysSig !== "__all__"){ renderList(); return; }   // 확대 → 축소 등으로 모드가 바뀐 경우
+  }
+
   function renderList(){
+    const boundsMode = mapBoundsActive();
+    const boundsList = boundsMode ? collectBoundsItems() : null;
     let keys = Object.keys(streams);
     
     if(activeTab === "places" && currentFilter){
@@ -2685,12 +2828,34 @@ label.file-btn:active { transform: translateY(0); }
 
     const shownCount = Object.keys(streams).length;
     // 검색 인덱스(streams_index.json)를 불러오면 "지도 표시 / 전체 검색" 숫자로 보여 줍니다 (예: 800 / 2,228)
-    $("count").textContent = (searchIndex && shownCount > 0)
-      ? `${shownCount} / ${searchIndex.length.toLocaleString()}`
-      : shownCount;
+    // 지도 확대 필터 중에는 "지도 N"(현재 화면 안 영상 수)으로 표시합니다
+    $("count").textContent = boundsMode
+      ? `지도 ${boundsList.length}`
+      : ((searchIndex && shownCount > 0)
+        ? `${shownCount} / ${searchIndex.length.toLocaleString()}`
+        : shownCount);
     $("reqCount").textContent = requests.length;
 
     if(activeTab === "places"){
+      if(boundsMode){
+        lastBoundsKeysSig = boundsList.map(it => it.key).join("|");
+        const total = boundsList.length;
+        // 지도 팝업·검색 결과와 겹치지 않는 간결한 헤더
+        let html = `<div style="font-size:12px;font-weight:800;color:#64748b;margin:4px 2px 8px;">🗺️ 현재 지도 안 영상 ${total.toLocaleString()}곳${total > INDEX_MAX_SHOW ? ` (가까운 ${INDEX_MAX_SHOW}곳 표시)` : ""}</div>`;
+        if(!total){
+          $("streamList").innerHTML = html + `<div class="empty">이 지역에 등록된 영상이 아직 없어요.<br>지도를 축소하거나 다른 곳으로 이동해 보세요.</div>`;
+          return;
+        }
+        boundsList.slice(0, INDEX_MAX_SHOW).forEach(it => {
+          html += it.stream ? streamItemHtml(it.key) : indexedItemHtml(it.idx);
+        });
+        if(total > INDEX_MAX_SHOW){
+          html += `<div style="font-size:11px;color:#64748b;padding:2px 2px 10px;line-height:1.5;">표시하지 못한 영상이 ${total - INDEX_MAX_SHOW}곳 더 있어요. 지도를 더 확대해 보세요.</div>`;
+        }
+        $("streamList").innerHTML = html;
+        return;
+      }
+      lastBoundsKeysSig = "__all__";
       let html = searchExtras();
 
       if(!keys.length && !html){
@@ -2705,23 +2870,11 @@ label.file-btn:active { transform: translateY(0); }
       });
 
       if(html && keys.length) html += `<div style="font-size:12px;font-weight:800;color:#64748b;margin:12px 2px 8px;">등록 장소 ${keys.length}곳</div>`;
-      keys.forEach(key => {
-        const s = streams[key];
-        const viewText = `<span class="item-meta">${fmtDate(s) ? fmtDate(s) + " · " : ""}조회수 ${s.views || 0}</span>`;
-        html += `
-          <div class="item" style="cursor:pointer;" onclick="map.setView([${s.lat}, ${s.lng}], 12); showStreamPopup('${key}');">
-            <div class="item-info">
-              <div class="item-title">📍 ${escapeHtml(s.title)}${liveTagHtml(s)}</div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                ${viewText}
-                ${isMine(s) ? `<button class="btn-light" style="padding:3px 8px;font-size:12px;" title="수정" onclick="event.stopPropagation(); editStream('${key}')">✏️</button>` : ""}
-              </div>
-            </div>
-          </div>`;
-      });
+      keys.forEach(key => { html += streamItemHtml(key); });
 
       $("streamList").innerHTML = html;
     } else {
+      lastBoundsKeysSig = "__all__";
       let filteredReqs = requests;
       if (currentFilter) {
         const nq = norm(currentFilter);
