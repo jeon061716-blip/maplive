@@ -75,6 +75,11 @@ label { display: block; font-size: 13px; font-weight: 700; color: #475569; margi
 .place-pin span { display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; font-size: 15px; background: #fff; border: 2px solid #10b981; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
 #playerModal .modal-card { width: min(900px, 100%); }
 .help { font-size: 12px; color: #64748b; line-height: 1.55; margin-top: 8px; }
+.affiliate-slot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; }
+.affiliate-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.affiliate-btn { flex: 1 1 220px; min-width: 0; max-width: 100%; white-space: normal; line-height: 1.35; text-align: center; background: #fff; border: 1px solid #cbd5e1; color: #0f172a; overflow-wrap: anywhere; }
+.affiliate-btn:hover { border-color: #2563eb; color: #1d4ed8; }
+.affiliate-disclosure { margin-top: 8px; font-size: 11px; color: #64748b; line-height: 1.5; }
 .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #ffe4e6; color: #e11d48; margin-left: 4px; font-weight: 800; }
 .badge-purple { background: #f3e8ff; color: #7c3aed; }
 .item-info { display: flex; flex-direction: column; gap: 4px; width: 100%; }
@@ -106,6 +111,7 @@ label.file-btn:active { transform: translateY(0); }
   .search input { font-size: 14px; padding: 9px 11px; }
   .tab-btn { padding: 8px 6px; font-size: 12px; }
   .right-panel { height: auto; max-height: 580px; padding: 14px; border-radius: 14px; }
+  .affiliate-btn { font-size: 12px; padding: 9px 10px; }
 }
 </style>
 <script>
@@ -334,6 +340,7 @@ label.file-btn:active { transform: translateY(0); }
     <div class="modal-head"><span id="playerTitle">영상 보기</span><span class="close" data-close="playerModal">×</span></div>
     <div id="playerBody"></div>
     <div class="help" id="playerHelp"></div>
+    <div id="affiliateSlot" class="affiliate-slot" style="display:none;"></div>
     <div class="actions" id="playerActions"></div>
   </div>
 </div>
@@ -346,6 +353,12 @@ label.file-btn:active { transform: translateY(0); }
   import { getFirestore, writeBatch, increment, query, orderBy, limit, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, getDocs, addDoc, serverTimestamp, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
   const ADMIN_PASSWORD = "6057";
+  // ===== 💰 제휴 링크 설정 (값을 채우면 장소 상세 화면에 예약 버튼이 나타납니다) =====
+  const AFFILIATE = {
+    agodaCid: "",     // 아고다 제휴 CID (예: "123456") — 채우면 아고다 숙소 검색 버튼 표시
+    bookingAid: "",   // 부킹닷컴 aid (AWIN 경유, 예: "1234567") — 채우면 부킹닷컴 숙소 검색 버튼 표시
+  };
+  const AFFILIATE_DISCLOSURE = "이 페이지에는 제휴 링크가 포함되어 있으며, 예약이 이루어지면 일정 수수료를 받을 수 있습니다.";
   const firebaseConfig = {
     apiKey: "AIzaSyBqFZL08RdMxXMe-U7H0U5wynL_1piskS4",
     authDomain: "maplive-2b8d2.firebaseapp.com",
@@ -1815,6 +1828,46 @@ label.file-btn:active { transform: translateY(0); }
 
   const embed = id => `<div class="video"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
 
+  // ===== 💰 제휴 링크 슬롯: 아고다 CID·부킹닷컴 aid를 채웠을 때만 영상 보기 모달에 숙소 검색 버튼을 보여 줍니다 =====
+  // 장소 제목 끝의 장르 접미어(" 4K 도보여행", " 라이브" 등)를 떼어 검색어로 씁니다.
+  const AFFILIATE_SUFFIX_RE = /(?:[\s:·\-]*(?:4k\s*도보여행|4k\s*워킹투어|드론\s*항공뷰|항공뷰|드론|야경|타임랩스|라이브\s*캠|라이브|실시간|길거리\s*음식|전통시장|드라이브|기차|케이블카|카페\s*투어|카페|온천|리조트|축제|도보여행|워킹투어|4k|여행))\s*$/i;
+
+  function affiliateSearchQuery(rawTitle){
+    const original = String(rawTitle || "").trim();
+    let q = original, prev;
+    do { prev = q; q = q.replace(AFFILIATE_SUFFIX_RE, "").trim(); } while (q !== prev);
+    return q.length >= 2 ? q : original;   // 너무 짧거나 비면 원래 제목 그대로
+  }
+
+  function renderAffiliateSlot(rawTitle){
+    const slot = $("affiliateSlot");
+    if(!slot) return;
+    slot.innerHTML = "";
+    const cid = String(AFFILIATE.agodaCid || "").trim();
+    const aid = String(AFFILIATE.bookingAid || "").trim();
+    if(!cid && !aid){ slot.style.display = "none"; return; }   // ID가 비어 있으면 아무것도 안 보임
+    const q = affiliateSearchQuery(rawTitle);
+    const row = document.createElement("div");
+    row.className = "affiliate-buttons";
+    const links = [];
+    if(cid) links.push(["🏨 아고다에서 숙소 보기", "https://www.agoda.com/ko-kr/?textToSearch=" + encodeURIComponent(q) + "&cid=" + encodeURIComponent(cid)]);
+    if(aid) links.push(["🏨 부킹닷컴에서 숙소 보기", "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(q) + "&aid=" + encodeURIComponent(aid) + "&lang=ko"]);
+    links.forEach(([label, url]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "affiliate-btn";
+      b.textContent = label;
+      b.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
+      row.appendChild(b);
+    });
+    const disc = document.createElement("div");
+    disc.className = "affiliate-disclosure";
+    disc.textContent = AFFILIATE_DISCLOSURE;
+    slot.appendChild(row);
+    slot.appendChild(disc);
+    slot.style.display = "block";
+  }
+
   function openPlayer(title, bodyHtml, help, buttons){
     closeLiveViewer();   // 앞서 보던 생방송이 있으면 연결·구독을 먼저 정리합니다
     $("playerTitle").textContent = title;
@@ -1827,6 +1880,7 @@ label.file-btn:active { transform: translateY(0); }
       b.className = cls; b.textContent = label; b.addEventListener("click", fn);
       actions.appendChild(b);
     });
+    renderAffiliateSlot(title);   // 제휴 링크 버튼(유튜브·직접 업로드 영상·사진·생방송 모두 이 모달을 씀)
     $("playerModal").style.display = "flex";
   }
 
@@ -2180,7 +2234,11 @@ label.file-btn:active { transform: translateY(0); }
     }
     if(id === "playerModal") closeLiveViewer();   // 생방송 시청 연결·구독을 끄고 방에 남긴 내 문서를 지웁니다
     $(id).style.display = "none";
-    if(id === "playerModal") $("playerBody").innerHTML = "";
+    if(id === "playerModal"){
+      $("playerBody").innerHTML = "";
+      const slot = $("affiliateSlot");
+      if(slot){ slot.innerHTML = ""; slot.style.display = "none"; }
+    }
   }
   document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
 
