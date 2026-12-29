@@ -85,6 +85,11 @@ label.file-btn:active { transform: translateY(0); }
 #inPageCamModal { z-index: 10000; }
 #inPageCamModal .modal-card { width: min(640px, 100%); }
 #inPageCamVideo { width: 100%; max-height: 60vh; background: #000; border-radius: 14px; display: block; object-fit: contain; }
+#liveHostModal { z-index: 10000; }
+#liveHostModal .modal-card { width: min(680px, 100%); }
+#liveHostVideo { width: 100%; max-height: 62vh; background: #000; border-radius: 14px; display: block; object-fit: contain; }
+.live-pill { display: inline-flex; align-items: center; gap: 4px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; letter-spacing: .5px; }
+.live-tag { display: inline-block; font-size: 10px; font-weight: 800; line-height: 1.4; padding: 1px 6px; border-radius: 99px; background: #dc2626; color: #fff; margin-left: 5px; vertical-align: middle; letter-spacing: .5px; }
 @media(max-width: 900px){
   body { padding: 8px; }
   .container { padding: 12px; border-radius: 16px; width: 100%; max-width: 100%; }
@@ -212,6 +217,7 @@ label.file-btn:active { transform: translateY(0); }
     <input id="title" type="text" placeholder="예: 뉴욕 타임스퀘어 라이브">
     <label>현장 영상·사진 바로 올리기</label>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <button type="button" class="btn-live" id="startLiveBtn" style="font-weight:800;">🔴 지금 생방 시작</button>
       <button type="button" class="btn-light" id="camVideoBtn">🎥 영상 찍기</button>
       <button type="button" class="btn-light" id="camPhotoBtn">📷 사진 찍기</button>
       <label for="galleryInput" id="galleryBtn" class="file-btn">📁 앨범 선택</label>
@@ -219,6 +225,7 @@ label.file-btn:active { transform: translateY(0); }
       <input type="file" id="camPhotoInput" accept="image/*" capture="environment" style="display:none">
       <input type="file" id="galleryInput" accept="image/*,video/*" style="display:none">
     </div>
+    <div class="help" style="margin-top:6px;">🔴 지금 생방 시작: 이 위치에서 카메라로 바로 실시간 방송을 켭니다. (동시 시청 최대 5명 · 영상은 시청자 기기로 바로 전송)</div>
     <div id="uploadStatus" style="display:none;font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;"></div>
     <div id="uploadPreview" style="display:none;margin-top:8px;"></div>
     <label for="url">또는 유튜브 / 웹사이트 주소 (선택)</label>
@@ -252,6 +259,26 @@ label.file-btn:active { transform: translateY(0); }
         <label for="camVideoInput" id="inPageCamFallbackVideo" class="file-btn" style="display:none;">🎥 기본 카메라 앱으로 열기</label>
         <button type="button" class="btn-gray" id="inPageCamFallbackCancel">취소</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 실시간 생방송 송출 모달 (WebRTC P2P · Firestore 시그널링) -->
+<div id="liveHostModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head" style="gap:8px;flex-wrap:wrap;">
+      <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="live-pill">🔴 LIVE</span>
+        <span id="liveHostTitle" style="font-size:16px;">현장 생방송</span>
+        <span id="liveHostViewerCount" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:3px 9px;border-radius:99px;">시청자 0명</span>
+      </span>
+      <span class="close" id="liveHostClose">×</span>
+    </div>
+    <video id="liveHostVideo" autoplay playsinline muted></video>
+    <div id="liveHostStatus" style="font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;line-height:1.5;"></div>
+    <div class="actions" style="justify-content:space-between;flex-wrap:wrap;">
+      <button type="button" class="btn-light" id="liveSwitchCamBtn">🔄 카메라 전환</button>
+      <button type="button" class="btn-live" id="liveStopBtn">⏹ 생방 종료</button>
     </div>
   </div>
 </div>
@@ -915,7 +942,7 @@ label.file-btn:active { transform: translateY(0); }
     cacheTimer = setTimeout(() => {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(Object.entries(streams).slice(0, STREAM_LIMIT + OLDEST_LIMIT).map(([k, s]) => [k, {
-          title: s.title, rawUrl: s.rawUrl, videoId: s.videoId || "", mediaType: s.mediaType || "", lat: s.lat, lng: s.lng, views: s.views || 0, owner: s.owner || "", createdAtMs: tms(s)
+          title: s.title, rawUrl: s.rawUrl, videoId: s.videoId || "", mediaType: s.mediaType || "", isLive: s.isLive || false, lat: s.lat, lng: s.lng, views: s.views || 0, owner: s.owner || "", createdAtMs: tms(s)
         }])));
       } catch(e) {}
     }, 800);
@@ -979,6 +1006,8 @@ label.file-btn:active { transform: translateY(0); }
 
   function keyFor(lat, lng){ return Number(lat).toFixed(5) + "_" + Number(lng).toFixed(5); }
   function escapeHtml(s){ return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[c])); }
+  const isLiveStreamItem = s => Boolean(s && s.mediaType === "live" && s.isLive);
+  const liveTagHtml = s => isLiveStreamItem(s) ? ' <span class="live-tag">LIVE</span>' : "";
 
   function addStreamToMap(key, data){
     if(!map) return;
@@ -988,7 +1017,8 @@ label.file-btn:active { transform: translateY(0); }
     const marker = L.marker([data.lat, data.lng]);
     cluster.addLayer(marker);
     const viewText = ` (조회수 ${views})`;
-    marker.bindTooltip(`${escapeHtml(data.title)}${viewText}`, { direction: "top" });
+    const liveTxt = (data.mediaType === "live" && data.isLive) ? "🔴 LIVE · " : "";
+    marker.bindTooltip(`${liveTxt}${escapeHtml(data.title)}${viewText}`, { direction: "top" });
     marker.on("click", ev => { L.DomEvent.stopPropagation(ev); showStreamPopup(key); });
     streams[key] = {...data, views, marker};
   }
@@ -1375,6 +1405,255 @@ label.file-btn:active { transform: translateY(0); }
     saveRegDraft();
   });
 
+  // ===== 🔴 실시간 생방송 송출 (WebRTC P2P · Firestore 시그널링 · 서버비 0원) =====
+  // 송출자 1명 → 시청자 최대 5명. 영상·소리는 기기 사이 P2P로 직접 가고, Firestore는 연결 신호(offer/answer/ICE)만 나릅니다.
+  const RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
+  const MAX_VIEWERS = 5;
+
+  let hostKey = null;              // 송출 중인 장소 키 (null이면 송출 안 함)
+  let hostStream = null;           // 카메라·마이크 로컬 스트림
+  let hostToken = 0;               // 송출을 새로 시작/종료할 때마다 올려 늦게 끝난 준비 작업을 버림
+  let hostStarting = false;
+  let liveFacing = "environment";  // "environment"(후면) ↔ "user"(전면)
+  const hostPeers = {};            // viewerId -> RTCPeerConnection
+  const hostPeerCands = {};        // viewerId -> viewerCandidates 구독 해제 함수
+  let hostRoomUnsub = null;        // live_rooms/{key}/viewers 구독 해제 함수
+
+  function setLiveHostStatus(msg, color){
+    const el = $("liveHostStatus");
+    if(el){ el.textContent = msg || ""; el.style.color = color || "#2563eb"; }
+  }
+
+  function updateHostViewerCount(){
+    const el = $("liveHostViewerCount");
+    if(el) el.textContent = "시청자 " + Object.keys(hostPeers).length + "명";
+  }
+
+  function liveMediaErrorMsg(err){
+    const nm = err && err.name;
+    if(nm === "NotAllowedError" || nm === "SecurityError") return "카메라·마이크 권한이 거부됐어요. 브라우저 사이트 설정에서 카메라(와 마이크)를 허용한 뒤 다시 시도해 주세요.";
+    if(nm === "NotFoundError" || nm === "OverconstrainedError") return "사용할 수 있는 카메라를 찾지 못했어요.";
+    if(nm === "NotReadableError") return "카메라가 다른 앱에서 쓰이고 있어요. 다른 앱을 닫고 다시 시도해 주세요.";
+    if(nm === "NotSupportedError" || !navigator.mediaDevices) return "이 브라우저에서는 실시간 생방송을 쓸 수 없어요.";
+    return "카메라를 열지 못했어요: " + ((err && err.message) || err);
+  }
+
+  function firestoreQuotaMsg(err, action){
+    if(err && (err.code === "resource-exhausted" || /quota|exhausted/i.test(String(err.message || "")))){
+      return "Firebase 무료 " + (action || "사용") + " 한도를 넘었어요. 한국 시간 오후 5시경에 다시 열립니다.";
+    }
+    return "";
+  }
+
+  function dropHostPeer(viewerId, onlyPc){
+    const pc = hostPeers[viewerId];
+    if(!pc || (onlyPc && pc !== onlyPc)) return;
+    delete hostPeers[viewerId];
+    const unsub = hostPeerCands[viewerId];
+    if(unsub){ try { unsub(); } catch(e){} delete hostPeerCands[viewerId]; }
+    try { pc.onicecandidate = null; pc.onconnectionstatechange = null; pc.close(); } catch(e){}
+    updateHostViewerCount();
+  }
+
+  async function acceptHostViewer(key, viewerId, offer){
+    const pc = new RTCPeerConnection(RTC_CONFIG);
+    hostPeers[viewerId] = pc;
+    updateHostViewerCount();
+    const viewerRef = doc(db, "live_rooms", key, "viewers", viewerId);
+    const hostCandCol = collection(viewerRef, "hostCandidates");
+    const viewerCandCol = collection(viewerRef, "viewerCandidates");
+    const token = hostToken;
+    pc.onicecandidate = e => {
+      if(e.candidate) addDoc(hostCandCol, e.candidate.toJSON()).catch(err => console.warn("송출 ICE 저장 실패:", err));
+    };
+    pc.onconnectionstatechange = () => {
+      const st = pc.connectionState;
+      if(st === "failed" || st === "closed" || st === "disconnected") dropHostPeer(viewerId, pc);
+    };
+    (hostStream ? hostStream.getTracks() : []).forEach(t => pc.addTrack(t, hostStream));
+    hostPeerCands[viewerId] = onSnapshot(viewerCandCol, snap => {
+      snap.docChanges().forEach(ch => {
+        if(ch.type !== "added") return;
+        const c = ch.doc.data();
+        if(c && c.candidate) pc.addIceCandidate(c).catch(err => console.warn("송출 ICE 추가 실패:", err));
+      });
+    }, err => console.warn("시청자 ICE 구독 오류:", err));
+    try {
+      await pc.setRemoteDescription(new RTCSessionDescription(offer));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      if(token !== hostToken || hostPeers[viewerId] !== pc) return;   // 그 사이 송출이 끝났으면 답을 보내지 않음
+      await updateDoc(viewerRef, { answer: { type: answer.type, sdp: answer.sdp } });
+    } catch(e) {
+      console.warn("시청자 연결 준비 실패:", e);
+      dropHostPeer(viewerId, pc);
+      if(token === hostToken) setLiveHostStatus("시청자 한 명의 연결 준비에 실패했어요. (" + ((e && e.message) || e) + ")", "#d97706");
+    }
+  }
+
+  async function switchLiveCamera(){
+    if(!hostStream || !hostKey) return;
+    const next = liveFacing === "environment" ? "user" : "environment";
+    const btn = $("liveSwitchCamBtn");
+    if(btn) btn.disabled = true;
+    setLiveHostStatus("카메라를 전환하는 중...", "#2563eb");
+    try {
+      const ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: next }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      const newTrack = ns.getVideoTracks()[0];
+      if(!newTrack) throw new Error("새 카메라를 찾지 못했어요");
+      const oldTrack = hostStream.getVideoTracks()[0];
+      const token = hostToken;
+      await Promise.all(Object.keys(hostPeers).map(async id => {
+        const pc = hostPeers[id];
+        if(!pc) return;
+        const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+        if(sender) await sender.replaceTrack(newTrack);   // 보내던 영상 트랙만 새 카메라로 교체
+      }));
+      if(token !== hostToken){ try { newTrack.stop(); } catch(e){} return; }
+      if(oldTrack){ hostStream.removeTrack(oldTrack); try { oldTrack.stop(); } catch(e){} }
+      hostStream.addTrack(newTrack);
+      liveFacing = next;
+      const v = $("liveHostVideo");
+      if(v){ v.srcObject = hostStream; try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
+      setLiveHostStatus("🔴 생방 송출 중 · " + (next === "user" ? "전면" : "후면") + " 카메라로 전환했어요.", "#dc2626");
+    } catch(e) {
+      setLiveHostStatus("카메라 전환 실패: " + liveMediaErrorMsg(e), "#dc2626");
+    } finally {
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  async function stopLiveHost(){
+    hostToken++;                       // 준비 중이던 getUserMedia·쓰기 결과를 무효로 만듦
+    hostStarting = false;
+    const key = hostKey;
+    if(hostRoomUnsub){ try { hostRoomUnsub(); } catch(e){} hostRoomUnsub = null; }
+    Object.keys(hostPeers).forEach(id => dropHostPeer(id));
+    const stream = hostStream;
+    hostStream = null;
+    hostKey = null;
+    if(stream){ try { stream.getTracks().forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){} }
+    const v = $("liveHostVideo");
+    if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} }
+    updateHostViewerCount();
+    const modal = $("liveHostModal");
+    if(modal) modal.style.display = "none";
+    setLiveHostStatus("");
+    if(key && db){
+      try { await updateDoc(doc(db, "streams", key), { isLive: false }); } catch(e){}
+      try { await updateDoc(doc(db, "live_rooms", key), { active: false, endedAt: serverTimestamp() }); } catch(e){}
+    }
+  }
+
+  async function openLiveHost(key, title, lat, lng){
+    if(hostKey || hostStarting){ alert("이미 생방송이 진행 중입니다."); return; }
+    const token = ++hostToken;
+    hostStarting = true;
+    liveFacing = "environment";
+    $("liveHostTitle").textContent = title;
+    updateHostViewerCount();
+    setLiveHostStatus("카메라와 마이크를 준비하는 중... 권한 허용 창이 뜨면 허용을 눌러 주세요.", "#2563eb");
+    const v = $("liveHostVideo"); if(v) v.srcObject = null;
+    $("liveHostModal").style.display = "flex";
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      hostStarting = false;
+      setLiveHostStatus(liveMediaErrorMsg(null), "#dc2626");
+      return;
+    }
+    const vCons = { facingMode: { ideal: liveFacing }, width: { ideal: 1280 }, height: { ideal: 720 } };
+    let stream = null;
+    try {
+      try { stream = await navigator.mediaDevices.getUserMedia({ video: vCons, audio: true }); }
+      catch(e1){
+        if(token !== hostToken) return;
+        stream = await navigator.mediaDevices.getUserMedia({ video: vCons, audio: false });   // 마이크가 없거나 막히면 영상만이라도 송출
+      }
+    } catch(e2) {
+      if(token !== hostToken) return;
+      hostStarting = false;
+      setLiveHostStatus(liveMediaErrorMsg(e2), "#dc2626");
+      return;
+    }
+    if(token !== hostToken){ try { stream.getTracks().forEach(t => t.stop()); } catch(e){} return; }
+
+    hostStarting = false;
+    hostStream = stream;
+    hostKey = key;
+    if(v){ v.srcObject = stream; try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
+    setLiveHostStatus("생방송 방을 여는 중...", "#2563eb");
+
+    const owner = localStorage.getItem("userNickname") || "";
+    try {
+      await setDoc(doc(db, "streams", key), {
+        title, rawUrl: "live://" + key, videoId: "", mediaType: "live", isLive: true,
+        lat, lng, views: 0, owner, createdAt: serverTimestamp()
+      }, { merge: true });
+      await setDoc(doc(db, "live_rooms", key), { active: true, title, owner, startedAt: serverTimestamp() });
+    } catch(e) {
+      if(token === hostToken){
+        hostStream = null; hostKey = null;
+        try { stream.getTracks().forEach(t => { try { t.stop(); } catch(_){} }); } catch(_){}
+        if(v) v.srcObject = null;
+        updateHostViewerCount();
+        setLiveHostStatus(firestoreQuotaMsg(e, "쓰기") || ("생방송 방을 열지 못했어요: " + ((e && e.code) || (e && e.message) || e)), "#dc2626");
+      }
+      return;
+    }
+    if(token !== hostToken){   // 방을 여는 사이 종료를 눌렀으면 방을 다시 닫아 둠
+      try { await updateDoc(doc(db, "streams", key), { isLive: false }); } catch(e){}
+      try { await updateDoc(doc(db, "live_rooms", key), { active: false }); } catch(e){}
+      return;
+    }
+
+    // 이전 방송에서 남은 시청자 문서(비정상 종료 등)를 정리 — 방송을 시작할 때 한 번만 읽습니다
+    try {
+      const stale = await getDocs(collection(db, "live_rooms", key, "viewers"));
+      stale.forEach(d => { deleteDoc(d.ref).catch(() => {}); });
+    } catch(e) {}
+    if(token !== hostToken) return;
+
+    setLiveHostStatus("🔴 생방 송출 중 · 이 장소를 연 시청자에게 실시간으로 보입니다. (최대 " + MAX_VIEWERS + "명)", "#dc2626");
+
+    hostRoomUnsub = onSnapshot(collection(db, "live_rooms", key, "viewers"), snap => {
+      if(token !== hostToken) return;
+      snap.docChanges().forEach(ch => {
+        const viewerId = ch.doc.id;
+        if(ch.type === "removed"){ dropHostPeer(viewerId); return; }
+        const data = ch.doc.data() || {};
+        if(!data.offer || data.answer || data.rejected || hostPeers[viewerId]) return;
+        if(Object.keys(hostPeers).length >= MAX_VIEWERS){
+          setLiveHostStatus("시청자가 최대 " + MAX_VIEWERS + "명에 도달해 새 시청자를 받을 수 없어요.", "#d97706");
+          updateDoc(doc(db, "live_rooms", key, "viewers", viewerId), { rejected: true }).catch(() => {});
+          return;
+        }
+        acceptHostViewer(key, viewerId, data.offer);
+      });
+    }, err => {
+      if(token !== hostToken) return;
+      setLiveHostStatus(firestoreQuotaMsg(err, "읽기") || ("시청자 목록을 읽지 못했어요: " + ((err && err.code) || err)), "#dc2626");
+    });
+  }
+
+  function startLiveFromRegister(){
+    if(hostKey || hostStarting){ alert("이미 생방송이 진행 중입니다."); return; }
+    if(!selectedKey){ alert("먼저 지도에서 생방송할 위치를 선택해 주세요."); return; }
+    const key = selectedKey;
+    const title = ($("title") && $("title").value.trim()) || "현장 생방송";
+    const st = streams[key];
+    const lat = (typeof window.tempLat === "number" && isFinite(window.tempLat)) ? window.tempLat : ((st && typeof st.lat === "number") ? st.lat : 37.5665);
+    const lng = (typeof window.tempLng === "number" && isFinite(window.tempLng)) ? window.tempLng : ((st && typeof st.lng === "number") ? st.lng : 126.9780);
+    closeModal("broadcastModal");                       // 인페이지 카메라·임시 드래프트도 함께 정리됨
+    try { sessionStorage.removeItem("nanumn_reg_draft"); } catch(e) {}
+    openLiveHost(key, title, lat, lng);
+  }
+
+  if($("startLiveBtn")) $("startLiveBtn").addEventListener("click", startLiveFromRegister);
+  if($("liveStopBtn")) $("liveStopBtn").addEventListener("click", () => { stopLiveHost(); });
+  if($("liveHostClose")) $("liveHostClose").addEventListener("click", () => { stopLiveHost(); });
+  if($("liveSwitchCamBtn")) $("liveSwitchCamBtn").addEventListener("click", switchLiveCamera);
+  window.addEventListener("pagehide", () => { if(hostKey) stopLiveHost(); });   // 탭을 닫거나 앱을 벗어나면 방송 종료
+
   window.startRegister = function(key, lat, lng){
     selectedKey = key;
     window.tempLat = lat;
@@ -1493,12 +1772,12 @@ label.file-btn:active { transform: translateY(0); }
     const s = streams[key];
     if(!s) return;
     selectedKey = key;
-    const actionBtn = `<button class="btn-primary" onclick="openWebLink('${key}')">▶ 영상 보기</button>`;
+    const actionBtn = `<button class="btn-primary" onclick="openWebLink('${key}')">${isLiveStreamItem(s) ? "🔴 생방송 보기" : "▶ 영상 보기"}</button>`;
     const ownerBtns = isMine(s) ? `
         <button class="btn-light" onclick="editStream('${key}')">✏️ 수정</button>
         <button class="btn-gray" onclick="deleteStream('${key}')">삭제</button>` : "";
     const buttons = `
-      <div style="font-weight:800;margin-bottom:6px;font-size:14px;color:#0f172a;">${escapeHtml(s.title)}<span style="font-size:11px;color:#2563eb;font-weight:600;"> · 조회수 ${s.views || 0}</span></div>
+      <div style="font-weight:800;margin-bottom:6px;font-size:14px;color:#0f172a;">${escapeHtml(s.title)}${liveTagHtml(s)}<span style="font-size:11px;color:#2563eb;font-weight:600;"> · 조회수 ${s.views || 0}</span></div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
         ${actionBtn}
         <button class="btn-light" onclick="copyLink()">🔗 링크 복사</button>${ownerBtns}
@@ -1537,6 +1816,7 @@ label.file-btn:active { transform: translateY(0); }
   const embed = id => `<div class="video"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
 
   function openPlayer(title, bodyHtml, help, buttons){
+    closeLiveViewer();   // 앞서 보던 생방송이 있으면 연결·구독을 먼저 정리합니다
     $("playerTitle").textContent = title;
     $("playerBody").innerHTML = bodyHtml;
     $("playerHelp").textContent = help || "";
@@ -1676,10 +1956,180 @@ label.file-btn:active { transform: translateY(0); }
     });
   }
 
+  // ===== 🔴 실시간 생방송 시청 (WebRTC P2P · Firestore 시그널링) =====
+  let liveViewer = null;        // { key, viewerId, pc, unsubAnswer, unsubHostCand, viewerRef, dead }
+  let liveSoundBtn = null;
+
+  function setLiveViewerMsg(lv, msg, color){
+    if(lv && (lv.dead || liveViewer !== lv)) return;
+    const el = $("liveViewerStatus");
+    if(el){ el.textContent = msg || ""; el.style.color = color || "#2563eb"; }
+  }
+
+  function setLiveViewerEnded(){
+    const b = $("liveViewerBadge");
+    if(b){ b.textContent = "⚫ 종료됨"; b.style.background = "#64748b"; }
+  }
+
+  function toggleLiveViewerSound(){
+    const v = $("liveViewerVideo");
+    if(!v) return;
+    v.muted = !v.muted;
+    if(!v.muted){ try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
+    if(liveSoundBtn) liveSoundBtn.textContent = v.muted ? "🔊 소리 켜기" : "🔇 소리 끄기";
+    if(liveViewer && liveViewer.pc && liveViewer.pc.connectionState === "connected"){
+      setLiveViewerMsg(liveViewer, v.muted ? "🔴 실시간 시청 중 (무음)" : "🔴 실시간 시청 중 (소리 켜짐)", "#dc2626");
+    }
+  }
+
+  function closeLiveViewer(){
+    const lv = liveViewer;
+    liveViewer = null;
+    liveSoundBtn = null;
+    if(!lv) return;
+    lv.dead = true;
+    try { if(lv.unsubAnswer) lv.unsubAnswer(); } catch(e){}
+    try { if(lv.unsubHostCand) lv.unsubHostCand(); } catch(e){}
+    if(lv.pc){
+      try { lv.pc.onicecandidate = null; lv.pc.ontrack = null; lv.pc.onconnectionstatechange = null; lv.pc.close(); } catch(e){}
+    }
+    const v = $("liveViewerVideo");
+    if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} }
+    if(lv.viewerRef){ try { deleteDoc(lv.viewerRef).catch(() => {}); } catch(e){} }   // 방에 남긴 내 시청자 문서 정리
+  }
+
+  async function connectLiveViewer(lv){
+    if(!db){ setLiveViewerMsg(lv, "서버 연결에 실패해 생방송을 볼 수 없어요.", "#dc2626"); return; }
+    let roomSnap;
+    try {
+      roomSnap = await getDoc(doc(db, "live_rooms", lv.key));   // 방 하나만 단건 조회 (목록 스캔 없음)
+    } catch(e) {
+      if(lv.dead || liveViewer !== lv) return;
+      setLiveViewerMsg(lv, firestoreQuotaMsg(e, "읽기") || ("생방송 방을 확인하지 못했어요: " + ((e && e.code) || (e && e.message) || e)), "#dc2626");
+      return;
+    }
+    if(lv.dead || liveViewer !== lv) return;
+    if(!roomSnap.exists() || roomSnap.data().active !== true){
+      setLiveViewerMsg(lv, "생방송이 아직 시작되지 않았거나 이미 종료됐어요.", "#dc2626");
+      setLiveViewerEnded();
+      return;
+    }
+    let pc;
+    try { pc = new RTCPeerConnection(RTC_CONFIG); }
+    catch(e){ setLiveViewerMsg(lv, "이 브라우저에서는 실시간 생방송을 볼 수 없어요.", "#dc2626"); return; }
+    lv.pc = pc;
+    pc.addTransceiver("video", { direction: "recvonly" });
+    pc.addTransceiver("audio", { direction: "recvonly" });
+    let pendingCands = [];
+    const nowWatching = () => {
+      const v = $("liveViewerVideo");
+      setLiveViewerMsg(lv, "🔴 실시간 시청 중" + ((v && v.muted) ? " · 아래 '소리 켜기'를 누르면 소리가 나요." : ""), "#dc2626");
+    };
+    pc.ontrack = e => {
+      const v = $("liveViewerVideo");
+      if(!v || lv.dead) return;
+      if(e.streams && e.streams[0]) v.srcObject = e.streams[0];
+      else { if(!v.srcObject) v.srcObject = new MediaStream(); try { v.srcObject.addTrack(e.track); } catch(_){} }
+      try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(_){}
+      nowWatching();
+    };
+    pc.onconnectionstatechange = () => {
+      if(lv.dead || liveViewer !== lv || lv.pc !== pc) return;
+      const st = pc.connectionState;
+      if(st === "connected") nowWatching();
+      else if(st === "failed" || st === "closed" || st === "disconnected"){
+        setLiveViewerMsg(lv, "생방송이 종료됐거나 연결이 끊어졌어요.", "#dc2626");
+        setLiveViewerEnded();
+      }
+    };
+    const viewerRef = doc(db, "live_rooms", lv.key, "viewers", lv.viewerId);
+    const hostCandCol = collection(viewerRef, "hostCandidates");
+    const viewerCandCol = collection(viewerRef, "viewerCandidates");
+    pc.onicecandidate = e => {
+      if(e.candidate) addDoc(viewerCandCol, e.candidate.toJSON()).catch(err => console.warn("시청자 ICE 저장 실패:", err));
+    };
+    try {
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      if(lv.dead || liveViewer !== lv) return;
+      await setDoc(viewerRef, { offer: { type: offer.type, sdp: offer.sdp }, createdAt: serverTimestamp() });
+      lv.viewerRef = viewerRef;
+    } catch(e) {
+      if(lv.dead || liveViewer !== lv) return;
+      setLiveViewerMsg(lv, firestoreQuotaMsg(e, "쓰기") || ("생방송에 접속하지 못했어요: " + ((e && e.code) || (e && e.message) || e)), "#dc2626");
+      return;
+    }
+    if(lv.dead || liveViewer !== lv){
+      try { deleteDoc(viewerRef).catch(() => {}); } catch(e){}
+      return;
+    }
+    let answered = false;
+    const flushCands = () => {
+      if(!pc.remoteDescription) return;
+      const list = pendingCands; pendingCands = [];
+      list.forEach(c => pc.addIceCandidate(c).catch(err => console.warn("시청자 ICE 추가 실패:", err)));
+    };
+    lv.unsubAnswer = onSnapshot(viewerRef, snap => {
+      if(lv.dead || lv.pc !== pc) return;
+      const d = snap.data();
+      if(!d) return;
+      if(d.rejected){
+        setLiveViewerMsg(lv, "지금은 시청자가 많아 입장할 수 없어요. (최대 " + MAX_VIEWERS + "명) 잠시 후 다시 시도해 주세요.", "#dc2626");
+        return;
+      }
+      if(d.answer && !answered){
+        answered = true;
+        pc.setRemoteDescription(new RTCSessionDescription(d.answer))
+          .then(flushCands)
+          .catch(err => setLiveViewerMsg(lv, "연결 중 오류: " + ((err && err.message) || err), "#dc2626"));
+      }
+    }, err => {
+      if(lv.dead) return;
+      setLiveViewerMsg(lv, firestoreQuotaMsg(err, "읽기") || ("연결 신호를 받지 못했어요: " + ((err && err.code) || err)), "#dc2626");
+    });
+    lv.unsubHostCand = onSnapshot(hostCandCol, snap => {
+      if(lv.dead || lv.pc !== pc) return;
+      snap.docChanges().forEach(ch => {
+        if(ch.type !== "added") return;
+        const c = ch.doc.data();
+        if(!c || !c.candidate) return;
+        if(pc.remoteDescription) pc.addIceCandidate(c).catch(err => console.warn("시청자 ICE 추가 실패:", err));
+        else pendingCands.push(c);
+      });
+    }, err => console.warn("송출 ICE 구독 오류:", err));
+  }
+
+  function openLiveViewer(key, s){
+    closeLiveViewer();
+    const title = s.title || "현장 생방송";
+    openPlayer(title,
+      `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+         <span id="liveViewerBadge" class="live-pill">🔴 LIVE</span>
+         <span style="font-size:12px;font-weight:700;color:#64748b;">기기끼리 직접 연결(P2P)로 보는 실시간 방송</span>
+       </div>
+       <video id="liveViewerVideo" autoplay playsinline muted controls style="width:100%;max-height:70vh;border-radius:12px;background:#000;"></video>
+       <div id="liveViewerStatus" class="help" style="margin-top:8px;font-weight:700;color:#2563eb;">연결 중...</div>`,
+      "",
+      [["🔊 소리 켜기", "btn-light", toggleLiveViewerSound]]);
+    liveSoundBtn = $("playerActions") ? $("playerActions").querySelector("button") : null;
+    const lv = {
+      key,
+      viewerId: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      pc: null, unsubAnswer: null, unsubHostCand: null, viewerRef: null, dead: false
+    };
+    liveViewer = lv;
+    connectLiveViewer(lv);
+  }
+
   window.openWebLink = function(key){
     const s = streams[key];
     if(!s || !s.rawUrl) return;
     bumpViews(key);
+    if(s.mediaType === "live" || /^live:\/\//i.test(String(s.rawUrl || ""))){   // 🔴 실시간 생방송은 WebRTC P2P로 시청
+      if(map) map.closePopup();
+      openLiveViewer(key, s);
+      return;
+    }
     let url = s.rawUrl.trim();
     if(!/^https?:\/\//i.test(url)) url = "https://" + url;
     const id = s.videoId || ytId(url);
@@ -1728,6 +2178,7 @@ label.file-btn:active { transform: translateY(0); }
       closeInPageCam();   // 브라우저 안 카메라가 열려 있으면 스트림을 정리합니다
       clearRegDraft();    // 취소·저장 완료 시 임시 드래프트를 지웁니다
     }
+    if(id === "playerModal") closeLiveViewer();   // 생방송 시청 연결·구독을 끄고 방에 남긴 내 문서를 지웁니다
     $(id).style.display = "none";
     if(id === "playerModal") $("playerBody").innerHTML = "";
   }
@@ -2055,7 +2506,7 @@ label.file-btn:active { transform: translateY(0); }
         html += `
           <div class="item" style="cursor:pointer;" onclick="map.setView([${s.lat}, ${s.lng}], 12); showStreamPopup('${key}');">
             <div class="item-info">
-              <div class="item-title">📍 ${escapeHtml(s.title)}</div>
+              <div class="item-title">📍 ${escapeHtml(s.title)}${liveTagHtml(s)}</div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                 ${viewText}
                 ${isMine(s) ? `<button class="btn-light" style="padding:3px 8px;font-size:12px;" title="수정" onclick="event.stopPropagation(); editStream('${key}')">✏️</button>` : ""}
