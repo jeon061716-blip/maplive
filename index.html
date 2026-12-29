@@ -105,9 +105,9 @@ label.file-btn:active { transform: translateY(0); }
   .hero-header button { padding: 8px 11px; font-size: 12px; }
   .main-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   #map { height: 48vh; min-height: 280px; border-radius: 14px; }
-  .toolbar { gap: 6px; width: 100%; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .toolbar { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; gap: 6px; width: 100%; max-width: 100%; }
   .toolbar button { white-space: nowrap; flex-shrink: 0; padding: 7px 10px; font-size: 12px; }
-  .toolbar .status { white-space: nowrap; flex-shrink: 0; font-size: 12px; margin-left: 4px; }
+  .toolbar .status { width: 100%; margin-left: 0; white-space: normal; font-size: 12px; }
   .search input { font-size: 14px; padding: 9px 11px; }
   .tab-btn { padding: 8px 6px; font-size: 12px; }
   .right-panel { height: auto; max-height: 580px; padding: 14px; border-radius: 14px; }
@@ -2379,13 +2379,62 @@ label.file-btn:active { transform: translateY(0); }
       }
     });
 
-    $("myLocationBtn").addEventListener("click", () => {
-      if(navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(pos => {
-          map.setView([pos.coords.latitude, pos.coords.longitude], 13);
-          status("내 위치로 이동 완료");
-        }, () => { alert("위치 정보를 가져올 수 없습니다."); });
+    // 📍 내 위치: 실내·삼성인터넷 등에서도 되도록 정확도 높은 조회 → 실패 시 Wi-Fi/기지국 기반으로 한 번 더 조회
+    const myLocBtn = $("myLocationBtn");
+    let myLocMarker = null, myLocCircle = null, myLocBusy = false;
+    const MYLOC_ERR_MSG = {
+      1: "위치 권한이 거부되어 있어요. 브라우저 주소창 왼쪽 아이콘(또는 설정) → 위치 권한을 '허용'으로 바꾼 뒤 다시 눌러 주세요.",
+      2: "현재 위치를 찾을 수 없어요. 휴대폰 GPS(위치) 스위치가 켜져 있는지 확인해 주세요.",
+      3: "위치 확인 시간이 초과됐어요. Wi-Fi를 켜거나 잠시 후 다시 눌러 주세요."
+    };
+    function myLocReset(){ myLocBusy = false; myLocBtn.disabled = false; myLocBtn.textContent = "내 위치"; }
+    function myLocFail(err){
+      const code = (err && err.code) || 2;
+      const msg = MYLOC_ERR_MSG[code] || "위치 정보를 가져올 수 없습니다. (오류 " + code + ")";
+      status(msg);
+      alert(msg);
+      myLocReset();
+    }
+    function myLocOk(pos){
+      if(!map){
+        const msg = "지도가 아직 준비되지 않았어요. 잠시 후 다시 눌러 주세요.";
+        status(msg); alert(msg); myLocReset(); return;
       }
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      const acc = Math.round(Number(pos.coords.accuracy) || 0);
+      const ring = Math.max(30, Math.min(acc || 50, 1500));
+      map.setView([lat, lng], 15);
+      if(myLocMarker && myLocCircle){
+        myLocCircle.setLatLng([lat, lng]).setRadius(ring);
+        myLocMarker.setLatLng([lat, lng]);
+      } else {
+        myLocCircle = L.circle([lat, lng], { radius: ring, color: "#2563eb", weight: 1, fillColor: "#3b82f6", fillOpacity: 0.12, interactive: false }).addTo(map);
+        myLocMarker = L.circleMarker([lat, lng], { radius: 8, color: "#ffffff", weight: 3, fillColor: "#2563eb", fillOpacity: 1 }).addTo(map);
+        myLocMarker.bindPopup("현재 위치");
+      }
+      status("내 위치로 이동 완료 (±" + acc + "m)");
+      myLocReset();
+    }
+    myLocBtn.addEventListener("click", () => {
+      if(myLocBusy) return;
+      if(!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function"){
+        const msg = "이 브라우저는 위치 기능을 지원하지 않습니다.";
+        status(msg); alert(msg); return;
+      }
+      myLocBusy = true;
+      myLocBtn.disabled = true;
+      myLocBtn.textContent = "📍 찾는 중...";
+      status("내 위치 확인 중...");
+      const firstOpts = { enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 };
+      const fallbackOpts = { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 };
+      navigator.geolocation.getCurrentPosition(myLocOk, err1 => {
+        if(err1 && (err1.code === 2 || err1.code === 3)){
+          status("정확한 위치를 못 찾아 Wi-Fi 기반으로 다시 확인 중...");
+          navigator.geolocation.getCurrentPosition(myLocOk, err2 => myLocFail(err2), fallbackOpts);
+        } else {
+          myLocFail(err1);
+        }
+      }, firstOpts);
     });
   }
 
