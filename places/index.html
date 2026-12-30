@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 지역·테마 안내 (6,956곳) — 나눔N 실시간 영상 지도</title>
+<meta name="description" content="나눔N에 등록된 전 세계 6,956곳의 실시간 라이브 캠·4K 도보여행·드론 항공뷰 영상을 24개 지역 페이지와 6개 테마 페이지로 정리했습니다. 원하는 지역이나 테마를 고르면 장소를 눌러 지도에서 바로 볼 수 있습니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="전체 지역·테마 안내 (6,956곳) — 나눔N 실시간 영상 지도">
+<meta property="og:description" content="나눔N에 등록된 전 세계 6,956곳의 실시간 라이브 캠·4K 도보여행·드론 항공뷰 영상을 24개 지역 페이지와 6개 테마 페이지로 정리했습니다. 원하는 지역이나 테마를 고르면 장소를 눌러 지도에서 바로 볼 수 있습니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <b>전체 지역·테마</b></nav>
+<section class="hero"><h1>전체 지역·테마 안내 — 나눔N 실시간 영상 지도</h1><p class="lede">나눔N에 등록된 <strong>6,956곳</strong>의 실시간 라이브 캠·4K 도보여행·드론 항공뷰·맛집·카페 영상을 <strong>24개 지역</strong>과 <strong>6개 테마</strong>로 나눠 정리했습니다. 원하는 지역이나 테마를 고른 뒤, 장소를 누르면 지도에서 해당 위치가 바로 열립니다.</p><form class="searchform" action="https://maplive1.vercel.app/" method="get" role="search"><input type="search" name="q" placeholder="지도에서 장소·도시 검색 (예: 이시가키, 도쿄, 뉴욕)" aria-label="지도에서 장소 검색"><button type="submit">지도에서 검색</button></form><div class="pills" style="margin-top:12px"><span class="pill">등록 장소 <b>6,956곳</b></span><span class="pill">지역 페이지 <b>24</b></span><span class="pill">테마 페이지 <b>6</b></span><span class="pill gray">해외 국가·지역 <b>185</b></span></div></section>
+<section class="panel"><h2>한국 지역</h2><div class="cards"><a class="card" href="/places/seoul/"><span class="top"><span class="nm">서울</span><span class="ct">287곳</span></span><span class="ds">남산서울타워·광화문·한강공원·홍대·명동·강남 등 서울 곳곳의 실시간 라이브 캠과 4K 도보여행 영상.</span></a><a class="card" href="/places/busan/"><span class="top"><span class="nm">부산</span><span class="ct">104곳</span></span><span class="ds">해운대·광안리·자갈치시장·부산항 등 부산의 바다와 시장, 거리 풍경을 담은 영상.</span></a><a class="card" href="/places/gyeonggi-incheon/"><span class="top"><span class="nm">경기·인천</span><span class="ct">217곳</span></span><span class="ds">수원 화성·인천 송도·월미도·일산·분당 등 경기도와 인천의 명소와 거리 영상.</span></a><a class="card" href="/places/gangwon/"><span class="top"><span class="nm">강원</span><span class="ct">210곳</span></span><span class="ds">강릉·속초·춘천·설악산·동해안 서핑 해변 등 강원도 곳곳의 바다·산·호수 영상.</span></a><a class="card" href="/places/chungcheong/"><span class="top"><span class="nm">충청권</span><span class="ct">205곳</span></span><span class="ds">대전·세종·충북·충남의 온천·시장·유적지와 거리 영상 (성심당, 단양, 서산 등).</span></a><a class="card" href="/places/jeolla/"><span class="top"><span class="nm">전라권</span><span class="ct">251곳</span></span><span class="ds">전주 한옥마을·여수 밤바다·목포 항구·담양·순천만 등 전북·전남·광주의 영상.</span></a><a class="card" href="/places/gyeongsang/"><span class="top"><span class="nm">경상권</span><span class="ct">350곳</span></span><span class="ds">경주·포항·통영·안동·대구·울산 등 경북·경남·대구·울산의 명소와 바다 영상.</span></a><a class="card" href="/places/jeju/"><span class="top"><span class="nm">제주</span><span class="ct">134곳</span></span><span class="ds">성산일출봉·한림·함덕·협재·서귀포 등 제주도의 해변·오름·리조트 실시간 라이브 캠과 도보여행.</span></a></div></section>
+<section class="panel"><h2>아시아 지역</h2><div class="cards"><a class="card" href="/places/japan/"><span class="top"><span class="nm">일본</span><span class="ct">791곳</span></span><span class="ds">도쿄·오사카·교토·오키나와·후쿠오카·삿포로 등 일본 전역의 실시간 라이브 캠과 4K 도보여행.</span></a><a class="card" href="/places/tokyo/"><span class="top"><span class="nm">도쿄</span><span class="ct">76곳</span></span><span class="ds">시부야 스크램블 교차로·신주쿠·아사쿠사·도쿄타워 등 도쿄의 실시간 라이브 캠과 도보여행.</span></a><a class="card" href="/places/kansai/"><span class="top"><span class="nm">오사카·교토·간사이</span><span class="ct">114곳</span></span><span class="ds">오사카 도톤보리·교토 기온·고베·나라 등 간사이 지방의 실시간 라이브 캠과 4K 도보여행.</span></a><a class="card" href="/places/greater-china/"><span class="top"><span class="nm">중화권</span><span class="ct">312곳</span></span><span class="ds">베이징·상하이·타이베이·홍콩·마카오 등 중화권 주요 도시의 실시간 라이브 캠과 4K 도보여행.</span></a><a class="card" href="/places/southeast-asia/"><span class="top"><span class="nm">동남아시아</span><span class="ct">443곳</span></span><span class="ds">방콕·발리·하노이·싱가포르·쿠알라룸푸르·세부 등 동남아시아의 휴양지와 도시 영상.</span></a><a class="card" href="/places/south-central-asia/"><span class="top"><span class="nm">남아시아·중앙아시아</span><span class="ct">252곳</span></span><span class="ds">뭄바이·델리·카트만두·타슈켄트·울란바토르 등 남아시아·중앙아시아·캅카스 지역의 영상.</span></a><a class="card" href="/places/middle-east/"><span class="top"><span class="nm">중동</span><span class="ct">151곳</span></span><span class="ds">두바이·아부다비·예루살렘·페트라·도하·리야드 등 중동의 도시와 유적 영상.</span></a></div></section>
+<section class="panel"><h2>유럽 지역</h2><div class="cards"><a class="card" href="/places/europe/"><span class="top"><span class="nm">유럽</span><span class="ct">1,661곳</span></span><span class="ds">파리·로마·런던·바르셀로나·프라하·빈 등 유럽 전역의 실시간 라이브 캠과 4K 도보여행. 서유럽·남유럽·북유럽·중부·동유럽으로 나눠 볼 수 있습니다.</span></a><a class="card" href="/places/western-europe/"><span class="top"><span class="nm">서유럽</span><span class="ct">627곳</span></span><span class="ds">파리·런던·암스테르담·스위스 알프스·빈 등 서유럽의 도시와 명소 영상.</span></a><a class="card" href="/places/southern-europe/"><span class="top"><span class="nm">남유럽·지중해</span><span class="ct">634곳</span></span><span class="ds">로마·베니스·바르셀로나·리스본·아테네·이스탄불·두브로브니크 등 남유럽과 지중해 연안의 영상.</span></a><a class="card" href="/places/northern-europe/"><span class="top"><span class="nm">북유럽</span><span class="ct">187곳</span></span><span class="ds">스톡홀름·오슬로·헬싱키·코펜하겐·레이캬비크·발트 3국 등 북유럽의 영상.</span></a><a class="card" href="/places/central-eastern-europe/"><span class="top"><span class="nm">중부·동유럽</span><span class="ct">213곳</span></span><span class="ds">프라하·부다페스트·바르샤바·크라쿠프·부쿠레슈티 등 중부·동유럽의 영상.</span></a></div></section>
+<section class="panel"><h2>아메리카 지역</h2><div class="cards"><a class="card" href="/places/north-america/"><span class="top"><span class="nm">북미(미국·캐나다)</span><span class="ct">714곳</span></span><span class="ds">뉴욕·로스앤젤레스·샌프란시스코·시카고·토론토·밴쿠버 등 미국·캐나다의 도시와 명소 영상.</span></a><a class="card" href="/places/latin-america/"><span class="top"><span class="nm">중남미·카리브</span><span class="ct">422곳</span></span><span class="ds">멕시코시티·리우데자네이루·부에노스아이레스·쿠스코·아바나 등 중남미와 카리브의 영상.</span></a></div></section>
+<section class="panel"><h2>오세아니아·아프리카 지역</h2><div class="cards"><a class="card" href="/places/oceania/"><span class="top"><span class="nm">오세아니아</span><span class="ct">238곳</span></span><span class="ds">시드니·멜버른·오클랜드·퀸스타운·호바트 등 호주·뉴질랜드와 태평양 섬 지역의 영상.</span></a><a class="card" href="/places/africa/"><span class="top"><span class="nm">아프리카</span><span class="ct">211곳</span></span><span class="ds">카이로·마라케시·케이프타운·나이로비 등 아프리카의 도시와 사파리 영상.</span></a></div></section>
+<section class="panel"><h2>테마별</h2><div class="cards"><a class="card" href="/places/theme/live-cam/"><span class="top"><span class="nm">실시간 라이브 캠·CCTV</span><span class="ct">768곳</span></span><span class="ds">도쿄 시부야, 뉴욕 타임스퀘어, 서울 한강, 파리 에펠탑 등 전 세계 명소를 실시간 라이브 캠과 CCTV로 볼 수 있는 영상 모음입니다.</span></a><a class="card" href="/places/theme/drone-night/"><span class="top"><span class="nm">드론 항공뷰·야경</span><span class="ct">508곳</span></span><span class="ds">드론으로 촬영한 4K 항공뷰와 도시 야경, 일몰·불꽃·오로라 등 하늘에서 본 풍경 영상.</span></a><a class="card" href="/places/theme/ride/"><span class="top"><span class="nm">드라이브·기차·배·케이블카</span><span class="ct">389곳</span></span><span class="ds">기차·지하철·트램·페리·크루즈·케이블카·푸니쿨라·드라이브 등 이동하며 담은 풍경 영상.</span></a><a class="card" href="/places/theme/market-food/"><span class="top"><span class="nm">전통시장·맛집·길거리 음식</span><span class="ct">612곳</span></span><span class="ds">전통시장·야시장·수크(시장)·길거리 음식·맛집 투어 등 먹거리 영상.</span></a><a class="card" href="/places/theme/cafe-resort/"><span class="top"><span class="nm">카페·온천·리조트·축제</span><span class="ct">649곳</span></span><span class="ds">카페 투어·온천·리조트·호텔·축제·페스티벌 등 쉼과 즐길 거리 영상.</span></a><a class="card" href="/places/theme/walking/"><span class="top"><span class="nm">4K 도보여행</span><span class="ct">3,208곳</span></span><span class="ds">도쿄, 파리, 뉴욕, 서울 등 세계 도시와 명소를 걸으며 담은 4K 도보여행 영상.</span></a></div></section>
+<section class="panel"><h2>지역 미분류</h2><p class="note" style="margin-top:0">지역을 특정하지 않은 장소 2곳은 테마 페이지에서 볼 수 있습니다.</p><ul class="places"><li><a class="place" href="https://maplive1.vercel.app/?p=-90.00000_0.00000"><span class="pt">남극점</span></a></li><li><a class="place" href="https://maplive1.vercel.app/?p=84.51750_-180.41083"><span class="pt">북극</span></a></li></ul></section>
+<section class="panel"><h2>나눔N 안내</h2><p class="note" style="margin-top:0">나눔N은 전 세계 지도 위에서 실시간 라이브 영상과 추천 장소를 공유하고 소통하는 무료 플랫폼입니다. 이 안내 페이지의 모든 장소는 나눔N 지도에서 해당 위치로 바로 열립니다.</p></section>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>

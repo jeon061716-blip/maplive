@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중동 실시간 라이브 캠·4K 도보여행 영상 지도 (151곳) | 나눔N</title>
+<meta name="description" content="두바이·아부다비·예루살렘·페트라·도하·리야드 등 중동의 도시와 유적 영상. 중동 기준 총 151곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/middle-east/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="중동 실시간 라이브 캠·4K 도보여행 영상 지도 (151곳) | 나눔N">
+<meta property="og:description" content="두바이·아부다비·예루살렘·페트라·도하·리야드 등 중동의 도시와 유적 영상. 중동 기준 총 151곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/middle-east/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}, {"@type": "ListItem", "position": 3, "name": "중동", "item": "https://maplive1.vercel.app/places/middle-east/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <a href="/places/">전체 지역·테마</a> <span>›</span> <b>중동</b></nav>
+<section class="hero"><h1>중동 실시간 라이브 캠·4K 도보여행 영상 지도</h1><p class="lede">두바이·아부다비·예루살렘·페트라·도하·리야드 등 중동의 도시와 유적 영상. <strong>151곳</strong>의 장소가 등록되어 있습니다.</p><div class="actions"><a class="btn" href="https://maplive1.vercel.app/">나눔N 지도 열기</a></div><div class="pills"><span class="pill">등록 장소 <b>151곳</b></span><span class="pill gray">실시간 라이브 캠·CCTV <b>17</b></span><span class="pill gray">드론 항공뷰·야경 <b>5</b></span><span class="pill gray">드라이브·기차·배·케이블카 <b>5</b></span><span class="pill gray">전통시장·맛집·길거리 음식 <b>9</b></span><span class="pill gray">카페·온천·리조트·축제 <b>8</b></span><span class="pill gray">4K 도보여행 <b>70</b></span></div></section>
+<section class="panel"><h2>아시아 다른 지역</h2><div class="chips"><a class="chip current" href="/places/middle-east/" aria-current="page">중동 <span class="n">151</span></a><a class="chip" href="/places/japan/">일본 <span class="n">791</span></a><a class="chip" href="/places/tokyo/">도쿄 <span class="n">76</span></a><a class="chip" href="/places/kansai/">오사카·교토·간사이 <span class="n">114</span></a><a class="chip" href="/places/greater-china/">중화권 <span class="n">312</span></a><a class="chip" href="/places/southeast-asia/">동남아시아 <span class="n">443</span></a><a class="chip" href="/places/south-central-asia/">남아시아·중앙아시아 <span class="n">252</span></a></div></section>
+<section class="group">
+<h2>아랍에미리트 <span class="cnt">38곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.19703_55.27413"><span class="pt">곽튜브 | 두바이 여행 (상)</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.14143_55.18515"><span class="pt">노마드션 | 두바이 버즈 알 아랍 호텔</span><span class="pm">두바이 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.26900_55.29700"><span class="pt">두바이 골드 수크 4K 도보여행</span><span class="pm">두바이 · 전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.19720_55.27420"><span class="pt">두바이 드론 항공뷰</span><span class="pm">두바이 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.26472_55.29241"><span class="pt">두바이 라이브 캠</span><span class="pm">두바이 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.08018_55.14034"><span class="pt">두바이 마리나 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.07864_55.13525"><span class="pt">두바이 마리나 라이브 캠</span><span class="pm">두바이 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.20472_55.27083"><span class="pt">두바이 메트로</span><span class="pm">두바이 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.09912_55.15591"><span class="pt">두바이 모노레일</span><span class="pm">두바이 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.14119_55.18525"><span class="pt">두바이 버즈 알 아랍 호텔 리뷰</span><span class="pm">두바이 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.19720_55.27440"><span class="pt">두바이 부르즈 칼리파 · 라이브 검색</span><span class="pm">두바이 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.26749_55.29708"><span class="pt">두바이 스파이스 수크</span><span class="pm">두바이 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.13044_55.11719"><span class="pt">두바이 아틀란티스 더 팜 객실 투어</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.20500_55.24000"><span class="pt">두바이 주메이라 비치 4K 도보여행</span><span class="pm">두바이 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.08135_55.14408"><span class="pt">두바이 카페 투어</span><span class="pm">두바이 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.25583_55.31667"><span class="pt">두바이 크릭 카페</span><span class="pm">두바이 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.07722_55.13487"><span class="pt">두바이 트램</span><span class="pm">두바이 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.11240_55.13900"><span class="pt">두바이 팜 주메이라 4K 도보여행</span><span class="pm">두바이 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.23500_55.24400"><span class="pt">두바이 프레임 4K 여행</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.07664_55.14022"><span class="pt">또떠남 | 두바이 마리나 여행</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.78953_55.94320"><span class="pt">라스알카이마 4K 도보여행</span><span class="pm">라스알카이마 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.34630_55.42090"><span class="pt">샤르자 4K 도보여행</span><span class="pm">샤르자 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.11733_55.13510"><span class="pt">세계는요지경 | 두바이 인공섬 탐방</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.45384_54.37740"><span class="pt">세계는요지경 | 아랍에미리트 아부다비 여행</span><span class="pm">아랍에미리트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.45118_54.39696"><span class="pt">아부다비 드론 항공뷰</span><span class="pm">아부다비 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.53370_54.39810"><span class="pt">아부다비 루브르 박물관 4K 여행</span><span class="pm">아부다비</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.41282_54.47540"><span class="pt">아부다비 셰이크 자이드 모스크 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.46124_54.31802"><span class="pt">아부다비 에미리트 팰리스 호텔 리뷰</span><span class="pm">아부다비 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.48000_54.35000"><span class="pt">아부다비 코르니쉬 4K 도보여행</span><span class="pm">아부다비 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.48439_54.34851"><span class="pt">아부다비 코르니시 라이브 캠</span><span class="pm">아부다비 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.40177_55.47878"><span class="pt">아지만 4K 도보여행</span><span class="pm">아지만 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.20750_55.74470"><span class="pt">알아인 오아시스 4K 도보여행</span><span class="pm">알아인 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.18501_55.22349"><span class="pt">캡틴따거 | 두바이 주메이라 해변 여행</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.25142_55.32156"><span class="pt">캡틴따거 | 두바이 크릭</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.11641_56.34141"><span class="pt">푸자이라 4K 도보여행</span><span class="pm">푸자이라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.26352_55.29736"><span class="pt">희철리즘 | 두바이 여행</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.10019_55.11854"><span class="pt">희철리즘 | 두바이 팜주메이라</span><span class="pm">두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.53368_54.39861"><span class="pt">희철리즘 | 아부다비 루브르</span><span class="pm">아부다비</span></a></li>
+</ul></section>
+<section class="group">
+<h2>사우디아라비아 <span class="cnt">25곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.62247_46.68391"><span class="pt">&quot;사우디, 상당히 심각한 상황&quot;...연이틀 후티 미사일 공격에 &#x27;속수무책&#x27; [이슈픽] / YTN</span><span class="pm">사우디아라비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.71295_46.73180"><span class="pt">Riyadh Airport Attack LIVE : Saudi Arabia Releases CCTV Of Riyadh Airport Attack Moment</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.94224_46.71164"><span class="pt">Saudi Airport Attack LIVE : Riyadh Airport Horror, Deadly Strike Caught On CCTV | NewsX World</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.43678_50.10400"><span class="pt">담맘 4K 도보여행</span><span class="pm">담맘 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.48604_39.18770"><span class="pt">또떠남 | 사우디 제다 알발라드</span><span class="pm">제다</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.71100_46.67400"><span class="pt">리야드 4K 도보여행</span><span class="pm">리야드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.68773_46.72185"><span class="pt">리야드 4K 도보여행</span><span class="pm">리야드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.69000_46.68500"><span class="pt">리야드 카페 투어</span><span class="pm">리야드 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.47115_39.61112"><span class="pt">메디나 4K 도보여행</span><span class="pm">메디나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.46868_39.61116"><span class="pt">메디나 예언자 모스크 라이브</span><span class="pm">메디나 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.42250_39.82611"><span class="pt">메카 대성원 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.80654_37.94765"><span class="pt">빠니보틀 | 사우디 알울라 헤그라</span><span class="pm">알울라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.74883_46.53066"><span class="pt">빠니보틀 | 사우디아라비아 리야드 여행</span><span class="pm">사우디아라비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=28.00589_35.20270"><span class="pt">세계는요지경 | 사우디 네옴시티 탐방</span><span class="pm">사우디아라비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.76762_46.64306"><span class="pt">세계는요지경 | 사우디아라비아 리야드 지하철 여행</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=27.99757_35.18373"><span class="pt">세계는요지경 | 사우디아라비아 유령도시 여행</span><span class="pm">사우디아라비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.21640_42.50530"><span class="pt">아브하 4K 도보여행</span><span class="pm">아브하 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.79150_37.95400"><span class="pt">알울라 헤그라 4K 도보여행</span><span class="pm">알울라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.27940_50.20800"><span class="pt">알코바르 코르니쉬 4K 도보여행</span><span class="pm">알코바르 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.48580_39.19250"><span class="pt">제다 알 발라드 4K 도보여행</span><span class="pm">제다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.49012_39.18624"><span class="pt">젯다 4K 도보여행</span><span class="pm">젯다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.86581_46.41561"><span class="pt">초마드 | 사우디 리야드 디리야</span><span class="pm">리야드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.95004_46.00264"><span class="pt">초마드 | 사우디 리야드 세계의끝</span><span class="pm">리야드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.63892_46.71601"><span class="pt">초마드 | 사우디아라비아 시장 여행</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.27030_40.41580"><span class="pt">타이프 4K 도보여행</span><span class="pm">타이프 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>이스라엘 <span class="cnt">21곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.82464_35.76673"><span class="pt">YTN</span><span class="pm">이스라엘</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.70087_35.29719"><span class="pt">나자렛 4K 도보여행</span><span class="pm">나자렛 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.68373_35.59848"><span class="pt">마사다 4K 도보여행</span><span class="pm">마사다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.91591_35.29343"><span class="pt">북이스라엘 갈릴리 스카이라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.77885_35.22579"><span class="pt">빠니보틀 | 이스라엘 여행</span><span class="pm">이스라엘</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.92800_35.08200"><span class="pt">아크레 구시가지 4K 도보여행</span><span class="pm">아크레 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.55805_34.94821"><span class="pt">에일라트 4K 도보여행</span><span class="pm">에일라트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.50860_34.92080"><span class="pt">엘라트 산호초 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.76904_35.21633"><span class="pt">예루살렘 4K 도보여행</span><span class="pm">예루살렘 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.77840_35.22970"><span class="pt">예루살렘 구시가지 4K 도보여행</span><span class="pm">예루살렘 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.78472_35.21250"><span class="pt">예루살렘 마하네 예후다 시장 먹거리</span><span class="pm">예루살렘 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.77670_35.23450"><span class="pt">예루살렘 서쪽 벽 · 라이브 검색</span><span class="pm">예루살렘 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.77608_35.23331"><span class="pt">예루살렘 통곡의 벽 라이브</span><span class="pm">예루살렘 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.77802_35.23530"><span class="pt">초마드 | 예루살렘 구시가지</span><span class="pm">예루살렘</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.08088_34.78057"><span class="pt">텔아비브 4K 도보여행</span><span class="pm">텔아비브 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.08316_34.76762"><span class="pt">텔아비브 라이브 캠</span><span class="pm">텔아비브 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.06806_34.78194"><span class="pt">텔아비브 사로나 마켓 먹거리</span><span class="pm">텔아비브 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.05400_34.75200"><span class="pt">텔아비브 자파 4K 도보여행</span><span class="pm">텔아비브 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.06837_34.76855"><span class="pt">텔아비브 카멜 시장 먹거리</span><span class="pm">텔아비브 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.08000_34.78000"><span class="pt">텔아비브 카페 투어</span><span class="pm">텔아비브 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.81580_34.98710"><span class="pt">하이파 바하이 가든 4K 도보여행</span><span class="pm">하이파 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>요르단 <span class="cnt">15곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.71599_35.79392"><span class="pt">마다바 4K 도보여행</span><span class="pm">마다바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.53200_35.00600"><span class="pt">아카바 4K 도보여행</span><span class="pm">아카바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.52667_35.00778"><span class="pt">아카바 4K 도보여행</span><span class="pm">아카바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.95522_35.94503"><span class="pt">암만 4K 도보여행</span><span class="pm">암만 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.95150_35.93950"><span class="pt">암만 로마 극장 4K 도보여행</span><span class="pm">암만 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.94972_35.93278"><span class="pt">암만 시장 먹거리</span><span class="pm">암만 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.53200_35.41900"><span class="pt">와디 럼 4K 도보여행</span><span class="pm">와디럼 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.32217_35.45486"><span class="pt">와디무사 4K 도보여행</span><span class="pm">와디무사 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.32584_35.47457"><span class="pt">요르단 페트라 라이브 캠</span><span class="pm">페트라 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.28082_35.89929"><span class="pt">제라시 4K 도보여행</span><span class="pm">제라시 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.95448_35.93671"><span class="pt">채코제 | 요르단 암만 여행</span><span class="pm">요르단</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.34977_35.37648"><span class="pt">채코제 | 요르단 페트라 여행</span><span class="pm">요르단</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.95157_35.92396"><span class="pt">초마드 | 요르단 암만 여행</span><span class="pm">요르단</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.32220_35.45220"><span class="pt">페트라 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.32096_35.47895"><span class="pt">페트라 드론 항공뷰</span><span class="pm">페트라 · 드론 항공뷰·야경</span></a></li>
+</ul></section>
+<section class="group">
+<h2>이란 <span class="cnt">15곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.31039_58.93108"><span class="pt">Ashgabat</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.88454_59.06856"><span class="pt">Imam Reza Shrine, Mashhad, Iran</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.49961_-0.13088"><span class="pt">Tehran vows to strike US bases in Europe if they are used to attack Iran | BBC News</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.29749_59.60592"><span class="pt">마슈하드 4K 도보여행</span><span class="pm">마슈하드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.60602_52.53780"><span class="pt">시라즈 4K 도보여행</span><span class="pm">시라즈 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.89722_54.36750"><span class="pt">야즈드 4K 도보여행</span><span class="pm">야즈드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.64753_54.56435"><span class="pt">이란</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.67079_51.66500"><span class="pt">이스파한 4K 도보여행</span><span class="pm">이스파한 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.98765_51.44289"><span class="pt">카샨 4K 도보여행</span><span class="pm">카샨 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67304_51.42313"><span class="pt">캡틴따거 | 이란 테헤란 그랜드바자르</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68925_51.38960"><span class="pt">캡틴따거 | 이란 테헤란 여행</span><span class="pm">이란</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.08000_46.29190"><span class="pt">타브리즈 4K 도보여행</span><span class="pm">타브리즈 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69439_51.42151"><span class="pt">테헤란 4K 도보여행</span><span class="pm">테헤란 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67990_51.42050"><span class="pt">테헤란 골레스탄 궁전 4K 도보여행</span><span class="pm">테헤란 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79922_48.51456"><span class="pt">하마단 4K 도보여행</span><span class="pm">하마단 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>카타르 <span class="cnt">11곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.36091_51.52474"><span class="pt">곽튜브 | 카타르 도하 펄</span><span class="pm">카타르</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28545_51.53096"><span class="pt">도하 4K 도보여행</span><span class="pm">도하 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28667_51.53333"><span class="pt">도하 드론 항공뷰</span><span class="pm">도하 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28278_51.52571"><span class="pt">도하 메트로</span><span class="pm">도하 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28666_51.53316"><span class="pt">도하 수크 와키프 4K 도보여행</span><span class="pm">전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.36000_51.52600"><span class="pt">도하 카타라 4K 도보여행</span><span class="pm">도하 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28647_51.53630"><span class="pt">도하 카페 투어</span><span class="pm">도하 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.29186_51.54159"><span class="pt">도하 코르니시 라이브 캠</span><span class="pm">도하 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.36800_51.55000"><span class="pt">도하 펄 4K 도보여행</span><span class="pm">도하 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.31088_51.50818"><span class="pt">채코제 | 카타르 여행</span><span class="pm">카타르</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28706_51.53286"><span class="pt">초마드 | 카타르 도하 여행</span><span class="pm">카타르</span></a></li>
+</ul></section>
+<section class="group">
+<h2>오만 <span class="cnt">8곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.93330_57.53330"><span class="pt">니즈와 4K 도보여행</span><span class="pm">니즈와 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.58413_58.40778"><span class="pt">무스카트 4K 도보여행</span><span class="pm">무스카트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.58889_58.40833"><span class="pt">무스카트 드론 항공뷰</span><span class="pm">무스카트 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.61670_58.56670"><span class="pt">무스카트 무트라 수크 4K 도보여행</span><span class="pm">무스카트 · 전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.58400_58.40900"><span class="pt">무스카트 술탄 카부스 모스크 4K 여행</span><span class="pm">무스카트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.52980_58.66585"><span class="pt">무스카트 야티 해안 라이브</span><span class="pm">무스카트 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.01510_54.09240"><span class="pt">살랄라 4K 도보여행</span><span class="pm">살랄라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.61236_58.59381"><span class="pt">초마드 | 오만 여행</span><span class="pm">오만</span></a></li>
+</ul></section>
+<section class="group">
+<h2>레바논 <span class="cnt">6곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.76805_13.54989"><span class="pt">레바논 트리폴리 396</span><span class="pm">레바논</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.89332_35.50157"><span class="pt">베이루트 4K 도보여행</span><span class="pm">베이루트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.89806_35.50583"><span class="pt">베이루트 라이브 캠</span><span class="pm">베이루트 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.89380_35.50180"><span class="pt">베이루트 코르니쉬 4K 도보여행</span><span class="pm">베이루트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.12000_35.64700"><span class="pt">비블로스 4K 도보여행</span><span class="pm">비블로스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.89592_35.47843"><span class="pt">캡틴따거 | 레바논 여행</span><span class="pm">레바논</span></a></li>
+</ul></section>
+<section class="group">
+<h2>이라크 <span class="cnt">6곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.31520_44.36610"><span class="pt">바그다드 4K 도보여행</span><span class="pm">바그다드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.34058_44.40088"><span class="pt">바그다드 4K 도보여행</span><span class="pm">바그다드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=30.50852_47.78040"><span class="pt">바스라 4K 도보여행</span><span class="pm">바스라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.55705_45.44260"><span class="pt">술레이마니야 4K 도보여행</span><span class="pm">술레이마니야 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.19110_44.00910"><span class="pt">에르빌 성채 4K 도보여행</span><span class="pm">에르빌 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.30617_44.38722"><span class="pt">테디여행기 | 이라크 여행</span><span class="pm">이라크</span></a></li>
+</ul></section>
+<section class="group">
+<h2>바레인 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.22850_50.58600"><span class="pt">마나마 4K 도보여행</span><span class="pm">마나마 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.22787_50.58565"><span class="pt">마나마 4K 도보여행</span><span class="pm">마나마 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>쿠웨이트 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.37590_47.97740"><span class="pt">쿠웨이트시티 4K 도보여행</span><span class="pm">쿠웨이트시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.50000_47.75000"><span class="pt">쿠웨이트시티 4K 도보여행</span><span class="pm">쿠웨이트시티 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>예멘 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.78959_45.02850"><span class="pt">아덴 4K 도보여행</span><span class="pm">아덴 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>팔레스타인 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.70430_35.20760"><span class="pt">베들레헴 예수탄생교회 4K 도보여행</span><span class="pm">베들레헴 · 4K 도보여행</span></a></li>
+</ul></section>
+<p class="note">※ 장소 제목을 누르면 나눔N 지도가 해당 위치로 열립니다. 영상은 각 원본 게시자(유튜브 등)로 연결됩니다.</p>
+<section class="panel" style="margin-top:20px"><h2>테마별로 둘러보기</h2><div class="chips"><a class="chip" href="/places/theme/live-cam/">실시간 라이브 캠·CCTV <span class="n">768</span></a><a class="chip" href="/places/theme/drone-night/">드론 항공뷰·야경 <span class="n">508</span></a><a class="chip" href="/places/theme/ride/">드라이브·기차·배·케이블카 <span class="n">389</span></a><a class="chip" href="/places/theme/market-food/">전통시장·맛집·길거리 음식 <span class="n">612</span></a><a class="chip" href="/places/theme/cafe-resort/">카페·온천·리조트·축제 <span class="n">649</span></a><a class="chip" href="/places/theme/walking/">4K 도보여행 <span class="n">3,208</span></a></div></section>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>

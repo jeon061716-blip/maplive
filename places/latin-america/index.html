@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중남미·카리브 실시간 라이브 캠·4K 도보여행 영상 지도 (422곳) | 나눔N</title>
+<meta name="description" content="멕시코시티·리우데자네이루·부에노스아이레스·쿠스코·아바나 등 중남미와 카리브의 영상. 중남미·카리브 기준 총 422곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/latin-america/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="중남미·카리브 실시간 라이브 캠·4K 도보여행 영상 지도 (422곳) | 나눔N">
+<meta property="og:description" content="멕시코시티·리우데자네이루·부에노스아이레스·쿠스코·아바나 등 중남미와 카리브의 영상. 중남미·카리브 기준 총 422곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/latin-america/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}, {"@type": "ListItem", "position": 3, "name": "중남미·카리브", "item": "https://maplive1.vercel.app/places/latin-america/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <a href="/places/">전체 지역·테마</a> <span>›</span> <b>중남미·카리브</b></nav>
+<section class="hero"><h1>중남미·카리브 실시간 라이브 캠·4K 도보여행 영상 지도</h1><p class="lede">멕시코시티·리우데자네이루·부에노스아이레스·쿠스코·아바나 등 중남미와 카리브의 영상. <strong>422곳</strong>의 장소가 등록되어 있습니다.</p><div class="actions"><a class="btn" href="https://maplive1.vercel.app/">나눔N 지도 열기</a></div><div class="pills"><span class="pill">등록 장소 <b>422곳</b></span><span class="pill gray">실시간 라이브 캠·CCTV <b>45</b></span><span class="pill gray">드론 항공뷰·야경 <b>24</b></span><span class="pill gray">드라이브·기차·배·케이블카 <b>16</b></span><span class="pill gray">전통시장·맛집·길거리 음식 <b>27</b></span><span class="pill gray">카페·온천·리조트·축제 <b>24</b></span><span class="pill gray">4K 도보여행 <b>227</b></span></div></section>
+<section class="panel"><h2>아메리카 다른 지역</h2><div class="chips"><a class="chip current" href="/places/latin-america/" aria-current="page">중남미·카리브 <span class="n">422</span></a><a class="chip" href="/places/north-america/">북미(미국·캐나다) <span class="n">714</span></a></div></section>
+<section class="group">
+<h2>멕시코 <span class="cnt">84곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.01870_-101.25600"><span class="pt">과나후아토 4K 도보여행</span><span class="pm">과나후아토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.01858_-101.25910"><span class="pt">과나후아토 라이브 캠</span><span class="pm">과나후아토 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.67360_-103.34400"><span class="pt">과달라하라 4K 도보여행</span><span class="pm">과달라하라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.67738_-103.34749"><span class="pt">과달라하라 4K 도보여행</span><span class="pm">과달라하라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.67845_-103.33569"><span class="pt">과달라하라 라이브 캠</span><span class="pm">과달라하라 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.67723_-103.34699"><span class="pt">과달라하라 산 후안 데 디오스 시장 먹거리</span><span class="pm">과달라하라 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.83333_-104.83333"><span class="pt">두랑고 4K 도보여행</span><span class="pm">두랑고 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.12183_-101.68253"><span class="pt">레온 4K 도보여행</span><span class="pm">레온 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.97528_-109.78417"><span class="pt">로스카보스 라이브 캠</span><span class="pm">로스카보스 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.89389_-109.92006"><span class="pt">로스카보스 리조트</span><span class="pm">로스카보스 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.50807_-87.22870"><span class="pt">리비에라 마야 리조트</span><span class="pm">리비에라 마야 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.22163_-106.41885"><span class="pt">마사틀란 4K 도보여행</span><span class="pm">마사틀란 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.21667_-106.41667"><span class="pt">마사틀란 먹거리</span><span class="pm">시날로아 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.96740_-89.62370"><span class="pt">메리다 4K 도보여행</span><span class="pm">메리다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.96700_-89.62318"><span class="pt">메리다 4K 도보여행</span><span class="pm">메리다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.96722_-89.62361"><span class="pt">메리다 시장 먹거리</span><span class="pm">메리다 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42700_-99.16767"><span class="pt">멕시코시티 독립의 천사 라이브</span><span class="pm">멕시코시티 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42847_-99.12766"><span class="pt">멕시코시티 드론 항공뷰</span><span class="pm">멕시코시티 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43278_-99.13306"><span class="pt">멕시코시티 디아 데 무에르토스 축제</span><span class="pm">멕시코시티 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42600_-99.12400"><span class="pt">멕시코시티 라 메르세드 시장 먹거리</span><span class="pm">멕시코시티 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42534_-99.13294"><span class="pt">멕시코시티 메트로</span><span class="pm">멕시코시티 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43261_-99.13321"><span class="pt">멕시코시티 소칼로 4K 도보여행</span><span class="pm">멕시코시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43265_-99.13320"><span class="pt">멕시코시티 소칼로 라이브 캠</span><span class="pm">멕시코시티 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43263_-99.13318"><span class="pt">멕시코시티 죽은 자들의 날</span><span class="pm">멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42000_-99.18000"><span class="pt">멕시코시티 차풀테펙 공원 4K 도보여행</span><span class="pm">멕시코시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.41955_-99.15738"><span class="pt">멕시코시티 추레리아 엘 모로 추로스 맛집 식당</span><span class="pm">멕시코시티 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43572_-99.13761"><span class="pt">멕시코시티 카페 데 타코바 카페</span><span class="pm">멕시코시티 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.43333_-99.13333"><span class="pt">멕시코시티 카페 투어</span><span class="pm">멕시코시티 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.35377_-99.13589"><span class="pt">멕시코시티 케이블버스</span><span class="pm">멕시코시티 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.70078_-101.18443"><span class="pt">모렐리아 4K 도보여행</span><span class="pm">모렐리아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.68435_-100.31721"><span class="pt">몬테레이 4K 도보여행</span><span class="pm">몬테레이 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.68440_-100.31810"><span class="pt">몬테레이 드론 항공뷰</span><span class="pm">몬테레이 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.66940_-100.30870"><span class="pt">몬테레이 마크로플라사 4K 도보여행</span><span class="pm">몬테레이 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.68812_-88.19936"><span class="pt">바야돌리드 4K 도보여행</span><span class="pm">바야돌리드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.18095_-96.14290"><span class="pt">베라크루스 4K 도보여행</span><span class="pm">베라크루스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.20000_-96.13300"><span class="pt">베라크루스 말레콘 4K 도보여행</span><span class="pm">베라크루스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.29054_-99.09577"><span class="pt">빠니보틀 | 멕시코 인형의 섬 여행</span><span class="pm">멕시코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.15275_-86.84258"><span class="pt">빠니보틀 | 멕시코 칸쿤 여행</span><span class="pm">멕시코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.64993_-98.99918"><span class="pt">빠니보틀 | 멕시코 톨란톤고 온천</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.14741_-96.80093"><span class="pt">빠니보틀 | 멕시코 환각 버섯 마을 여행</span><span class="pm">멕시코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42461_-99.15200"><span class="pt">빠니보틀 | 멕시코시티 루차 리브레</span><span class="pm">멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.09162_-102.93340"><span class="pt">사카테카스 4K 도보여행</span><span class="pm">사카테카스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.50000_-100.49491"><span class="pt">산루이스포토시 4K 도보여행</span><span class="pm">산루이스포토시 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.91528_-100.74389"><span class="pt">산미겔 데 아옌데 시장 먹거리</span><span class="pm">산미겔 데 아옌데 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.91400_-100.74300"><span class="pt">산미겔데아옌데 4K 도보여행</span><span class="pm">산미겔데아옌데 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.73700_-92.63760"><span class="pt">산크리스토발 데 라스 카사스 4K 도보여행</span><span class="pm">산크리스토발 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.34986_-99.16198"><span class="pt">세계는요지경 | 멕시코시티 여행</span><span class="pm">멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.26500_-99.10280"><span class="pt">소치밀코 4K 도보여행</span><span class="pm">멕시코시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.88049_-102.29672"><span class="pt">아과스칼리엔테스 4K 도보여행</span><span class="pm">아과스칼리엔테스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.84942_-99.90891"><span class="pt">아카풀코 4K 도보여행</span><span class="pm">아카풀코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.08874_-110.96677"><span class="pt">에르모시요 4K 도보여행</span><span class="pm">에르모시요 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.32077_-99.15147"><span class="pt">여락이들 | 멕시코 여행</span><span class="pm">멕시코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.05840_-96.72728"><span class="pt">오아하카 20 데 노비엠브레 시장</span><span class="pm">오아하카 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.06000_-96.72500"><span class="pt">오악사카 4K 도보여행</span><span class="pm">오악사카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.06025_-96.72544"><span class="pt">오악사카 4K 도보여행</span><span class="pm">오악사카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.06056_-96.72528"><span class="pt">오악사카 시장 먹거리</span><span class="pm">오악사카 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.26336_-99.10474"><span class="pt">원지의 하루 | 멕시코시티 코요아칸</span><span class="pm">멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.23000_-86.73000"><span class="pt">이슬라 무헤레스 4K 도보여행</span><span class="pm">이슬라무헤레스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.68430_-88.56780"><span class="pt">치첸이트사 4K 도보여행</span><span class="pm">치첸이트사 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.68306_-88.56861"><span class="pt">치첸이트사 드론 항공뷰</span><span class="pm">치첸이트사 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.89050_-109.91670"><span class="pt">카보 산 루카스 4K 도보여행</span><span class="pm">카보산루카스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.17429_-86.84656"><span class="pt">칸쿤 4K 도보여행</span><span class="pm">칸쿤 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.16056_-86.84750"><span class="pt">칸쿤 드론 항공뷰</span><span class="pm">칸쿤 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.08944_-86.76992"><span class="pt">칸쿤 리조트 투어</span><span class="pm">칸쿤 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.10735_-86.76253"><span class="pt">칸쿤 해변 라이브</span><span class="pm">칸쿤 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.84073_-90.51676"><span class="pt">캄페체 4K 도보여행</span><span class="pm">캄페체 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.58880_-100.38990"><span class="pt">케레타로 4K 도보여행</span><span class="pm">케레타로 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.58806_-100.38806"><span class="pt">케레타로 4K 도보여행</span><span class="pm">케레타로 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.58333_-100.38333"><span class="pt">케레타로 먹거리</span><span class="pm">케레타로 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.43206_-86.92069"><span class="pt">코수멜 4K 도보여행</span><span class="pm">코수멜 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.35000_-99.16200"><span class="pt">코요아칸 4K 도보여행</span><span class="pm">멕시코시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.54756_-86.92914"><span class="pt">코주멜 부카노스 비치 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.80209_-107.39421"><span class="pt">쿨리아칸 4K 도보여행</span><span class="pm">쿨리아칸 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.55600_-99.60500"><span class="pt">타스코 4K 도보여행</span><span class="pm">타스코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.27011_-97.89487"><span class="pt">탐피코 4K 도보여행</span><span class="pm">탐피코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.69250_-98.84380"><span class="pt">테오티우아칸 피라미드 4K 여행</span><span class="pm">테오티우아칸</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.54389_-103.41898"><span class="pt">토레온 4K 도보여행</span><span class="pm">토레온 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.21140_-87.46540"><span class="pt">툴룸 4K 도보여행</span><span class="pm">툴룸 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.50270_-117.00371"><span class="pt">티후아나 4K 도보여행</span><span class="pm">티후아나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.60700_-105.23400"><span class="pt">푸에르토 바야르타 말레콘 4K 도보여행</span><span class="pm">푸에르토바야르타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.04330_-98.19800"><span class="pt">푸에블라 4K 도보여행</span><span class="pm">푸에블라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.04778_-98.20723"><span class="pt">푸에블라 4K 도보여행</span><span class="pm">푸에블라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.03333_-98.18333"><span class="pt">푸에블라 먹거리</span><span class="pm">푸에블라 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.62960_-87.07390"><span class="pt">플라야 델 카르멘 5번가 4K 도보여행</span><span class="pm">플라야델카르멘 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>브라질 <span class="cnt">65곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.67861_-49.25389"><span class="pt">고이아니아 4K 도보여행</span><span class="pm">고이아니아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-5.79500_-35.20944"><span class="pt">나탈 4K 도보여행</span><span class="pm">나탈 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.04760_-34.87700"><span class="pt">레시피 4K 도보여행</span><span class="pm">레시피 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.05389_-34.88111"><span class="pt">레시피 4K 도보여행</span><span class="pm">레시피 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.12235_-34.93215"><span class="pt">레시피 보아비아젬 전망 라이브</span><span class="pm">레시피 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.05849_-34.88482"><span class="pt">레시피 해변 라이브 캠</span><span class="pm">레시피 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.95190_-43.21050"><span class="pt">리우 그리스도 구세주상 4K 도보여행</span><span class="pm">리우데자네이루 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.95192_-43.21046"><span class="pt">리우 그리스도상 드론 항공뷰</span><span class="pm">리우 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.92155_-43.18603"><span class="pt">리우 산타테레사 트램</span><span class="pm">리우 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.94920_-43.15450"><span class="pt">리우 슈가로프 산 4K 여행</span><span class="pm">리우데자네이루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.94949_-43.15616"><span class="pt">리우 슈가로프 케이블카</span><span class="pm">리우 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.91101_-43.20937"><span class="pt">리우 카니발</span><span class="pm">리우 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.90280_-43.20778"><span class="pt">리우 카니발</span><span class="pm">리우데자네이루 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.95195_-43.21058"><span class="pt">리우 코르코바도 기차</span><span class="pm">리우 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.97110_-43.18220"><span class="pt">리우 코파카바나 · 라이브 검색</span><span class="pm">리우 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.96731_-43.17895"><span class="pt">리우 코파카바나 팰리스 객실 투어</span><span class="pm">리우데자네이루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.98620_-43.18900"><span class="pt">리우 코파카바나 해변 라이브</span><span class="pm">리우 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.90642_-43.18223"><span class="pt">리우데자네이루 라이브 캠</span><span class="pm">리우데자네이루 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.10194_-60.02500"><span class="pt">마나우스 4K 도보여행</span><span class="pm">마나우스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.10000_-60.02000"><span class="pt">마나우스 아마조나스 극장 4K 도보여행</span><span class="pm">마나우스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.13028_-60.02341"><span class="pt">마나우스 아마조나스 극장 라이브</span><span class="pm">마나우스 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-9.64768_-35.73393"><span class="pt">마세이오 4K 도보여행</span><span class="pm">마세이오 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.00545_-48.61327"><span class="pt">발네아리우 캄보리우 아틀란티카 대로 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-1.45583_-48.50444"><span class="pt">벨렝 4K 도보여행</span><span class="pm">벨렝 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-19.91670_-43.93450"><span class="pt">벨루오리존치 4K 도보여행</span><span class="pm">벨루오리존치 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-19.92083_-43.93778"><span class="pt">벨루오리존치 4K 도보여행</span><span class="pm">벨루오리존치 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.47028_-35.72861"><span class="pt">보니투 4K 도보여행</span><span class="pm">보니투 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-15.79390_-47.88280"><span class="pt">브라질리아 4K 도보여행</span><span class="pm">브라질리아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-15.79389_-47.88278"><span class="pt">브라질리아 드론 항공뷰</span><span class="pm">브라질리아 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.27963_-40.31500"><span class="pt">비토리아 4K 도보여행</span><span class="pm">비토리아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.97140_-38.50110"><span class="pt">사우바도르 펠로리뉴 4K 도보여행</span><span class="pm">사우바도르 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.96083_-46.33361"><span class="pt">산투스 4K 도보여행</span><span class="pm">산투스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.97563_-38.49096"><span class="pt">살바도르 4K 도보여행</span><span class="pm">살바도르 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.00000_-38.51667"><span class="pt">살바도르 드론 항공뷰</span><span class="pm">살바도르 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.54750_-46.63611"><span class="pt">상파울루 4K 도보여행</span><span class="pm">상파울루 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.55000_-46.63333"><span class="pt">상파울루 드론 항공뷰</span><span class="pm">상파울루 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.54170_-46.63000"><span class="pt">상파울루 메르카도 무니시팔 4K 도보여행</span><span class="pm">상파울루 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.54173_-46.62952"><span class="pt">상파울루 시립시장</span><span class="pm">상파울루 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.56544_-46.65120"><span class="pt">상파울루 아베니다 파울리스타 라이브</span><span class="pm">상파울루 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.55649_-46.66181"><span class="pt">상파울루 아베니다 파울리스타 라이브 캠</span><span class="pm">상파울루 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.56139_-46.65639"><span class="pt">상파울루 카페 투어</span><span class="pm">상파울루 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-10.91621_-37.07747"><span class="pt">아라카주 4K 도보여행</span><span class="pm">아라카주 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.38560_-43.50350"><span class="pt">오루 프레투 4K 도보여행</span><span class="pm">오루프레투 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.69526_-54.43667"><span class="pt">이과수 폭포 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-2.80023_-40.51638"><span class="pt">제리코아코아라 4K 도보여행</span><span class="pm">제리코아코아라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-7.11500_-34.86306"><span class="pt">조앙페소아 4K 도보여행</span><span class="pm">조앙페소아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-7.12160_-34.88203"><span class="pt">주앙페소아 4K 도보여행</span><span class="pm">주앙페소아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.91303_-43.18224"><span class="pt">채코제 | 브라질 리우 삼바 여행</span><span class="pm">브라질</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.91099_-43.19685"><span class="pt">채코제 | 브라질 리우 카니발 축제</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.98852_-43.24821"><span class="pt">채코제 | 브라질 리우 파벨라 여행</span><span class="pm">브라질</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.55686_-46.66141"><span class="pt">채코제 | 브라질 상파울루 여행</span><span class="pm">브라질</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.42840_-49.27330"><span class="pt">쿠리치바 4K 도보여행</span><span class="pm">쿠리치바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.42778_-49.27306"><span class="pt">쿠리치바 4K 도보여행</span><span class="pm">쿠리치바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.42972_-49.27111"><span class="pt">쿠리치바 라이브 캠</span><span class="pm">쿠리치바 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.97197_-43.18430"><span class="pt">테디여행기 | 브라질 리우데자네이루</span><span class="pm">브라질</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-5.08746_-42.80496"><span class="pt">테레지나 4K 도보여행</span><span class="pm">테레지나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-21.11028_-44.17806"><span class="pt">티라덴테스 4K 도보여행</span><span class="pm">티라덴테스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.21778_-44.71306"><span class="pt">파라티 4K 도보여행</span><span class="pm">파라티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.73190_-38.52670"><span class="pt">포르탈레자 4K 도보여행</span><span class="pm">포르탈레자 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.71722_-38.54306"><span class="pt">포르탈레자 4K 도보여행</span><span class="pm">포르탈레자 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.76194_-63.90389"><span class="pt">포르투벨류 4K 도보여행</span><span class="pm">포르투벨류 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-30.03250_-51.23038"><span class="pt">포르투알레그리 4K 도보여행</span><span class="pm">포르투알레그리 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.59540_-48.54800"><span class="pt">플로리아노폴리스 4K 도보여행</span><span class="pm">플로리아노폴리스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.59667_-48.54917"><span class="pt">플로리아노폴리스 4K 도보여행</span><span class="pm">플로리아노폴리스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.57478_-48.42584"><span class="pt">플로리아노폴리스 바라 다 라고아 라이브</span><span class="pm">플로리아노폴리스 · 실시간 라이브 캠·CCTV</span></a></li>
+</ul></section>
+<section class="group">
+<h2>아르헨티나 <span class="cnt">41곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.92068_-57.95376"><span class="pt">라플라타 4K 도보여행</span><span class="pm">라플라타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-32.95936_-60.66170"><span class="pt">로사리오 4K 도보여행</span><span class="pm">로사리오 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-38.00550_-57.54260"><span class="pt">마르델플라타 4K 도보여행</span><span class="pm">마르델플라타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-38.00415_-57.54044"><span class="pt">마르델플라타 해변 라이브</span><span class="pm">마르델플라타 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-32.88950_-68.84580"><span class="pt">멘도사 4K 도보여행</span><span class="pm">멘도사 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-32.88946_-68.84582"><span class="pt">멘도사 4K 도보여행</span><span class="pm">멘도사 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.13350_-71.31030"><span class="pt">바릴로체 4K 도보여행</span><span class="pm">바릴로체 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.13371_-71.31033"><span class="pt">바릴로체 나우엘 우아피 호수 라이브</span><span class="pm">바릴로체 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60830_-58.37120"><span class="pt">부에노스아이레스 5월 광장 4K 도보여행</span><span class="pm">부에노스아이레스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60389_-58.38139"><span class="pt">부에노스아이레스 드론 항공뷰</span><span class="pm">부에노스아이레스 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.61844_-58.37274"><span class="pt">부에노스아이레스 라 브리가다 아사도 맛집 식당</span><span class="pm">부에노스아이레스 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.58750_-58.39300"><span class="pt">부에노스아이레스 레콜레타 4K 도보여행</span><span class="pm">부에노스아이레스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.62056_-58.37167"><span class="pt">부에노스아이레스 먹거리</span><span class="pm">부에노스아이레스 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.61905_-58.37251"><span class="pt">부에노스아이레스 산텔모 시장</span><span class="pm">부에노스아이레스 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60371_-58.38163"><span class="pt">부에노스아이레스 오벨리스코 드론</span><span class="pm">부에노스아이레스 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60361_-58.38167"><span class="pt">부에노스아이레스 오벨리스크 라이브</span><span class="pm">부에노스아이레스 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60750_-58.37350"><span class="pt">부에노스아이레스 지하철</span><span class="pm">부에노스아이레스 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.63400_-58.36300"><span class="pt">부에노스아이레스 카미니토 4K 도보여행</span><span class="pm">부에노스아이레스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60869_-58.37814"><span class="pt">부에노스아이레스 카페 토르토니 카페</span><span class="pm">부에노스아이레스 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.59740_-58.41600"><span class="pt">부에노스아이레스 카페 투어</span><span class="pm">부에노스아이레스 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.59265_-58.43637"><span class="pt">부에노스아이레스 팔레르모 카페</span><span class="pm">부에노스아이레스 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-54.65321_-68.44537"><span class="pt">빠니보틀 | 아르헨티나 우수아이아 여행</span><span class="pm">아르헨티나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-30.31547_-61.16451"><span class="pt">산타페 4K 도보여행</span><span class="pm">산타페 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-24.78300_-65.41100"><span class="pt">살타 4K 도보여행</span><span class="pm">살타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-24.80645_-65.41999"><span class="pt">살타 4K 도보여행</span><span class="pm">살타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.63936_-58.36257"><span class="pt">세계는요지경 | 아르헨티나 부에노스아이레스</span><span class="pm">아르헨티나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-49.33150_-72.88600"><span class="pt">엘 차텐 4K 트레킹</span><span class="pm">엘차텐</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.33790_-72.26480"><span class="pt">엘 칼라파테 4K 도보여행</span><span class="pm">엘칼라파테 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-54.80731_-68.30841"><span class="pt">우수아이아 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.69253_-54.44111"><span class="pt">이과수 폭포 드론 항공뷰</span><span class="pm">이과수 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.68060_-54.45387"><span class="pt">이과수 폭포 보트</span><span class="pm">이과수</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-31.42010_-64.18880"><span class="pt">코르도바 (아르헨티나) 4K 도보여행</span><span class="pm">코르도바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-31.40648_-64.18853"><span class="pt">코르도바 4K 도보여행</span><span class="pm">코르도바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.61038_-58.36221"><span class="pt">테디여행기 | 아르헨티나 부에노스아이레스 여행</span><span class="pm">아르헨티나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.04484_-65.36580"><span class="pt">투쿠만 4K 도보여행</span><span class="pm">투쿠만 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.49676_-73.13764"><span class="pt">페리토 모레노 빙하 4K 도보여행</span><span class="pm">드라이브·기차·배·케이블카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.47324_-73.04810"><span class="pt">페리토 모레노 빙하 크루즈</span><span class="pm">엘칼라파테 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.74000_-65.49900"><span class="pt">푸르마마르카 4K 도보여행</span><span class="pm">푸르마마르카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-42.76734_-65.03659"><span class="pt">푸에르토마드린 4K 도보여행</span><span class="pm">푸에르토마드린 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60956_-58.38879"><span class="pt">희철리즘 | 아르헨티나 부에노스아이레스 여행</span><span class="pm">아르헨티나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-31.41669_-64.18342"><span class="pt">희철리즘 | 아르헨티나 여행</span><span class="pm">아르헨티나</span></a></li>
+</ul></section>
+<section class="group">
+<h2>페루 <span class="cnt">38곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.04598_-77.03059"><span class="pt">Indigo Traveller | 페루 리마 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.06000_-77.03750"><span class="pt">리마 드론 항공뷰</span><span class="pm">리마 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.04318_-77.02824"><span class="pt">리마 라이브 캠</span><span class="pm">리마 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.12060_-77.02950"><span class="pt">리마 미라플로레스 라이브</span><span class="pm">리마 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.11722_-77.02056"><span class="pt">리마 산이시드로 시장 먹거리</span><span class="pm">리마 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.15265_-77.02246"><span class="pt">리마 센트랄 파인다이닝 맛집 식당</span><span class="pm">리마 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.11030_-77.02396"><span class="pt">리마 수리퀴초 시장</span><span class="pm">리마 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.04600_-77.03000"><span class="pt">리마 역사지구 4K 도보여행</span><span class="pm">리마 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.14167_-77.01667"><span class="pt">리마 카페 투어</span><span class="pm">리마 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.16314_-72.54513"><span class="pt">마추픽추 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.16310_-72.54500"><span class="pt">마추픽추 · 라이브 검색</span><span class="pm">마추픽추 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.15428_-72.52565"><span class="pt">마추픽추 기차 여행</span><span class="pm">아구아스칼리엔테스 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.16434_-72.54501"><span class="pt">마추픽추 드론 항공뷰</span><span class="pm">마추픽추 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-14.63416_-69.44688"><span class="pt">빠니보틀 | 페루 라린코나다 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.75417_-73.24514"><span class="pt">빠니보틀 | 페루 아마존 정글 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.74937_-73.24441"><span class="pt">빠니보틀 | 페루 아마존 화물선 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.14396_-77.02027"><span class="pt">세계는요지경 | 페루 리마 미라플로레스</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.12150_-77.02591"><span class="pt">세계는요지경 | 페루 리마 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.39890_-71.53500"><span class="pt">아레키파 4K 도보여행</span><span class="pm">아레키파 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.39899_-71.53747"><span class="pt">아레키파 4K 도보여행</span><span class="pm">아레키파 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-9.52614_-77.52869"><span class="pt">와라스 4K 도보여행</span><span class="pm">와라스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-14.08700_-75.76300"><span class="pt">와카치나 오아시스 4K 도보여행</span><span class="pm">와카치나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.51709_-71.97854"><span class="pt">원지의 하루 | 페루 쿠스코 여행</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.74814_-73.25290"><span class="pt">이키토스 4K 도보여행</span><span class="pm">이키토스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.16339_-72.54339"><span class="pt">직장인도 가능한 남미 3개국 배낭여행, 12박 14일 몰아보기ㅣ죽기 전 남미여행 꼭 도전해보세요!</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-6.23169_-77.86903"><span class="pt">차차포야스 4K 도보여행</span><span class="pm">차차포야스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-12.06305_-77.05055"><span class="pt">착한 생각이 절실히 필요한 아찔한 남미 여행-[몰아보기]</span><span class="pm">페루</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-6.77161_-79.83872"><span class="pt">치클라요 4K 도보여행</span><span class="pm">치클라요 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.51640_-71.97810"><span class="pt">쿠스코 4K 도보여행</span><span class="pm">쿠스코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.53188_-71.96701"><span class="pt">쿠스코 4K 도보여행</span><span class="pm">쿠스코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.52854_-71.96467"><span class="pt">쿠스코 드론 항공뷰</span><span class="pm">쿠스코 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.51690_-71.97860"><span class="pt">쿠스코 라이브 캠</span><span class="pm">쿠스코 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.52100_-71.97700"><span class="pt">쿠스코 산페드로 시장 먹거리</span><span class="pm">쿠스코 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.11600_-79.03000"><span class="pt">트루히요 4K 도보여행</span><span class="pm">트루히요 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-8.11599_-79.02998"><span class="pt">트루히요 4K 도보여행</span><span class="pm">트루히요 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.83000_-76.25000"><span class="pt">파라카스 4K 여행</span><span class="pm">파라카스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-15.84003_-70.02198"><span class="pt">푸노 4K 도보여행</span><span class="pm">푸노 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-15.84000_-70.02000"><span class="pt">푸노 티티카카 호수 4K 도보여행</span><span class="pm">푸노 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>콜롬비아 <span class="cnt">37곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.23200_-75.15800"><span class="pt">과타페 4K 도보여행</span><span class="pm">과타페 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=2.93001_-75.27973"><span class="pt">네이바 4K 도보여행</span><span class="pm">네이바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=5.07437_-75.50812"><span class="pt">마니살레스 4K 도보여행</span><span class="pm">마니살레스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.24420_-75.58121"><span class="pt">메데인 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.24500_-75.57151"><span class="pt">메데인 4K 도보여행</span><span class="pm">메데인 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.25020_-75.56758"><span class="pt">메데인 드론 항공뷰</span><span class="pm">메데인 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.24434_-75.57355"><span class="pt">메데인 라이브 캠</span><span class="pm">메데인 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.23083_-75.59056"><span class="pt">메데인 메트로케이블</span><span class="pm">메데인 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.25612_-75.57315"><span class="pt">메데인 시장 먹거리</span><span class="pm">메데인 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.20880_-75.56700"><span class="pt">메데인 엘 포블라도 4K 도보여행</span><span class="pm">메데인 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.01019_-74.82318"><span class="pt">바랑키야 4K 도보여행</span><span class="pm">바랑키야 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.60971_-74.08175"><span class="pt">보고타 4K 도보여행</span><span class="pm">보고타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.60583_-74.05639"><span class="pt">보고타 드론 항공뷰</span><span class="pm">보고타 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.59810_-74.07600"><span class="pt">보고타 볼리바르 광장 4K 도보여행</span><span class="pm">보고타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.61628_-74.08419"><span class="pt">보고타 팔로케마오 시장</span><span class="pm">보고타 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=7.16698_-73.10473"><span class="pt">부카라망가 4K 도보여행</span><span class="pm">부카라망가 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=3.41084_-76.58121"><span class="pt">브루스리 | 콜롬비아 여행</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.26973_-75.60256"><span class="pt">빠니보틀 | 콜롬비아 메데인 여행</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.78590_-75.85897"><span class="pt">빠니보틀 | 콜롬비아 산타크루스델이슬로테 섬</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.74451_-75.24126"><span class="pt">빠니보틀 | 콜롬비아 진흙 화산 여행</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.24040_-74.19900"><span class="pt">산타마르타 4K 도보여행</span><span class="pm">산타마르타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.23855_-74.19427"><span class="pt">산타마르타 4K 도보여행</span><span class="pm">산타마르타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.43573_-75.20289"><span class="pt">이바게 4K 도보여행</span><span class="pm">이바게 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.65338_-74.08363"><span class="pt">채코제 | 콜롬비아 보고타 여행</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=2.60652_-71.63086"><span class="pt">처음 만난 콜롬비아 여자가 알려주는 수도 보고타의 현실 [콜롬비아2]</span><span class="pm">콜롬비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.42327_-75.53425"><span class="pt">카르타헤나 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.39817_-75.49328"><span class="pt">카르타헤나 4K 도보여행</span><span class="pm">카르타헤나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.42250_-75.53920"><span class="pt">카르타헤나 드론 항공뷰</span><span class="pm">카르타헤나 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.42656_-75.54417"><span class="pt">카르타헤나 시장 먹거리</span><span class="pm">카르타헤나 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=3.45160_-76.53200"><span class="pt">칼리 4K 도보여행</span><span class="pm">칼리 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=3.43054_-76.51990"><span class="pt">칼리 4K 도보여행</span><span class="pm">칼리 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.63700_-75.57100"><span class="pt">코코라 계곡 4K 도보여행</span><span class="pm">살렌토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.63730_-75.56980"><span class="pt">콜롬비아 살렌토 카페</span><span class="pm">살렌토 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.07762_-72.46890"><span class="pt">쿠쿠타 4K 도보여행</span><span class="pm">쿠쿠타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=1.21456_-77.27846"><span class="pt">파스토 4K 도보여행</span><span class="pm">파스토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.78546_-75.78832"><span class="pt">페레이라 4K 도보여행</span><span class="pm">페레이라 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=4.60562_-74.05549"><span class="pt">희철리즘 | 콜롬비아 보고타</span><span class="pm">콜롬비아</span></a></li>
+</ul></section>
+<section class="group">
+<h2>칠레 <span class="cnt">29곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-29.90271_-71.25196"><span class="pt">라세레나 4K 도보여행</span><span class="pm">라세레나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-39.81413_-73.24599"><span class="pt">발디비아 4K 도보여행</span><span class="pm">발디비아 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.03600_-71.62963"><span class="pt">발파라이소 4K 도보여행</span><span class="pm">발파라이소 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.03847_-71.62877"><span class="pt">발파라이소 케이블카</span><span class="pm">발파라이소 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.04585_-71.61967"><span class="pt">발파라이소 해안 라이브</span><span class="pm">발파라이소 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.02445_-71.55176"><span class="pt">비냐델마르 4K 도보여행</span><span class="pm">비냐델마르 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.45694_-70.64827"><span class="pt">산티아고 4K 도보여행</span><span class="pm">산티아고 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.43720_-70.65060"><span class="pt">산티아고 광장 4K 도보여행</span><span class="pm">산티아고 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.42925_-70.64934"><span class="pt">산티아고 라 베가 시장</span><span class="pm">산티아고 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.43791_-70.65036"><span class="pt">산티아고 라이브 캠</span><span class="pm">산티아고 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.43368_-70.65103"><span class="pt">산티아고 메르카도 센트랄 먹거리</span><span class="pm">산티아고 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.42032_-70.62985"><span class="pt">산티아고 산크리스토발 케이블카</span><span class="pm">산티아고 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.41672_-70.60683"><span class="pt">산티아고 스카이 코스타네라 드론</span><span class="pm">산티아고 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.44020_-70.64420"><span class="pt">산티아고 지하철</span><span class="pm">산티아고 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.43278_-70.63583"><span class="pt">산티아고 카페 투어</span><span class="pm">산티아고 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.41750_-70.60667"><span class="pt">산티아고 코스타네라 센터 라이브</span><span class="pm">산티아고 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-18.47552_-70.30058"><span class="pt">아리카 4K 도보여행</span><span class="pm">아리카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.90900_-68.19900"><span class="pt">아타카마 사막 4K 도보여행</span><span class="pm">산페드로데아타카마 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-23.64637_-70.39800"><span class="pt">안토파가스타 4K 도보여행</span><span class="pm">안토파가스타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.11667_-109.36667"><span class="pt">이스터섬 4K 도보여행</span><span class="pm">이스터섬 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.21407_-70.15246"><span class="pt">이키케 4K 도보여행</span><span class="pm">이키케 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-42.47210_-73.77319"><span class="pt">카스트로 4K 도보여행</span><span class="pm">카스트로 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-38.73628_-72.59738"><span class="pt">테무코 4K 도보여행</span><span class="pm">테무코 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.94200_-73.40700"><span class="pt">토레스 델 파이네 4K 도보여행</span><span class="pm">토레스델파이네 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.31950_-72.98300"><span class="pt">푸에르토 바라스 4K 도보여행</span><span class="pm">푸에르토바라스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.47180_-72.93959"><span class="pt">푸에르토몬트 4K 도보여행</span><span class="pm">푸에르토몬트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.46930_-72.94237"><span class="pt">푸에르토몬트 4K 도보여행</span><span class="pm">푸에르토몬트 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-39.28223_-71.95427"><span class="pt">푸콘 4K 도보여행</span><span class="pm">푸콘 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-53.16380_-70.91710"><span class="pt">푼타 아레나스 4K 도보여행</span><span class="pm">푼타아레나스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>에콰도르 <span class="cnt">15곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=0.35000_-78.73333"><span class="pt">갈라파고스 4K 도보여행</span><span class="pm">갈라파고스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-2.19616_-79.88621"><span class="pt">과야킬 4K 도보여행</span><span class="pm">과야킬 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=2.19000_-79.88300"><span class="pt">과야킬 말레콘 4K 도보여행</span><span class="pm">과야킬 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-3.99313_-79.20422"><span class="pt">로하 4K 도보여행</span><span class="pm">로하 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=1.39290_-78.42300"><span class="pt">바뇨스 4K 도보여행</span><span class="pm">바뇨스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-1.24908_-78.61675"><span class="pt">암바토 4K 도보여행</span><span class="pm">암바토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.37768_-78.14089"><span class="pt">에콰도르 파파야크타 온천</span><span class="pm">파파야크타 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-2.90010_-79.00590"><span class="pt">쿠엥카 4K 도보여행</span><span class="pm">쿠엥카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-2.89530_-78.99630"><span class="pt">쿠엥카 4K 도보여행</span><span class="pm">쿠엥카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.22016_-78.51233"><span class="pt">키토 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.22985_-78.52495"><span class="pt">키토 4K 도보여행</span><span class="pm">키토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=0.22000_-78.51200"><span class="pt">키토 구시가지 4K 도보여행</span><span class="pm">키토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.21861_-78.50972"><span class="pt">키토 드론 항공뷰</span><span class="pm">키토 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.25000_-78.58333"><span class="pt">키토 카페 투어</span><span class="pm">키토 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.19246_-78.51833"><span class="pt">키토 텔레페리코 케이블카</span><span class="pm">키토 · 드라이브·기차·배·케이블카</span></a></li>
+</ul></section>
+<section class="group">
+<h2>볼리비아 <span class="cnt">12곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.49555_-68.13362"><span class="pt">Indigo Traveller | 볼리비아 라파스 여행</span><span class="pm">볼리비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.49550_-68.13300"><span class="pt">라파스 4K 도보여행</span><span class="pm">라파스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.50000_-68.15000"><span class="pt">라파스 4K 도보여행</span><span class="pm">라파스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.50472_-68.16333"><span class="pt">라파스 텔레페리코</span><span class="pm">라파스 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.20426_-67.51500"><span class="pt">빠니보틀 | 볼리비아 우유니 소금사막</span><span class="pm">볼리비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.56762_-68.09379"><span class="pt">세계는요지경 | 볼리비아 라파스 여행</span><span class="pm">볼리비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-19.01960_-65.26190"><span class="pt">수크레 4K 도보여행</span><span class="pm">수크레 · 전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-19.03332_-65.26274"><span class="pt">수크레 4K 도보여행</span><span class="pm">수크레 · 전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.45967_-66.82503"><span class="pt">우유니 4K 도보여행</span><span class="pm">우유니 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-20.13378_-67.48907"><span class="pt">우유니 소금사막 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-17.38195_-66.15995"><span class="pt">코차밤바 4K 도보여행</span><span class="pm">코차밤바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-19.58360_-65.75310"><span class="pt">포토시 4K 도보여행</span><span class="pm">포토시 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>쿠바 <span class="cnt">11곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.13530_-82.35896"><span class="pt">곽튜브 | 쿠바 여행기</span><span class="pm">쿠바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.15678_-81.24441"><span class="pt">바라데로 4K 도보여행</span><span class="pm">바라데로 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.02470_-75.82190"><span class="pt">산티아고 데 쿠바 4K 도보여행</span><span class="pm">산티아고데쿠바 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.14599_-80.45308"><span class="pt">시엔푸에고스 4K 도보여행</span><span class="pm">시엔푸에고스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.13608_-82.35003"><span class="pt">아바나 구시가지 라이브</span><span class="pm">아바나 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.14000_-82.38000"><span class="pt">아바나 말레콘 4K 도보여행</span><span class="pm">아바나 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.13527_-82.35971"><span class="pt">여락이들 | 쿠바 아바나 여행</span><span class="pm">쿠바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.15058_-82.35682"><span class="pt">채코제 | 쿠바 아바나 여행</span><span class="pm">쿠바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.13302_-82.38304"><span class="pt">쿠바 하바나 카페</span><span class="pm">하바나 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.80200_-79.98400"><span class="pt">트리니다드(쿠바) 4K 도보여행</span><span class="pm">트리니다드 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.13528_-82.35944"><span class="pt">하바나 드론 항공뷰</span><span class="pm">하바나 · 드론 항공뷰·야경</span></a></li>
+</ul></section>
+<section class="group">
+<h2>파나마 <span class="cnt">9곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.52411_-82.19396"><span class="pt">Los Angeles fc</span><span class="pm">파나마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.97145_-79.53418"><span class="pt">노마드션 | 파나마 여행</span><span class="pm">파나마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.34000_-82.24200"><span class="pt">보카스 델 토로 4K 도보여행</span><span class="pm">보카스델토로 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.77800_-82.43400"><span class="pt">보케테 4K 도보여행</span><span class="pm">보케테 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.97110_-79.53470"><span class="pt">파나마 메트로</span><span class="pm">파나마시티 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.99500_-79.59000"><span class="pt">파나마 운하 미라플로레스 4K 여행</span><span class="pm">파나마시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.62436_-80.13935"><span class="pt">파나마 카노피 로지 조류 급식대 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.94557_-79.53105"><span class="pt">파나마시티 스카이라인 라이브</span><span class="pm">파나마시티 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.95700_-79.53600"><span class="pt">파나마시티 카스코 비에호 4K 도보여행</span><span class="pm">파나마시티 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>코스타리카 <span class="cnt">8곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.46000_-84.64200"><span class="pt">라 포르투나 아레날 화산 4K 여행</span><span class="pm">라포르투나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.39200_-84.13700"><span class="pt">마누엘 안토니오 국립공원 4K 도보여행</span><span class="pm">마누엘안토니오 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.30100_-84.82000"><span class="pt">몬테베르데 4K 도보여행</span><span class="pm">몬테베르데 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.93250_-84.08000"><span class="pt">산호세 카페 투어</span><span class="pm">산호세 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.93277_-84.07961"><span class="pt">산호세(코스타리카) 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.48860_-84.72397"><span class="pt">코스타리카 타바콘 온천</span><span class="pm">아레날 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.29841_-85.83995"><span class="pt">타마린도 디리아 해변 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.61400_-84.62900"><span class="pt">하코 비치 4K 도보여행</span><span class="pm">하코 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>과테말라 <span class="cnt">7곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.63490_-90.50690"><span class="pt">과테말라시티 4K 도보여행</span><span class="pm">과테말라시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.55957_-90.73425"><span class="pt">곽튜브 | 과테말라 안티구아</span><span class="pm">과테말라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.55678_-90.73373"><span class="pt">곽튜브 | 과테말라 여행</span><span class="pm">과테말라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.73610_-91.14410"><span class="pt">아티틀란 호수 4K 도보여행</span><span class="pm">파나하첼 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.55857_-90.73378"><span class="pt">안티구아 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.55750_-90.73333"><span class="pt">안티구아 시장 먹거리</span><span class="pm">안티구아 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.22200_-89.62370"><span class="pt">티칼 마야 유적 4K 여행</span><span class="pm">티칼</span></a></li>
+</ul></section>
+<section class="group">
+<h2>도미니카공화국 <span class="cnt">6곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.20560_-69.33640"><span class="pt">사마나 반도 4K 여행</span><span class="pm">사마나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.46250_-69.93610"><span class="pt">산토도밍고 라이브 캠</span><span class="pm">산토도밍고 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.47300_-69.88500"><span class="pt">산토도밍고 식민지 지구 4K 도보여행</span><span class="pm">산토도밍고 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.79340_-70.68840"><span class="pt">푸에르토 플라타 4K 도보여행</span><span class="pm">푸에르토플라타 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.58182_-68.40431"><span class="pt">푼타카나 리조트</span><span class="pm">푼타카나 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.56487_-68.39530"><span class="pt">푼타카나 해변 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>우루과이 <span class="cnt">6곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.90650_-56.18840"><span class="pt">몬테비데오 4K 도보여행</span><span class="pm">몬테비데오 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.90328_-56.18816"><span class="pt">몬테비데오 4K 도보여행</span><span class="pm">몬테비데오 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.90592_-56.19131"><span class="pt">몬테비데오 드론 항공뷰</span><span class="pm">몬테비데오 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.90700_-56.21100"><span class="pt">몬테비데오 푸에르토 시장 먹거리</span><span class="pm">몬테비데오 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.46260_-57.83980"><span class="pt">콜로니아 델 사크라멘토 4K 도보여행</span><span class="pm">콜로니아델사크라멘토 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.95600_-54.93700"><span class="pt">푼타 델 에스테 4K 도보여행</span><span class="pm">푼타델에스테 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>자메이카 <span class="cnt">6곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.26844_-78.34810"><span class="pt">네그릴 4K 도보여행</span><span class="pm">네그릴 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.47620_-77.89360"><span class="pt">몬테고 베이 4K 도보여행</span><span class="pm">몬테고베이 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.47375_-77.92280"><span class="pt">몬테고베이 샘 샤프 광장 라이브</span><span class="pm">몬테고베이 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.40700_-77.10300"><span class="pt">오초 리오스 4K 도보여행</span><span class="pm">오초리오스 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.97140_-76.79310"><span class="pt">킹스턴 4K 도보여행</span><span class="pm">킹스턴 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.97139_-76.79306"><span class="pt">킹스턴 라이브 캠</span><span class="pm">킹스턴 · 실시간 라이브 캠·CCTV</span></a></li>
+</ul></section>
+<section class="group">
+<h2>니카라과 <span class="cnt">4곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.92980_-85.95600"><span class="pt">그라나다(니카라과) 4K 도보여행</span><span class="pm">그라나다 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.43440_-86.87800"><span class="pt">레온 (니카라과) 4K 도보여행</span><span class="pm">레온 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.11000_-86.25000"><span class="pt">마나과 4K 도보여행</span><span class="pm">마나과 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.50000_-85.60000"><span class="pt">오메테페 섬 4K 여행</span><span class="pm">오메테페</span></a></li>
+</ul></section>
+<section class="group">
+<h2>베네수엘라 <span class="cnt">4곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.50609_-66.91460"><span class="pt">Bald and Bankrupt | 베네수엘라 카라카스 여행</span><span class="pm">베네수엘라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=11.00000_-63.95000"><span class="pt">마르가리타 섬 4K 여행</span><span class="pm">마르가리타</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=5.96700_-62.53600"><span class="pt">엔젤 폭포 4K 드론여행</span><span class="pm">카나이마 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.48060_-66.90360"><span class="pt">카라카스 4K 도보여행</span><span class="pm">카라카스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>파라과이 <span class="cnt">4곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.26370_-57.57590"><span class="pt">아순시온 4K 도보여행</span><span class="pm">아순시온 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.28646_-57.64700"><span class="pt">아순시온 4K 도보여행</span><span class="pm">아순시온 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.27734_-57.63717"><span class="pt">테디여행기 | 파라과이 아순시온 여행</span><span class="pm">파라과이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.28005_-57.63438"><span class="pt">테디여행기 | 파라과이 여행</span><span class="pm">파라과이</span></a></li>
+</ul></section>
+<section class="group">
+<h2>바하마 <span class="cnt">3곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.04800_-77.35500"><span class="pt">나소 4K 도보여행</span><span class="pm">나소 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.05823_-77.34306"><span class="pt">나소 라이브 캠</span><span class="pm">나소 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.52890_-78.69600"><span class="pt">프리포트 4K 도보여행</span><span class="pm">프리포트 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>아루바 <span class="cnt">3곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.50136_-69.96185"><span class="pt">아루바</span><span class="pm">아루바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.54327_-70.06124"><span class="pt">아루바 이글 비치 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.50920_-70.00860"><span class="pt">오라녜스타트 4K 도보여행</span><span class="pm">오라녜스타트 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>온두라스 <span class="cnt">3곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.35100_-86.52000"><span class="pt">로아탄 4K 도보여행</span><span class="pm">로아탄 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.83800_-89.14000"><span class="pt">코판 마야 유적 4K 여행</span><span class="pm">코판</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.07230_-87.19210"><span class="pt">테구시갈파 4K 도보여행</span><span class="pm">테구시갈파 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>벨리즈 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.50460_-88.19620"><span class="pt">벨리즈시티 4K 도보여행</span><span class="pm">벨리즈시티 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.74490_-88.02510"><span class="pt">카이 코커커 4K 도보여행</span><span class="pm">카이코커커 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>세인트루시아 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.90883_-61.06099"><span class="pt">세인트루시아 피통 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.01000_-60.99000"><span class="pt">캐스트리스 4K 도보여행</span><span class="pm">캐스트리스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>신트마르턴 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.03935_-63.12048"><span class="pt">Maho Beach St Martin | Princess Juliana Airport Beach 24/7 | LIVE Cam</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.02300_-63.04600"><span class="pt">필립스뷔르흐 4K 도보여행</span><span class="pm">필립스뷔르흐 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>엘살바도르 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.69000_-89.21800"><span class="pt">산살바도르 4K 도보여행</span><span class="pm">산살바도르 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.99420_-89.55970"><span class="pt">산타아나 4K 도보여행</span><span class="pm">산타아나 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>케이맨제도 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.33916_-81.38096"><span class="pt">그랜드케이맨 세븐마일비치 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.31775_-81.38380"><span class="pt">조지타운 4K 도보여행</span><span class="pm">조지타운 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>트리니다드토바고 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.65060_-61.51657"><span class="pt">트리니다드 카니발</span><span class="pm">포트오브스페인 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.66670_-61.51890"><span class="pt">포트 오브 스페인 4K 도보여행</span><span class="pm">포트오브스페인 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>푸에르토리코 <span class="cnt">2곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.46630_-66.10570"><span class="pt">산후안 구시가지 4K 도보여행</span><span class="pm">산후안 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.40639_-66.06389"><span class="pt">산후안 드론 항공뷰</span><span class="pm">산후안 · 드론 항공뷰·야경</span></a></li>
+</ul></section>
+<section class="group">
+<h2>과들루프 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.24110_-61.53600"><span class="pt">푸앵타피트르 4K 도보여행</span><span class="pm">푸앵타피트르 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>그레나다 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.05600_-61.74900"><span class="pt">세인트조지스 4K 도보여행</span><span class="pm">세인트조지스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>마르티니크 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.61610_-61.05880"><span class="pt">포르드프랑스 4K 도보여행</span><span class="pm">포르드프랑스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>미국령 버진아일랜드 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.44319_-64.76382"><span class="pt">조스트반다이크 화이트베이 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+</ul></section>
+<section class="group">
+<h2>바베이도스 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.09700_-59.61400"><span class="pt">브리지타운 4K 도보여행</span><span class="pm">브리지타운 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>보네르 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.15200_-68.27700"><span class="pt">보네르 크랄렌데이크 4K 도보여행</span><span class="pm">크랄렌데이크 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>생피에르미클롱 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.78112_-56.17203"><span class="pt">Yes Theory | 생피에르미클롱 여행</span><span class="pm">생피에르미클롱</span></a></li>
+</ul></section>
+<section class="group">
+<h2>세인트빈센트 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.15800_-61.22400"><span class="pt">킹스타운 4K 도보여행</span><span class="pm">킹스타운 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>세인트키츠네비스 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.29610_-62.72400"><span class="pt">바스테르 4K 도보여행</span><span class="pm">바스테르 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>수리남 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=5.82418_-55.16628"><span class="pt">곽튜브 | 수리남 여행기</span><span class="pm">수리남</span></a></li>
+</ul></section>
+<section class="group">
+<h2>앙귈라 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.20339_-63.09108"><span class="pt">앙귈라 샌디그라운드 해변 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+</ul></section>
+<section class="group">
+<h2>앤티가바부다 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=17.12740_-61.84680"><span class="pt">세인트 존스(앤티가) 4K 도보여행</span><span class="pm">세인트존스 · 4K 도보여행</span></a></li>
+</ul></section>
+<section class="group">
+<h2>퀴라소 <span class="cnt">1곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=12.10721_-68.93640"><span class="pt">퀴라소 빌렘스타트 핸델스카데 라이브</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+</ul></section>
+<p class="note">※ 장소 제목을 누르면 나눔N 지도가 해당 위치로 열립니다. 영상은 각 원본 게시자(유튜브 등)로 연결됩니다.</p>
+<section class="panel" style="margin-top:20px"><h2>테마별로 둘러보기</h2><div class="chips"><a class="chip" href="/places/theme/live-cam/">실시간 라이브 캠·CCTV <span class="n">768</span></a><a class="chip" href="/places/theme/drone-night/">드론 항공뷰·야경 <span class="n">508</span></a><a class="chip" href="/places/theme/ride/">드라이브·기차·배·케이블카 <span class="n">389</span></a><a class="chip" href="/places/theme/market-food/">전통시장·맛집·길거리 음식 <span class="n">612</span></a><a class="chip" href="/places/theme/cafe-resort/">카페·온천·리조트·축제 <span class="n">649</span></a><a class="chip" href="/places/theme/walking/">4K 도보여행 <span class="n">3,208</span></a></div></section>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>

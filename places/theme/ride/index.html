@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>드라이브·기차·배·케이블카 영상 지도 (389곳) | 나눔N</title>
+<meta name="description" content="기차·지하철·트램·페리·크루즈·케이블카·푸니쿨라·드라이브 등 이동하며 담은 풍경 영상. 총 389곳. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/theme/ride/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="드라이브·기차·배·케이블카 영상 지도 (389곳) | 나눔N">
+<meta property="og:description" content="기차·지하철·트램·페리·크루즈·케이블카·푸니쿨라·드라이브 등 이동하며 담은 풍경 영상. 총 389곳. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/theme/ride/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}, {"@type": "ListItem", "position": 3, "name": "테마 드라이브·기차·배·케이블카", "item": "https://maplive1.vercel.app/places/theme/ride/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <a href="/places/">전체 지역·테마</a> <span>›</span> <b>테마</b> <span>›</span> <b>드라이브·기차·배·케이블카</b></nav>
+<section class="hero"><h1>드라이브·기차·배·케이블카 영상 지도</h1><p class="lede">기차·지하철·트램·페리·크루즈·케이블카·푸니쿨라·드라이브 등 이동하며 담은 풍경 영상. <strong>389곳</strong>을 모았습니다.</p><div class="actions"><a class="btn primary" href="https://maplive1.vercel.app/">나눔N 지도 열기</a><a class="btn" href="/places/">지역별로 보기</a></div><div class="pills"><span class="pill">등록 장소 <b>389곳</b></span></div></section>
+<section class="panel"><h2>이 테마가 많은 지역</h2><div class="chips"><a class="chip" href="/places/gyeongsang/">경상권 <span class="n">23</span></a><a class="chip" href="/places/gangwon/">강원 <span class="n">15</span></a><a class="chip" href="/places/busan/">부산 <span class="n">15</span></a><a class="chip" href="/places/seoul/">서울 <span class="n">14</span></a><a class="chip" href="/places/jeolla/">전라권 <span class="n">13</span></a></div></section>
+<section class="panel"><h2>다른 테마</h2><div class="chips"><a class="chip current" href="/places/theme/ride/" aria-current="page">드라이브·기차·배·케이블카 <span class="n">389</span></a><a class="chip" href="/places/theme/live-cam/">실시간 라이브 캠·CCTV <span class="n">768</span></a><a class="chip" href="/places/theme/drone-night/">드론 항공뷰·야경 <span class="n">508</span></a><a class="chip" href="/places/theme/market-food/">전통시장·맛집·길거리 음식 <span class="n">612</span></a><a class="chip" href="/places/theme/cafe-resort/">카페·온천·리조트·축제 <span class="n">649</span></a><a class="chip" href="/places/theme/walking/">4K 도보여행 <span class="n">3,208</span></a></div></section>
+<section class="group">
+<h2>드라이브·기차·배·케이블카 <span class="cnt">389곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.05515_-118.23525"><span class="pt">LA 메트로</span><span class="pm">미국 · 로스앤젤레스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.72969_140.82728"><span class="pt">銚子전기철도</span><span class="pm">일본 · 지바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.31928_139.54696"><span class="pt">가마쿠라 에노덴 열차</span><span class="pm">일본 · 가마쿠라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.69136_129.03332"><span class="pt">강릉 정동진 레일바이크</span><span class="pm">강원특별자치도 강릉</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.77229_128.95100"><span class="pt">강릉 해양 유람선</span><span class="pm">강원특별자치도 강릉</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.81812_127.71448"><span class="pt">강촌 레일바이크</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.80272_128.63142"><span class="pt">거제 케이블카</span><span class="pm">경상남도 거제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73274_128.68398"><span class="pt">거제 해금강 유람선</span><span class="pm">경상남도 거제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=3.42368_101.79335"><span class="pt">겐팅 케이블카</span><span class="pm">말레이시아 · 겐팅</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.57291_126.74080"><span class="pt">경인아라뱃길 유람선</span><span class="pm">경기도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.86111_127.72917"><span class="pt">경춘선 전철</span><span class="pm">강원특별자치도 춘천</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.69353_135.19506"><span class="pt">고베 지하철</span><span class="pm">일본 · 고베</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.27898_127.30837"><span class="pt">곡성 섬진강 기차마을</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-28.00000_153.41660"><span class="pt">골드코스트 라이트 레일</span><span class="pm">호주 · 골드코스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.16467_113.36921"><span class="pt">광저우 지하철</span><span class="pm">중국 · 광둥</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13739_126.79147"><span class="pt">광주 도시철도</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.12444_127.00917"><span class="pt">광주 무등산 케이블카</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.00328_135.74714"><span class="pt">교토 란덴 (게이후쿠 전철)</span><span class="pm">일본 · 교토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.01874_135.68043"><span class="pt">교토 사가노 관광열차</span><span class="pm">일본 · 교토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.02969_135.77245"><span class="pt">교토 에이잔 전철</span><span class="pm">일본 · 교토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.98580_135.75880"><span class="pt">교토 지하철</span><span class="pm">일본 · 교토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.56640_137.66380"><span class="pt">구로베 케이블카</span><span class="pm">일본 · 도야마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.81553_137.58412"><span class="pt">구로베 협곡 트롤리 열차</span><span class="pm">일본 · 도야마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.80306_130.70778"><span class="pt">구마모토 전차</span><span class="pm">일본 · 구마모토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.09240_128.29990"><span class="pt">구미 금오산 케이블카</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.25085_-112.18729"><span class="pt">그랜드캐니언 철도</span><span class="pm">미국 · 애리조나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=55.86200_-4.25100"><span class="pt">글래스고 지하철</span><span class="pm">영국 · 글래스고</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.69500_-113.82000"><span class="pt">글레이셔 국립공원 4K 드라이브여행</span><span class="pm">미국 · 글레이셔</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.74472_129.87361"><span class="pt">나가사키 전차</span><span class="pm">일본 · 나가사키</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.74953_129.87964"><span class="pt">나가사키 전철</span><span class="pm">일본 · 나가사키</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.17090_136.88150"><span class="pt">나고야 지하철</span><span class="pm">일본 · 나고야</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.84250_14.24890"><span class="pt">나폴리 메트로</span><span class="pm">이탈리아 · 나폴리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.94640_127.50200"><span class="pt">남도해양열차</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.68873_128.04422"><span class="pt">남해 해안도로 드라이브</span><span class="pm">경상남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.21810_-1.55280"><span class="pt">낭트 트램</span><span class="pm">프랑스 · 낭트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.47802_126.88886"><span class="pt">내장산 케이블카</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=63.01267_7.41956"><span class="pt">노르웨이 대서양 도로 드라이브</span><span class="pm">노르웨이 · 뫼레</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=62.56817_7.68676"><span class="pt">노르웨이 라우마 철도</span><span class="pm">노르웨이 · 뫼레</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=60.39431_5.32592"><span class="pt">노르웨이 베르겐 철도</span><span class="pm">노르웨이 · 베르겐</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=60.86295_7.11318"><span class="pt">노르웨이 플롬 산악열차</span><span class="pm">노르웨이 · 플롬</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.76134_-73.95029"><span class="pt">뉴욕 루즈벨트 아일랜드 트램웨이</span><span class="pm">미국 · 뉴욕</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.70141_-74.01313"><span class="pt">뉴욕 스태튼아일랜드 페리</span><span class="pm">미국 · 뉴욕</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.70096_-74.01306"><span class="pt">뉴욕 스테이튼 아일랜드 페리</span><span class="pm">미국 · 뉴욕</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.75750_-73.98580"><span class="pt">뉴욕 지하철</span><span class="pm">미국 · 뉴욕</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-43.53095_172.63643"><span class="pt">뉴질랜드 트란잘핀 열차</span><span class="pm">뉴질랜드 · 크라이스트처치</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.02575_108.03116"><span class="pt">다낭 바나힐 케이블카</span><span class="pm">베트남 · 다낭</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=16.14205_108.13255"><span class="pt">다낭-후에 기차 여행</span><span class="pm">베트남 · 다낭</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-45.37388_167.08652"><span class="pt">다우트풀 사운드 크루즈</span><span class="pm">뉴질랜드 · 피오르드랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.70000_137.21667"><span class="pt">다테야마 케이블카</span><span class="pm">일본 · 도야마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.98470_128.36580"><span class="pt">단양 유람선</span><span class="pm">충청북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.68760_128.76060"><span class="pt">대관령 드라이브</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.87972_128.62922"><span class="pt">대구 도시철도 1호선</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.86472_128.59333"><span class="pt">대구 도시철도 2호선</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.85917_128.62611"><span class="pt">대구 도시철도 3호선</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81946_128.64250"><span class="pt">대구 도시철도 3호선 모노레일</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.82227_128.57919"><span class="pt">대구 앞산 케이블카</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.99083_128.69482"><span class="pt">대구 팔공산 케이블카</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.34826_127.35284"><span class="pt">대전 도시철도</span><span class="pm">대전광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.33133_127.43302"><span class="pt">대전 도시철도 1호선</span><span class="pm">대전광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-45.87600_170.50400"><span class="pt">더니든 기차역 4K 도보여행</span><span class="pm">뉴질랜드 · 더니든</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.75320_-105.00020"><span class="pt">덴버 라이트레일</span><span class="pm">미국 · 덴버</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=28.63280_77.21970"><span class="pt">델리 메트로</span><span class="pm">인도 · 델리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76917_137.39153"><span class="pt">도요하시 철도</span><span class="pm">일본 · 아이치</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68111_139.76667"><span class="pt">도쿄 모노레일</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68344_139.74324"><span class="pt">도쿄 지하철</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.54569_139.77610"><span class="pt">도쿄 하네다 모노레일</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.28278_51.52571"><span class="pt">도하 메트로</span><span class="pm">카타르 · 도하</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=49.36580_10.16292"><span class="pt">독일 로맨틱 가도 드라이브</span><span class="pm">독일 · 로텐부르크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.79913_10.61564"><span class="pt">독일 브로켄 증기기차</span><span class="pm">독일 · 하르츠</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.34823_129.26057"><span class="pt">동해안 해안도로 드라이브</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.20472_55.27083"><span class="pt">두바이 메트로</span><span class="pm">아랍에미리트 · 두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.09912_55.15591"><span class="pt">두바이 모노레일</span><span class="pm">아랍에미리트 · 두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.07722_55.13487"><span class="pt">두바이 트램</span><span class="pm">아랍에미리트 · 두바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=42.64307_18.11157"><span class="pt">두브로브니크 케이블카</span><span class="pm">크로아티아 · 두브로브니크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.13102_-115.15018"><span class="pt">라스베이거스 모노레일</span><span class="pm">미국 · 라스베이거스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.33962_12.37129"><span class="pt">라이프치히 트램</span><span class="pm">독일 · 라이프치히</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.50472_-68.16333"><span class="pt">라파스 텔레페리코</span><span class="pm">볼리비아 · 라파스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.37125_99.67158"><span class="pt">랑카위 스카이캡 케이블카</span><span class="pm">말레이시아 · 랑카위</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.51539_-0.14145"><span class="pt">런던 지하철</span><span class="pm">영국 · 런던</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.50371_0.01313"><span class="pt">런던 템스 케이블카</span><span class="pm">영국 · 런던</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.13570_-115.42700"><span class="pt">레드 록 캐니언 4K 드라이브여행</span><span class="pm">미국 · 라스베이거스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.00397_-118.20043"><span class="pt">레벨스토크 철도 라이브</span><span class="pm">캐나다</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.11470_-1.67940"><span class="pt">렌 메트로</span><span class="pm">프랑스 · 브르타뉴</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.90083_12.50194"><span class="pt">로마 지하철</span><span class="pm">이탈리아 · 로마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.92250_4.47917"><span class="pt">로테르담 메트로</span><span class="pm">네덜란드 · 로테르담</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.98543_8.49884"><span class="pt">루체른 호수 유람선</span><span class="pm">스위스 · 루체른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.00031_8.39833"><span class="pt">루체른-뷔르겐슈톡 페리</span><span class="pm">스위스 · 뷔르겐슈톡</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.72509_-9.14980"><span class="pt">리스본 28번 트램</span><span class="pm">포르투갈 · 리스본</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.70861_-9.14694"><span class="pt">리스본 비카 푸니쿨라</span><span class="pm">포르투갈 · 리스본</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.74906_4.84789"><span class="pt">리옹 트램</span><span class="pm">프랑스 · 리옹</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.92155_-43.18603"><span class="pt">리우 산타테레사 트램</span><span class="pm">브라질 · 리우</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.94949_-43.15616"><span class="pt">리우 슈가로프 케이블카</span><span class="pm">브라질 · 리우</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-22.95195_-43.21058"><span class="pt">리우 코르코바도 기차</span><span class="pm">브라질 · 리우</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.30583_14.28639"><span class="pt">린츠 트램</span><span class="pm">오스트리아 · 린츠</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=50.63391_3.05512"><span class="pt">릴 메트로</span><span class="pm">프랑스 · 오드프랑스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=32.66568_-16.92547"><span class="pt">마데이라 푼샬 케이블카</span><span class="pm">포르투갈 · 마데이라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.42001_-3.70181"><span class="pt">마드리드 지하철</span><span class="pm">스페인 · 마드리드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.38016_141.06713"><span class="pt">마쓰시마 유람선</span><span class="pm">일본 · 마쓰시마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.83567_132.76317"><span class="pt">마쓰야마 전차</span><span class="pm">일본 · 마쓰야마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.76630_2.71505"><span class="pt">마요르카 소예르 트램</span><span class="pm">스페인 · 마요르카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.80000_-156.02000"><span class="pt">마우이 로드 투 하나 4K 드라이브여행</span><span class="pm">미국 · 마우이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.76147_-80.19288"><span class="pt">마이애미 메트로레일</span><span class="pm">미국 · 마이애미</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.76716_-80.19309"><span class="pt">마이애미 메트로무버</span><span class="pm">미국 · 마이애미</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-13.15428_-72.52565"><span class="pt">마추픽추 기차 여행</span><span class="pm">페루 · 아구아스칼리엔테스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.14082_113.56310"><span class="pt">마카오 라이트 레일</span><span class="pm">마카오</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.28894_174.00888"><span class="pt">말보로 사운드 크루즈</span><span class="pm">뉴질랜드 · 말보로</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=13.40773_100.00090"><span class="pt">매끌렁 철도시장 4K 도보여행</span><span class="pm">태국 · 매끌렁</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=6.23083_-75.59056"><span class="pt">메데인 메트로케이블</span><span class="pm">콜롬비아 · 메데인</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.42534_-99.13294"><span class="pt">멕시코시티 메트로</span><span class="pm">멕시코 · 멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.35377_-99.13589"><span class="pt">멕시코시티 케이블버스</span><span class="pm">멕시코 · 멕시코시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-37.81400_144.96332"><span class="pt">멜버른 시티 서클 트램</span><span class="pm">호주 · 멜버른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-37.81808_144.96681"><span class="pt">멜버른 트램</span><span class="pm">호주 · 멜버른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79841_126.36817"><span class="pt">목포 해상케이블카</span><span class="pm">전라남도 목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.77214_126.36192"><span class="pt">목포 해상케이블카 여행</span><span class="pm">전라남도 목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.81628_126.41124"><span class="pt">목포-제주 여객선</span><span class="pm">전라남도 목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.60720_1.81090"><span class="pt">몬세라트 산악열차</span><span class="pm">스페인 · 몬세라트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.50889_-73.55417"><span class="pt">몬트리올 지하철</span><span class="pm">캐나다 · 몬트리올</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.89250_2.34440"><span class="pt">몽마르트르 푸니쿨라</span><span class="pm">프랑스 · 파리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.57762_3.95860"><span class="pt">몽펠리에 트램</span><span class="pm">프랑스 · 몽펠리에</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.65432_128.12831"><span class="pt">문경 레일바이크</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=18.93240_72.82319"><span class="pt">뭄바이 마린 드라이브 라이브</span><span class="pm">인도 · 뭄바이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=19.07283_72.88261"><span class="pt">뭄바이 메트로</span><span class="pm">인도 · 마하라슈트라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.13722_11.57528"><span class="pt">뮌헨 지하철</span><span class="pm">독일 · 뮌헨</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.13743_11.57549"><span class="pt">뮌헨 트램</span><span class="pm">독일 · 뮌헨</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.02639_-114.38357"><span class="pt">미국 루트66 오트먼 드라이브</span><span class="pm">미국 · 애리조나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=44.98167_-93.27833"><span class="pt">미니애폴리스 라이트레일</span><span class="pm">미국 · 미네소타</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.46417_9.19139"><span class="pt">밀라노 트램</span><span class="pm">이탈리아 · 밀라노</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-44.61902_167.86876"><span class="pt">밀포드 사운드 크루즈</span><span class="pm">뉴질랜드 · 밀포드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.23139_21.01056"><span class="pt">바르샤바 메트로</span><span class="pm">폴란드 · 바르샤바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.36325_2.16752"><span class="pt">바르셀로나 몬주익 케이블카</span><span class="pm">스페인 · 바르셀로나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.38667_2.17000"><span class="pt">바르셀로나 트램</span><span class="pm">스페인 · 바르셀로나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.46720_-0.37740"><span class="pt">발렌시아 메트로</span><span class="pm">스페인 · 발렌시아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.03847_-71.62877"><span class="pt">발파라이소 케이블카</span><span class="pm">칠레 · 발파라이소</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.85540_-102.33970"><span class="pt">배들랜즈 국립공원 4K 드라이브여행</span><span class="pm">미국 · 배들랜즈</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.11290_129.03700"><span class="pt">백두대간협곡열차</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=49.26083_-123.11389"><span class="pt">밴쿠버 시버스 페리</span><span class="pm">캐나다 · 밴쿠버</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=42.88659_-78.87930"><span class="pt">버펄로 메트로 레일</span><span class="pm">미국 · 뉴욕주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=60.39641_5.32856"><span class="pt">베르겐 플뢰이언 케이블카</span><span class="pm">노르웨이 · 베르겐</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.52170_13.41360"><span class="pt">베를린 지하철</span><span class="pm">독일 · 베를린</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=44.81778_20.45694"><span class="pt">베오그라드 트램</span><span class="pm">세르비아 · 베오그라드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.90230_116.42100"><span class="pt">베이징 지하철</span><span class="pm">중국 · 베이징</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.30308_103.77544"><span class="pt">베트남 사파 판시판 케이블카</span><span class="pm">베트남 · 사파</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.27945_131.49751"><span class="pt">벳푸 로프웨이</span><span class="pm">일본 · 벳푸</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=42.36028_-71.04972"><span class="pt">보스턴 페리</span><span class="pm">미국 · 보스턴</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.54157_19.04501"><span class="pt">부다페스트 메트로</span><span class="pm">헝가리 · 부다페스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.49250_19.05139"><span class="pt">부다페스트 부다성 푸니쿨라</span><span class="pm">헝가리 · 부다페스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.49850_19.03950"><span class="pt">부다페스트 부다성 푸니쿨라</span><span class="pm">헝가리 · 부다페스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.49790_19.05400"><span class="pt">부다페스트 지하철 1호선</span><span class="pm">헝가리 · 부다페스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.49835_19.04045"><span class="pt">부다페스트 트램</span><span class="pm">헝가리 · 부다페스트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.21351_128.95996"><span class="pt">부산 김해 경전철</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11499_129.04209"><span class="pt">부산 도시철도 1호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11520_129.04137"><span class="pt">부산 도시철도 1호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15771_129.05917"><span class="pt">부산 도시철도 2호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18610_129.08154"><span class="pt">부산 도시철도 3호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.20643_129.06868"><span class="pt">부산 도시철도 4호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.16423_129.06048"><span class="pt">부산 동해선 전철</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.05807_129.01529"><span class="pt">부산 송도해상케이블카</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11523_129.03970"><span class="pt">부산 지하철 1호선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.05080_129.08440"><span class="pt">부산 태종대 다누비열차</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.07336_129.06426"><span class="pt">부산 태종대 유람선</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11704_129.04937"><span class="pt">부산 팬스타크루즈 크루즈여행</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.17944_129.07556"><span class="pt">부산 해안도로 드라이브</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18013_129.19943"><span class="pt">부산 해운대 블루라인파크 해변열차</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.60750_-58.37350"><span class="pt">부에노스아이레스 지하철</span><span class="pm">아르헨티나 · 부에노스아이레스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=44.42680_26.10250"><span class="pt">부쿠레슈티 메트로</span><span class="pm">루마니아 · 부쿠레슈티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=53.07582_8.80717"><span class="pt">브레멘 트램</span><span class="pm">독일 · 브레멘</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.54167_10.21667"><span class="pt">브레시아 메트로</span><span class="pm">이탈리아 · 브레시아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-17.95000_122.23000"><span class="pt">브룸 케이블 비치 4K 도보여행</span><span class="pm">호주 · 브룸</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=50.84830_4.35000"><span class="pt">브뤼셀 트램</span><span class="pm">벨기에 · 브뤼셀</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=49.19090_16.61270"><span class="pt">브르노 트램</span><span class="pm">체코 · 브르노</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-27.46300_153.03690"><span class="pt">브리즈번 시티캣 페리</span><span class="pm">호주 · 브리즈번</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.20849_16.37208"><span class="pt">비엔나 트램</span><span class="pm">오스트리아 · 빈</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.37140_-121.90170"><span class="pt">빅서 빅스비 브리지 4K 드라이브여행</span><span class="pm">미국 · 빅서</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.20850_16.37000"><span class="pt">빈 지하철 U-Bahn</span><span class="pm">오스트리아 · 빈</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.26278_-2.93389"><span class="pt">빌바오 메트로</span><span class="pm">스페인 · 빌바오</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-25.74593_28.18791"><span class="pt">빠니보틀 | 남아공 기차 여행</span><span class="pm">남아프리카공화국</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.01800_135.68130"><span class="pt">사가노 토롯코 열차</span><span class="pm">일본 · 교토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.84864_18.35644"><span class="pt">사라예보 케이블카</span><span class="pm">보스니아헤르체고비나 · 사라예보</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.93510_128.05065"><span class="pt">사천 바다케이블카 여행</span><span class="pm">경상남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.63950_141.96500"><span class="pt">산리쿠 철도 열차</span><span class="pm">일본 · 이와테</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.96450_-122.01800"><span class="pt">산타크루즈 비치 보드워크 4K 도보여행</span><span class="pm">미국 · 산타크루즈</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.41831_25.42761"><span class="pt">산토리니 케이블카</span><span class="pm">그리스 · 산토리니</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.42032_-70.62985"><span class="pt">산티아고 산크리스토발 케이블카</span><span class="pm">칠레 · 산티아고</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.44020_-70.64420"><span class="pt">산티아고 지하철</span><span class="pm">칠레 · 산티아고</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.28857_129.31359"><span class="pt">삼척 해상케이블카</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.28979_129.30429"><span class="pt">삼척 해양레일바이크</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.06260_141.35368"><span class="pt">삿포로 시덴 노면전차</span><span class="pm">일본 · 삿포로</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.06870_141.35080"><span class="pt">삿포로 지하철</span><span class="pm">일본 · 삿포로</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.25155_121.45045"><span class="pt">상하이 메트로</span><span class="pm">중국 · 상하이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.20416_121.55336"><span class="pt">상하이 자기부상열차</span><span class="pm">중국 · 상하이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.15089_121.45494"><span class="pt">상하이 황푸강 유람선</span><span class="pm">중국 · 상하이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.58419_-121.50073"><span class="pt">새크라멘토 라이트레일</span><span class="pm">미국 · 캘리포니아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.42412_-98.49363"><span class="pt">샌안토니오 리버 크루즈</span><span class="pm">미국 · 샌안토니오</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.79555_-122.39347"><span class="pt">샌프란시스코 베이 페리</span><span class="pm">미국 · 샌프란시스코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.78471_-122.40720"><span class="pt">샌프란시스코 케이블카</span><span class="pm">미국 · 샌프란시스코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.78970_-122.40820"><span class="pt">샌프란시스코 케이블카 4K 여행</span><span class="pm">미국 · 샌프란시스코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.79478_-122.39368"><span class="pt">샌프란시스코 페리 빌딩 마켓 먹거리</span><span class="pm">미국 · 샌프란시스코</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.92375_6.86933"><span class="pt">샤모니 에귀디미디 케이블카</span><span class="pm">프랑스 · 샤모니</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.77614_13.43439"><span class="pt">샤프베르크 산악열차</span><span class="pm">오스트리아 · 잘츠카머구트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.55452_126.98571"><span class="pt">서울 남산 케이블카</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.56000_126.99000"><span class="pt">서울 야간 드라이브</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.55472_126.97083"><span class="pt">서울 지하철 1호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.56569_126.97714"><span class="pt">서울 지하철 2호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.56131_126.99450"><span class="pt">서울 지하철 3호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.47650_126.98161"><span class="pt">서울 지하철 4호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.52167_126.92417"><span class="pt">서울 지하철 5호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.54306_126.95111"><span class="pt">서울 지하철 6호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.50583_127.00444"><span class="pt">서울 지하철 7호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.51333_127.10028"><span class="pt">서울 지하철 8호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.56250_126.80083"><span class="pt">서울 지하철 9호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.52861_126.91750"><span class="pt">서울 지하철 9호선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.52567_126.92522"><span class="pt">서울 한강 유람선</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.52971_126.96474"><span class="pt">서해금빛열차</span><span class="pm">서울특별시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.63926_113.81066"><span class="pt">선전 지하철</span><span class="pm">중국 · 광둥</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.27637_127.30954"><span class="pt">섬진강 기차마을 4K 도보여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.47539_126.93051"><span class="pt">성산포항 우도 여객선</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=61.21631_-149.89485"><span class="pt">세계는요지경 | 미국 알래스카 기차 여행</span><span class="pm">미국</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=58.30196_-134.41968"><span class="pt">세계는요지경 | 미국 알래스카 크루즈 여행</span><span class="pm">미국</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.76762_46.64306"><span class="pt">세계는요지경 | 사우디아라비아 리야드 지하철 여행</span><span class="pm">사우디아라비아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.65348_-79.38393"><span class="pt">세계는요지경 | 캐나다 토론토 횡단열차 여행</span><span class="pm">캐나다</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.88399_151.20634"><span class="pt">세계는요지경 | 호주 시드니 횡단열차 여행</span><span class="pm">호주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.37111_-5.99750"><span class="pt">세비야 페리아 축제</span><span class="pm">스페인 · 세비야</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.62460_-90.18500"><span class="pt">세인트루이스 메트로링크</span><span class="pm">미국 · 미주리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=39.76623_2.71521"><span class="pt">소예르 트램</span><span class="pm">스페인 · 마요르카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=42.70000_23.33000"><span class="pt">소피아 트램</span><span class="pm">불가리아 · 소피아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.16856_128.48793"><span class="pt">속초 설악 케이블카</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.76677_-111.91078"><span class="pt">솔트레이크시티 철도 라이브</span><span class="pm">미국 · 솔트레이크시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.06892_129.02202"><span class="pt">송도해상케이블카 도보여행</span><span class="pm">부산광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=7.29060_80.63360"><span class="pt">스리랑카 산악열차</span><span class="pm">스리랑카 · 캔디</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.98324_7.78219"><span class="pt">스위스 고르너그라트 산악열차</span><span class="pm">스위스 · 체르마트</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.05514_8.48387"><span class="pt">스위스 리기 산악열차</span><span class="pm">스위스 · 루체른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.40876_10.01986"><span class="pt">스위스 베르니나 특급 열차</span><span class="pm">스위스 · 베르니나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.92976_8.34037"><span class="pt">스위스 슈탄저호른 케이블카</span><span class="pm">스위스 · 루체른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.97926_8.25564"><span class="pt">스위스 필라투스 케이블카</span><span class="pm">스위스 · 루체른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=56.87627_-5.43112"><span class="pt">스코틀랜드 제이콥나이트 증기기차</span><span class="pm">영국 · 스코틀랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=59.33100_18.05900"><span class="pt">스톡홀름 지하철</span><span class="pm">스웨덴 · 스톡홀름</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=59.32750_18.05500"><span class="pt">스톡홀름 트램</span><span class="pm">스웨덴 · 스톡홀름</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.88300_151.20710"><span class="pt">시드니 라이트레일</span><span class="pm">호주 · 시드니</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.79984_151.28439"><span class="pt">시드니 페리</span><span class="pm">호주 · 시드니</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.62125_-122.34974"><span class="pt">시애틀 모노레일</span><span class="pm">미국 · 시애틀</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.60272_-122.33851"><span class="pt">시애틀 페리</span><span class="pm">미국 · 시애틀</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.88370_-87.63240"><span class="pt">시카고 L 열차</span><span class="pm">미국 · 일리노이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.88723_-87.62723"><span class="pt">시카고 리버 아키텍처 크루즈</span><span class="pm">미국 · 시카고</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.28278_137.58036"><span class="pt">신호타카 로프웨이</span><span class="pm">일본 · 기후</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=1.27182_103.81753"><span class="pt">싱가포르 센토사 케이블카</span><span class="pm">싱가포르 · 센토사</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.97650_23.72620"><span class="pt">아테네 트램</span><span class="pm">그리스 · 아테네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=51.30430_4.29008"><span class="pt">안트베르펜 트램</span><span class="pm">벨기에 · 안트베르펜</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.37278_4.89361"><span class="pt">암스테르담 메트로</span><span class="pm">네덜란드 · 암스테르담</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.37890_4.90058"><span class="pt">암스테르담 운하 크루즈</span><span class="pm">네덜란드 · 암스테르담</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.37800_4.90030"><span class="pt">암스테르담 트램</span><span class="pm">네덜란드 · 암스테르담</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-34.92110_138.59640"><span class="pt">애들레이드 트램</span><span class="pm">호주 · 애들레이드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=55.95206_-3.19648"><span class="pt">에든버러 트램</span><span class="pm">영국 · 에든버러</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74100_127.75300"><span class="pt">여수 오동도 유람선</span><span class="pm">전라남도 여수</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73551_127.74726"><span class="pt">여수 해상케이블카</span><span class="pm">전라남도 여수</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73058_127.74159"><span class="pt">여수 해상케이블카 여행</span><span class="pm">전라남도 여수</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.50111_130.85861"><span class="pt">여행가 제이 | 울릉도 크루즈 여행</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.49070_126.55870"><span class="pt">영종도 씨사이드 레일바이크</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=57.70687_11.96900"><span class="pt">예테보리 트램</span><span class="pm">스웨덴 · 예테보리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.78398_135.43904"><span class="pt">오사카 모노레일</span><span class="pm">일본 · 오사카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.70250_135.49590"><span class="pt">오사카 지하철</span><span class="pm">일본 · 오사카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.63773_15.80723"><span class="pt">오스트리아 제멜링 철도</span><span class="pm">오스트리아 · 제멜링</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=59.91111_10.75083"><span class="pt">오슬로 트램</span><span class="pm">노르웨이 · 오슬로</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.66597_133.91764"><span class="pt">오카야마 전차</span><span class="pm">일본 · 오카야마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-36.84252_174.76743"><span class="pt">오클랜드 페리</span><span class="pm">뉴질랜드 · 오클랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.21220_127.67920"><span class="pt">오키나와 모노레일</span><span class="pm">일본 · 오키나와</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.21300_127.67851"><span class="pt">오키나와 유리센 모노레일</span><span class="pm">일본 · 오키나와</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=26.21222_127.67917"><span class="pt">오키나와 유이레일</span><span class="pm">일본 · 오키나와</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=28.46000_-81.47000"><span class="pt">올랜도 인터내셔널 드라이브 4K 도보여행</span><span class="pm">미국 · 올랜도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.12460_127.32050"><span class="pt">완주 대둔산 케이블카</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.71560_-119.67750"><span class="pt">요세미티 터널 뷰 4K 드라이브여행</span><span class="pm">미국 · 요세미티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.46583_139.62278"><span class="pt">요코하마 지하철</span><span class="pm">일본 · 요코하마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.47880_130.90280"><span class="pt">울릉도 독도전망대 케이블카</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.49611_130.91187"><span class="pt">울릉도 여객선</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.89830_-77.02800"><span class="pt">워싱턴 DC 메트로</span><span class="pm">미국 · 워싱턴 DC</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.89810_-77.03000"><span class="pt">워싱턴 DC 메트로</span><span class="pm">미국 · 워싱턴 DC</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=53.11159_-4.12678"><span class="pt">웨일스 스노든 산악열차</span><span class="pm">영국 · 웨일스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.28530_174.76811"><span class="pt">웰링턴 케이블카</span><span class="pm">뉴질랜드 · 웰링턴</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-41.28535_174.76782"><span class="pt">웰링턴 케이블카</span><span class="pm">뉴질랜드 · 웰링턴</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.73806_127.04611"><span class="pt">의정부 경전철</span><span class="pm">경기도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.99290_29.02317"><span class="pt">이스탄불 보스포루스 페리</span><span class="pm">튀르키예 · 이스탄불</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.01384_28.94966"><span class="pt">이스탄불 트램</span><span class="pm">튀르키예 · 이스탄불</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=24.33755_124.15553"><span class="pt">이시가키섬 페리</span><span class="pm">일본 · 이시가키</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.36067_132.75652"><span class="pt">이치바타 전차</span><span class="pm">일본 · 시마네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=27.03776_88.26318"><span class="pt">인도 다즐링 히말라야 철도</span><span class="pm">인도 · 다즐링</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=31.10404_77.17079"><span class="pt">인도 칼카-심라 철도</span><span class="pm">인도 · 심라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.31696_11.40554"><span class="pt">인스브루크 노르트케테 케이블카</span><span class="pm">오스트리아 · 인스브루크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.53709_126.63284"><span class="pt">인천 도시철도 1호선</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.45721_126.70221"><span class="pt">인천 도시철도 1호선</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.43835_126.75899"><span class="pt">인천 도시철도 2호선</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.46971_126.59785"><span class="pt">인천 월미바다열차</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.44750_126.45278"><span class="pt">인천공항철도</span><span class="pm">인천광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.71025_135.19182"><span class="pt">일본 고베 롯코 케이블카</span><span class="pm">일본 · 고베</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.81444_15.97798"><span class="pt">자그레브 푸니쿨라</span><span class="pm">크로아티아 · 자그레브</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.81480_15.97650"><span class="pt">자그레브 푸니쿨라</span><span class="pm">크로아티아 · 자그레브</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=49.23730_19.97325"><span class="pt">자코파네 카스프로비 케이블카</span><span class="pm">폴란드 · 자코파네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.79570_13.04619"><span class="pt">잘츠부르크 푸니쿨라</span><span class="pm">오스트리아 · 잘츠부르크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.04988_110.47889"><span class="pt">장가계 천문산 케이블카</span><span class="pm">중국 · 장가계</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=52.83588_-118.12646"><span class="pt">재스퍼 스카이트램</span><span class="pm">캐나다 · 재스퍼</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.51634_128.72732"><span class="pt">정선 레일바이크 4K 도보여행</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.38046_128.66095"><span class="pt">정선 아리랑열차 A-train</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.20222_6.14569"><span class="pt">제네바 트램</span><span class="pm">스위스 · 제네바</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.46440_126.83665"><span class="pt">제주 레일바이크</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.20969_126.25916"><span class="pt">제주 마라도 여객선</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.44749_126.67174"><span class="pt">제주 에코랜드 기차</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.50000_126.51667"><span class="pt">제주 해안도로 드라이브</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.52447_126.54487"><span class="pt">제주항 여객선</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.00314_128.13403"><span class="pt">제천 청풍호 모노레일</span><span class="pm">충청북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.00528_128.17028"><span class="pt">제천 청풍호 유람선</span><span class="pm">충청북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.99905_128.16680"><span class="pt">제천 청풍호 케이블카</span><span class="pm">충청북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.39114_139.07491"><span class="pt">조모전기철도</span><span class="pm">일본 · 군마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.20530_-85.77060"><span class="pt">처칠 다운스 4K 드라이브여행</span><span class="pm">미국 · 루이빌</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.59055_128.76327"><span class="pt">청도 레일바이크</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.86447_127.69135"><span class="pt">춘천 삼악산 호수케이블카</span><span class="pm">강원특별자치도 춘천</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.56567_106.54792"><span class="pt">충칭 모노레일</span><span class="pm">중국 · 충칭</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.56026_106.55771"><span class="pt">충칭 케이블카</span><span class="pm">중국 · 충칭</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.37139_8.53865"><span class="pt">취리히 트램</span><span class="pm">스위스 · 취리히</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=47.42121_10.98630"><span class="pt">츠크슈피체 산악열차</span><span class="pm">독일 · 바이에른</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=44.12221_9.71325"><span class="pt">친퀘테레 해안 열차</span><span class="pm">이탈리아 · 친퀘테레</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.55334_14.24145"><span class="pt">카프리 푸니쿨라</span><span class="pm">이탈리아 · 카프리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=46.13680_-60.19420"><span class="pt">캐벗 트레일 4K 드라이브여행</span><span class="pm">캐나다 · 케이프브레턴</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-35.18556_149.13528"><span class="pt">캔버라 라이트레일</span><span class="pm">호주 · 캔버라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=57.10000_-3.68000"><span class="pt">케언고름 푸니쿨라</span><span class="pm">영국 · 케언고름</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.95906_18.40387"><span class="pt">케이프타운 테이블마운틴 케이블웨이</span><span class="pm">남아프리카공화국 · 케이프타운</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-33.96216_18.41352"><span class="pt">케이프타운 테이블마운틴 케이블카</span><span class="pm">남아프리카공화국 · 케이프타운</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=55.67850_12.58560"><span class="pt">코펜하겐 메트로</span><span class="pm">덴마크 · 코펜하겐</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=3.14120_101.68653"><span class="pt">쿠알라룸푸르 모노레일</span><span class="pm">말레이시아 · 쿠알라룸푸르</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-43.53083_172.63639"><span class="pt">크라이스트처치 트램</span><span class="pm">뉴질랜드 · 크라이스트처치</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-0.19246_-78.51833"><span class="pt">키토 텔레페리코 케이블카</span><span class="pm">에콰도르 · 키토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=23.51009_120.80424"><span class="pt">타이완 알리산 산악열차</span><span class="pm">대만 · 자이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=25.02580_121.73914"><span class="pt">타이완 핑시선 열차</span><span class="pm">대만 · 핑시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=14.02271_99.53232"><span class="pt">태국 깐차나부리 죽음의 철도</span><span class="pm">태국 · 깐차나부리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=28.27000_-16.63900"><span class="pt">테네리페 테이데 케이블카</span><span class="pm">스페인 · 테네리페</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=40.59306_22.96861"><span class="pt">테살로니키 메트로</span><span class="pm">그리스 · 테살로니키</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.67100_-79.38550"><span class="pt">토론토 지하철</span><span class="pm">캐나다 · 토론토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=43.62083_-79.37861"><span class="pt">토론토 페리</span><span class="pm">캐나다 · 토론토</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.21154_7.73357"><span class="pt">토리노 메트로</span><span class="pm">이탈리아 · 피에몬테</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.81066_128.41611"><span class="pt">통영 미륵산 케이블카 여행</span><span class="pm">경상남도 통영</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.84082_128.42999"><span class="pt">통영 케이블카</span><span class="pm">경상남도 통영</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.82649_128.42606"><span class="pt">통영 케이블카 도보여행</span><span class="pm">경상남도 통영</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.83950_128.41989"><span class="pt">통영 한산도 유람선</span><span class="pm">경상남도 통영</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=8.97110_-79.53470"><span class="pt">파나마 메트로</span><span class="pm">파나마 · 파나마시티</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.85778_2.34639"><span class="pt">파리 메트로</span><span class="pm">프랑스 · 파리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=48.85660_2.35220"><span class="pt">파리 메트로</span><span class="pm">프랑스 · 파리</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.99601_128.69452"><span class="pt">팔공산 케이블카 도보여행</span><span class="pm">대구광역시 대구</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=5.41444_100.32917"><span class="pt">페낭 페리</span><span class="pm">말레이시아 · 페낭</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.49676_-73.13764"><span class="pt">페리토 모레노 빙하 4K 도보여행</span><span class="pm">아르헨티나</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-50.47324_-73.04810"><span class="pt">페리토 모레노 빙하 크루즈</span><span class="pm">아르헨티나 · 엘칼라파테</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=37.60710_128.67070"><span class="pt">평창 발왕산 케이블카</span><span class="pm">강원특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.14556_-8.61033"><span class="pt">포르투 메트로</span><span class="pm">포르투갈 · 포르투</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.15022_-8.61035"><span class="pt">포르투 빈티지 트램</span><span class="pm">포르투갈 · 포르투</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.14100_-8.60950"><span class="pt">포르투 푸니쿨라</span><span class="pm">포르투갈 · 포르투</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=38.83554_-9.35224"><span class="pt">포르투갈 신트라 트램</span><span class="pm">포르투갈 · 신트라</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.52900_-122.67680"><span class="pt">포틀랜드 MAX 라이트레일</span><span class="pm">미국 · 포틀랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=45.52345_-122.67621"><span class="pt">포틀랜드 에어리얼 트램</span><span class="pm">미국 · 포틀랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.07400_129.42400"><span class="pt">포항 영일만 크루즈</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.02367_129.37585"><span class="pt">포항 운하 유람선</span><span class="pm">경상북도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=9.99201_104.01244"><span class="pt">푸꾸옥 케이블카</span><span class="pm">베트남 · 푸꾸옥</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=50.08000_14.42000"><span class="pt">프라하 지하철</span><span class="pm">체코 · 프라하</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=50.08804_14.42076"><span class="pt">프라하 트램</span><span class="pm">체코 · 프라하</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=50.08353_14.39622"><span class="pt">프라하 페트린 케이블카</span><span class="pm">체코 · 프라하</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=66.50255_25.73039"><span class="pt">핀란드 산타클로스 기차</span><span class="pm">핀란드 · 로바니에미</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11141_127.88359"><span class="pt">하동 섬진강 레일바이크</span><span class="pm">경상남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.90844_107.06828"><span class="pt">하롱베이 크루즈</span><span class="pm">베트남 · 하롱베이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=20.75740_-155.98798"><span class="pt">하와이 로드 투 하나 드라이브</span><span class="pm">미국 · 마우이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=49.40419_8.72476"><span class="pt">하이델베르크 푸니쿨라</span><span class="pm">독일 · 하이델베르크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18945_139.02649"><span class="pt">하코네 등산전차</span><span class="pm">일본 · 하코네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.25080_139.04850"><span class="pt">하코네 등산전차</span><span class="pm">일본 · 가나가와</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.24333_139.01949"><span class="pt">하코네 로프웨이</span><span class="pm">일본 · 하코네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.21448_139.00200"><span class="pt">하코네 아시노코 유람선</span><span class="pm">일본 · 하코네</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=41.77583_140.73666"><span class="pt">하코다테 시내전차</span><span class="pm">일본 · 하코다테</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.35775_126.46271"><span class="pt">한라산 1100도로 드라이브</span><span class="pm">제주특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=53.58935_9.98400"><span class="pt">함부르크 지하철</span><span class="pm">독일 · 함부르크</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=44.64860_-63.57100"><span class="pt">핼리팩스 페리</span><span class="pm">캐나다 · 핼리팩스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=60.16952_24.93545"><span class="pt">헬싱키 트램</span><span class="pm">핀란드 · 헬싱키</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=21.30000_-157.85000"><span class="pt">호놀룰루 스카이라인 철도</span><span class="pm">미국 · 하와이</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-38.46837_144.06560"><span class="pt">호주 그레이트 오션 로드 드라이브</span><span class="pm">호주 · 빅토리아</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=-16.82093_145.63328"><span class="pt">호주 커란다 열차</span><span class="pm">호주 · 퀸즐랜드</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=10.77556_106.69694"><span class="pt">호치민 메트로</span><span class="pm">베트남 · 호치민</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.28915_113.94098"><span class="pt">홍콩 낭핑 360 케이블카</span><span class="pm">홍콩</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.28707_114.16120"><span class="pt">홍콩 스타페리</span><span class="pm">홍콩</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.30461_114.17059"><span class="pt">홍콩 조던 오스트레일리아 데어리 맛집 식당</span><span class="pm">홍콩 · 홍콩</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.28713_114.13402"><span class="pt">홍콩 트램</span><span class="pm">홍콩</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=22.27112_114.15015"><span class="pt">홍콩 피크트램</span><span class="pm">홍콩</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.58147_130.40742"><span class="pt">후쿠오카 모노레일</span><span class="pm">일본 · 후쿠오카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=33.59000_130.40167"><span class="pt">후쿠오카 지하철</span><span class="pm">일본 · 후쿠오카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=29.75740_-95.36454"><span class="pt">휴스턴 메트로레일</span><span class="pm">미국 · 텍사스</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.37728_132.45856"><span class="pt">히로시마 전차</span><span class="pm">일본 · 히로시마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.39139_132.45194"><span class="pt">히로시마 전철</span><span class="pm">일본 · 히로시마</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=27.89400_86.82200"><span class="pt">히말라야 페리체 라이브 캠</span><span class="pm">네팔 · 히말라야</span></a></li>
+</ul></section>
+<p class="note">※ 장소 제목을 누르면 나눔N 지도가 해당 위치로 열립니다. 영상은 각 원본 게시자(유튜브 등)로 연결됩니다.</p>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>

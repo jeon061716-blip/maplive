@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도쿄 실시간 라이브 캠·4K 도보여행 영상 지도 (76곳) | 나눔N</title>
+<meta name="description" content="시부야 스크램블 교차로·신주쿠·아사쿠사·도쿄타워 등 도쿄의 실시간 라이브 캠과 도보여행. 도쿄 기준 총 76곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/tokyo/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="도쿄 실시간 라이브 캠·4K 도보여행 영상 지도 (76곳) | 나눔N">
+<meta property="og:description" content="시부야 스크램블 교차로·신주쿠·아사쿠사·도쿄타워 등 도쿄의 실시간 라이브 캠과 도보여행. 도쿄 기준 총 76곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/tokyo/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}, {"@type": "ListItem", "position": 3, "name": "도쿄", "item": "https://maplive1.vercel.app/places/tokyo/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <a href="/places/">전체 지역·테마</a> <span>›</span> <b>도쿄</b></nav>
+<section class="hero"><h1>도쿄 실시간 라이브 캠·4K 도보여행 영상 지도</h1><p class="lede">시부야 스크램블 교차로·신주쿠·아사쿠사·도쿄타워 등 도쿄의 실시간 라이브 캠과 도보여행. <strong>76곳</strong>의 장소가 등록되어 있습니다.</p><div class="actions"><a class="btn primary" href="https://maplive1.vercel.app/?q=%EB%8F%84%EC%BF%84">지도에서 “도쿄” 검색하기</a><a class="btn" href="https://maplive1.vercel.app/">나눔N 지도 열기</a><a class="btn" href="/places/japan/">일본 전체 보기</a></div><div class="pills"><span class="pill">등록 장소 <b>76곳</b></span><span class="pill gray">실시간 라이브 캠·CCTV <b>11</b></span><span class="pill gray">드론 항공뷰·야경 <b>2</b></span><span class="pill gray">드라이브·기차·배·케이블카 <b>3</b></span><span class="pill gray">전통시장·맛집·길거리 음식 <b>12</b></span><span class="pill gray">카페·온천·리조트·축제 <b>13</b></span><span class="pill gray">4K 도보여행 <b>30</b></span></div></section>
+<section class="panel"><h2>아시아 다른 지역</h2><div class="chips"><a class="chip current" href="/places/tokyo/" aria-current="page">도쿄 <span class="n">76</span></a><a class="chip" href="/places/japan/">일본 <span class="n">791</span></a><a class="chip" href="/places/kansai/">오사카·교토·간사이 <span class="n">114</span></a><a class="chip" href="/places/greater-china/">중화권 <span class="n">312</span></a><a class="chip" href="/places/southeast-asia/">동남아시아 <span class="n">443</span></a><a class="chip" href="/places/south-central-asia/">남아시아·중앙아시아 <span class="n">252</span></a><a class="chip" href="/places/middle-east/">중동 <span class="n">151</span></a></div></section>
+<section class="group">
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70139_139.74028"><span class="pt">가구라자카 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70194_139.76778"><span class="pt">간다 명신 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70556_139.74917"><span class="pt">고이시카와 고라쿠엔 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67122_139.76501"><span class="pt">긴자 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.76472_140.38638"><span class="pt">나리타 공항 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64593_139.69861"><span class="pt">나카메구로 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62528_139.24361"><span class="pt">다카오산 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64417_139.78361"><span class="pt">도요스 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67686_139.76389"><span class="pt">도쿄</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67201_139.76472"><span class="pt">도쿄 긴자 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66793_139.76229"><span class="pt">도쿄 긴자 카페 드 람브르 커피</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.63865_139.69790"><span class="pt">도쿄 나카메구로 블루보틀 카페</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68543_139.77537"><span class="pt">도쿄 니혼바시 텐동 카네코한노스케 맛집 식당</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.73611_139.78339"><span class="pt">도쿄 도덴 아라카와선</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66664_139.69243"><span class="pt">도쿄 도미가야 후글렌 카페</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64495_139.78469"><span class="pt">도쿄 도요스 시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68950_139.69171"><span class="pt">도쿄 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66246_139.73350"><span class="pt">도쿄 롯폰기 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68111_139.76667"><span class="pt">도쿄 모노레일</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71691_139.79575"><span class="pt">도쿄 산자마츠리</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71010_139.81070"><span class="pt">도쿄 스카이트리 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64915_139.69272"><span class="pt">도쿄 스타벅스 리저브 로스터리 카페</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68080_139.76585"><span class="pt">도쿄 스테이션 호텔 객실 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70129_139.70005"><span class="pt">도쿄 신오쿠보 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69376_139.70363"><span class="pt">도쿄 신주쿠 가부키초 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66509_139.77083"><span class="pt">도쿄 쓰키지 장외시장 길거리 음식</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68549_139.76554"><span class="pt">도쿄 아만 호텔 숙박 리뷰</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70970_139.77466"><span class="pt">도쿄 아메요코 시장</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71274_139.79559"><span class="pt">도쿄 아사쿠사 다이코쿠야 덴푸라 맛집 식당</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71760_139.79756"><span class="pt">도쿄 아사쿠사 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71480_139.79670"><span class="pt">도쿄 아사쿠사 센소지 · 라이브 검색</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66797_139.71153"><span class="pt">도쿄 아오야마 마이센 돈카츠 맛집 식당</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66249_139.71345"><span class="pt">도쿄 아오야마 플라워마켓 티하우스 카페</span><span class="pm">전통시장·맛집·길거리 음식 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70189_139.77437"><span class="pt">도쿄 아키하바라 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66680_139.74950"><span class="pt">도쿄 안다즈 토라노몬 힐스 객실 투어</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.72115_139.77077"><span class="pt">도쿄 야나카 카야바 커피 카페</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.65860_139.70140"><span class="pt">도쿄 야마노테선</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.61904_139.77938"><span class="pt">도쿄 오다이바 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66837_139.71089"><span class="pt">도쿄 오모테산도 코피 마메야 카페</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66346_139.76086"><span class="pt">도쿄 유리카모메</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62600_139.79662"><span class="pt">도쿄 유리카모메</span><span class="pm">일본 · 도쿄</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.73036_139.71066"><span class="pt">도쿄 이케부쿠로 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68344_139.74324"><span class="pt">도쿄 지하철</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69378_139.76130"><span class="pt">도쿄 진보초 글리치 커피 로스터리</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66539_139.77047"><span class="pt">도쿄 츠키지 장외시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.65944_139.70056"><span class="pt">도쿄 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68621_139.69048"><span class="pt">도쿄 파크 하얏트 호텔 리뷰</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67476_139.76047"><span class="pt">도쿄 페닌슐라 호텔 객실 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.55333_139.78111"><span class="pt">도쿄 하네다 공항 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.54569_139.77610"><span class="pt">도쿄 하네다 모노레일</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67298_139.70378"><span class="pt">도쿄 하라주쿠 아후리 AFURI 라멘 맛집 식당</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68240_139.75270"><span class="pt">도쿄 황거 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68083_139.76694"><span class="pt">도쿄역 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68004_139.76785"><span class="pt">도쿄역 로쿠린샤 츠케멘 맛집 식당</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.65861_139.74556"><span class="pt">도쿄타워 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.65845_139.74554"><span class="pt">도쿄타워 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69483_139.79405"><span class="pt">료고쿠 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.73306_139.74667"><span class="pt">리쿠기엔 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67611_139.69917"><span class="pt">메이지 신궁 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66161_139.66656"><span class="pt">시모키타자와 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.65950_139.70050"><span class="pt">시부야 스크램블 교차로 라이브 (도쿄)</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69500_139.70500"><span class="pt">신주쿠 가부키초 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68500_139.71000"><span class="pt">신주쿠 교엔 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66139_139.76972"><span class="pt">쓰키지 장외시장 4K 도보여행</span><span class="pm">전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71002_139.77454"><span class="pt">아메요코 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71472_139.79675"><span class="pt">아사쿠사 센소지 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67470_139.73170"><span class="pt">아카사카 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.69833_139.77306"><span class="pt">아키하바라 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.63000_139.77500"><span class="pt">오다이바 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66513_139.71248"><span class="pt">오모테산도 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.78333_139.03333"><span class="pt">오쿠타마 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71222_139.77111"><span class="pt">우에노 공원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67316_139.76055"><span class="pt">유라쿠초 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.70083_139.57417"><span class="pt">이노카시라 공원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67160_139.70310"><span class="pt">하라주쿠 다케시타 거리 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.66000_139.76200"><span class="pt">하마리큐 정원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+</ul></section>
+<p class="note">※ 장소 제목을 누르면 나눔N 지도가 해당 위치로 열립니다. 영상은 각 원본 게시자(유튜브 등)로 연결됩니다.</p>
+<section class="panel" style="margin-top:20px"><h2>테마별로 둘러보기</h2><div class="chips"><a class="chip" href="/places/theme/live-cam/">실시간 라이브 캠·CCTV <span class="n">768</span></a><a class="chip" href="/places/theme/drone-night/">드론 항공뷰·야경 <span class="n">508</span></a><a class="chip" href="/places/theme/ride/">드라이브·기차·배·케이블카 <span class="n">389</span></a><a class="chip" href="/places/theme/market-food/">전통시장·맛집·길거리 음식 <span class="n">612</span></a><a class="chip" href="/places/theme/cafe-resort/">카페·온천·리조트·축제 <span class="n">649</span></a><a class="chip" href="/places/theme/walking/">4K 도보여행 <span class="n">3,208</span></a></div></section>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>

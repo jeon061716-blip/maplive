@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전라권(광주·전북·전남) 실시간 라이브 캠·4K 도보여행 영상 지도 (251곳) | 나눔N</title>
+<meta name="description" content="전주 한옥마을·여수 밤바다·목포 항구·담양·순천만 등 전북·전남·광주의 영상. 전라권 기준 총 251곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<link rel="canonical" href="https://maplive1.vercel.app/places/jeolla/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나눔N">
+<meta property="og:title" content="전라권(광주·전북·전남) 실시간 라이브 캠·4K 도보여행 영상 지도 (251곳) | 나눔N">
+<meta property="og:description" content="전주 한옥마을·여수 밤바다·목포 항구·담양·순천만 등 전북·전남·광주의 영상. 전라권 기준 총 251곳을 한눈에 모았습니다. 장소를 누르면 나눔N 지도에서 해당 위치가 바로 열립니다.">
+<meta property="og:url" content="https://maplive1.vercel.app/places/jeolla/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-deep:#1d4ed8;--blue-soft:#eff6ff;--blue-line:#bfdbfe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);min-width:0}
+.brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;flex:none}
+.brand small{font-size:12px;font-weight:600;color:var(--muted)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.topnav a:hover{border-color:#93c5fd;text-decoration:none}
+.crumb{font-size:12.5px;color:var(--muted);margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb b{color:#334155;font-weight:700}
+.hero{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 12px 28px -18px rgba(15,23,42,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,4.6vw,30px);line-height:1.28;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lede{margin:0 0 14px;font-size:14.5px;color:#334155;overflow-wrap:anywhere}
+.lede strong{color:var(--blue-deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:#334155;max-width:100%}
+.btn:hover{text-decoration:none;border-color:#93c5fd}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#1e40af;font-size:12px;font-weight:700}
+.pill b{font-weight:800}
+.pill.gray{background:#f8fafc;border-color:var(--line);color:#475569}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.panel h2 .cnt{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#334155;font-size:12.5px;font-weight:700}
+.chip:hover{border-color:#93c5fd;text-decoration:none}
+.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.current .n{color:#dbeafe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;min-width:0}
+.card:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .nm{font-weight:800;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.card .ct{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.card .ds{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.group{margin:20px 0 6px}
+.group h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.group h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:700}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.place{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;height:100%;min-width:0}
+.place:hover{border-color:#93c5fd;background:#f8fbff;text-decoration:none}
+.pt{font-weight:700;font-size:13.5px;color:#1e293b;overflow-wrap:anywhere;line-height:1.4}
+.pm{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.searchform{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.searchform input{flex:1 1 220px;min-width:0;padding:10px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.searchform input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchform button{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot a{font-weight:700}
+@media (max-width:480px){.wrap{padding:14px 11px 40px}.hero{padding:16px 15px 15px;border-radius:16px}.panel{padding:14px 13px;border-radius:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "나눔N 지도", "item": "https://maplive1.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "전체 지역·테마", "item": "https://maplive1.vercel.app/places/"}, {"@type": "ListItem", "position": 3, "name": "전라권", "item": "https://maplive1.vercel.app/places/jeolla/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="https://maplive1.vercel.app/"><span class="logo">N</span>나눔N <small>실시간 라이브 영상 지도</small></a>
+  <nav class="topnav" aria-label="안내">
+    <a href="/places/">전체 지역·테마</a>
+    <a href="https://maplive1.vercel.app/">지도 열기</a>
+  </nav>
+</header>
+<nav class="crumb" aria-label="현재 위치"><a href="https://maplive1.vercel.app/">나눔N 지도</a> <span>›</span> <a href="/places/">전체 지역·테마</a> <span>›</span> <b>전라권</b></nav>
+<section class="hero"><h1>전라권(광주·전북·전남) 실시간 라이브 캠·4K 도보여행 영상 지도</h1><p class="lede">전주 한옥마을·여수 밤바다·목포 항구·담양·순천만 등 전북·전남·광주의 영상. <strong>251곳</strong>의 장소가 등록되어 있습니다.</p><div class="actions"><a class="btn primary" href="https://maplive1.vercel.app/?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84">지도에서 “전라북도” 검색하기</a><a class="btn" href="https://maplive1.vercel.app/">나눔N 지도 열기</a></div><div class="pills"><span class="pill">등록 장소 <b>251곳</b></span><span class="pill gray">실시간 라이브 캠·CCTV <b>15</b></span><span class="pill gray">드론 항공뷰·야경 <b>40</b></span><span class="pill gray">드라이브·기차·배·케이블카 <b>13</b></span><span class="pill gray">전통시장·맛집·길거리 음식 <b>19</b></span><span class="pill gray">카페·온천·리조트·축제 <b>25</b></span><span class="pill gray">4K 도보여행 <b>69</b></span></div></section>
+<section class="panel"><h2>한국 다른 지역</h2><div class="chips"><a class="chip current" href="/places/jeolla/" aria-current="page">전라권 <span class="n">251</span></a><a class="chip" href="/places/seoul/">서울 <span class="n">287</span></a><a class="chip" href="/places/busan/">부산 <span class="n">104</span></a><a class="chip" href="/places/gyeonggi-incheon/">경기·인천 <span class="n">217</span></a><a class="chip" href="/places/gangwon/">강원 <span class="n">210</span></a><a class="chip" href="/places/chungcheong/">충청권 <span class="n">205</span></a><a class="chip" href="/places/gyeongsang/">경상권 <span class="n">350</span></a><a class="chip" href="/places/jeju/">제주 <span class="n">134</span></a></div></section>
+<section class="group">
+<h2>전라남도 <span class="cnt">138곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.04749_127.31762"><span class="pt">[어디:GO-거문도] 여긴 무조건 죽기전에 꼭 봐야 한다!!!</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.53477_126.78152"><span class="pt">강진 가우도 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.58078_126.74504"><span class="pt">강진 다산초당 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.64056_126.77000"><span class="pt">강진 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.58770_126.74781"><span class="pt">강진 백련사 브이로그</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.64194_126.76500"><span class="pt">강진 영랑생가 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.50603_126.69733"><span class="pt">강진 주작산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.43810_127.52557"><span class="pt">고흥 나로우주센터 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.61667_127.28333"><span class="pt">고흥 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.63148_127.50319"><span class="pt">고흥 팔영대교 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.62169_127.43959"><span class="pt">고흥 팔영산 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.27898_127.30837"><span class="pt">곡성 섬진강 기차마을</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.28083_127.29528"><span class="pt">곡성 섬진강 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.28231_127.29194"><span class="pt">곡성 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.07822_127.71746"><span class="pt">광양 매화마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.94055_127.69550"><span class="pt">광양 매화축제</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.93333_127.68333"><span class="pt">광양 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.29371_127.53213"><span class="pt">구례 노고단 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.20250_127.46285"><span class="pt">구례 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.33129_127.48802"><span class="pt">구례 산수유마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.25444_127.58806"><span class="pt">구례 연곡사 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.20613_127.51536"><span class="pt">구례 운조루 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.27378_127.46639"><span class="pt">구례 천은사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.20944_127.46444"><span class="pt">구례 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.03389_126.71694"><span class="pt">나주 금성관 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.03333_126.71667"><span class="pt">나주 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.01741_126.78957"><span class="pt">나주 빛가람호수공원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.03278_126.71306"><span class="pt">나주 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.90574_127.34303"><span class="pt">낙안읍성 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.94640_127.50200"><span class="pt">남도해양열차</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.32217_126.98781"><span class="pt">담양 관방제림 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.32385_127.00415"><span class="pt">담양 메타세쿼이아길 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.33255_127.01736"><span class="pt">담양 메타세쿼이아길 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.28444_126.96056"><span class="pt">담양 면앙정 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.32366_126.98775"><span class="pt">담양 죽녹원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.31890_126.98390"><span class="pt">담양 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79800_126.42800"><span class="pt">목포 갓바위 4K 여행</span><span class="pm">목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.78752_126.38209"><span class="pt">목포 근대역사관 여행</span><span class="pm">목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.81282_126.39181"><span class="pt">목포 드론 항공뷰</span><span class="pm">목포 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79094_126.40042"><span class="pt">목포 삼학도 도보여행</span><span class="pm">목포 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.78972_126.37306"><span class="pt">목포 유달산 도보여행</span><span class="pm">목포 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.75890_126.38000"><span class="pt">목포 자유시장 먹거리</span><span class="pm">목포 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.80689_126.42497"><span class="pt">목포 카페 투어</span><span class="pm">목포 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79300_126.38000"><span class="pt">목포 항구 · 라이브 검색</span><span class="pm">목포 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79841_126.36817"><span class="pt">목포 해상케이블카</span><span class="pm">목포 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.77214_126.36192"><span class="pt">목포 해상케이블카 여행</span><span class="pm">목포 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.81628_126.41124"><span class="pt">목포-제주 여객선</span><span class="pm">목포 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79198_126.38731"><span class="pt">목포역 라이브 캠</span><span class="pm">목포 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.86279_126.52597"><span class="pt">무안 회산백련지 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.71585_127.07796"><span class="pt">보성 녹차밭 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.71503_127.07871"><span class="pt">보성 녹차밭 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76257_127.08193"><span class="pt">보성 대한다원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.85000_127.33833"><span class="pt">보성 벌교 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.67093_127.08868"><span class="pt">보성 율포해수욕장 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.70975_126.97731"><span class="pt">보성 제암산 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.20110_126.54937"><span class="pt">불갑사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.17984_127.48064"><span class="pt">사성암 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.27637_127.30954"><span class="pt">섬진강 기차마을 4K 도보여행</span><span class="pm">드라이브·기차·배·케이블카 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74229_127.75428"><span class="pt">소노캄 여수 호텔 리뷰</span><span class="pm">여수시 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18265_127.01194"><span class="pt">소쇄원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.90590_127.34317"><span class="pt">순천 낙안읍성 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.95696_127.53751"><span class="pt">순천 드라마촬영장 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.99667_127.33056"><span class="pt">순천 선암사 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.00238_127.27483"><span class="pt">순천 송광사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.85079_127.52463"><span class="pt">순천 와온해변 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.95055_127.48730"><span class="pt">순천 웃장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.00130_127.31363"><span class="pt">순천 조계산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.95000_127.48333"><span class="pt">순천 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.84280_127.50600"><span class="pt">순천만 국가정원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.88668_127.50775"><span class="pt">순천만 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.87730_127.51621"><span class="pt">순천만 스카이큐브</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.88770_127.51008"><span class="pt">순천만 습지 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76156_125.92581"><span class="pt">신안 비금도 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79361_126.42083"><span class="pt">신안 압해도 여행</span><span class="pm">목포</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.09760_126.08631"><span class="pt">신안 임자도 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.98679_126.16098"><span class="pt">신안 증도 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.99485_126.15986"><span class="pt">신안 증도 염전 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.70435_126.10316"><span class="pt">신안 퍼플섬 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.69139_125.20031"><span class="pt">신안 홍도 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.69444_125.41722"><span class="pt">신안 흑산도 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.71932_127.74849"><span class="pt">여수 교동시장 먹거리</span><span class="pm">여수 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.51988_127.75423"><span class="pt">여수 금오도 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.68784_127.77907"><span class="pt">여수 돌산 모이핀 오션뷰 카페</span><span class="pm">여수 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.72800_127.73500"><span class="pt">여수 돌산대교 밤바다 · 라이브 검색</span><span class="pm">여수 · 실시간 라이브 캠·CCTV · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76037_127.66222"><span class="pt">여수 드론 항공뷰</span><span class="pm">여수 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74579_127.75176"><span class="pt">여수 베네치아 호텔 숙박 리뷰</span><span class="pm">여수시 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73333_127.73333"><span class="pt">여수 선소대교 라이브 캠</span><span class="pm">여수 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.75778_127.74722"><span class="pt">여수 엑스포 4K 드론여행</span><span class="pm">여수 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.81670_127.71404"><span class="pt">여수 영취산 4K 드론여행</span><span class="pm">여수 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74504_127.76709"><span class="pt">여수 오동도 도보여행</span><span class="pm">여수 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74515_127.76632"><span class="pt">여수 오동도 라이브 캠</span><span class="pm">여수 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74100_127.75300"><span class="pt">여수 오동도 유람선</span><span class="pm">여수 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73930_127.73594"><span class="pt">여수 이순신광장 4K 드론여행</span><span class="pm">여수 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.74169_127.73660"><span class="pt">여수 진남관 도보여행</span><span class="pm">여수 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76062_127.66215"><span class="pt">여수 카페 투어</span><span class="pm">여수 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73551_127.74726"><span class="pt">여수 해상케이블카</span><span class="pm">여수 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73058_127.74159"><span class="pt">여수 해상케이블카 여행</span><span class="pm">여수 · 드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.59139_127.80278"><span class="pt">여수 향일암 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.73850_127.73259"><span class="pt">여수항 라이브 캠</span><span class="pm">여수 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.32392_126.37871"><span class="pt">영광 백수해안도로 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.35990_126.45474"><span class="pt">영광 법성포 굴비 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.79833_126.70000"><span class="pt">영암 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.75596_126.63062"><span class="pt">영암 왕인박사유적지 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.76250_126.69056"><span class="pt">영암 월출산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.31667_126.75000"><span class="pt">완도 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.16278_126.55611"><span class="pt">완도 보길도 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.32878_126.82615"><span class="pt">완도 신지도 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.18343_126.88114"><span class="pt">완도 청산도 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.36349_126.72750"><span class="pt">완도 청해진 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.35451_126.67824"><span class="pt">완도수목원 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.92552_126.88014"><span class="pt">운주사 브이로그</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.43968_126.88287"><span class="pt">장성 백양사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.36752_126.72791"><span class="pt">장성 축령산 브이로그</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.31906_126.72722"><span class="pt">장성 홍길동 테마파크 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.80782_126.89673"><span class="pt">장흥 보림사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.68444_126.90750"><span class="pt">장흥 시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.67730_126.90324"><span class="pt">장흥 정남진 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.54550_126.90335"><span class="pt">장흥 천관산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.33694_127.73056"><span class="pt">지리산 여행 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.48306_126.26194"><span class="pt">진도 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.47020_126.25690"><span class="pt">진도 신비의 바닷길 축제</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.46611_126.30806"><span class="pt">진도 운림산방 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.47572_126.32168"><span class="pt">진도 첨찰산 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.37579_126.14373"><span class="pt">진도 팽목항 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.06389_126.51944"><span class="pt">함평 돌머리해수욕장 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.05457_126.52192"><span class="pt">함평 엑스포공원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13500_126.50469"><span class="pt">함평 여행 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.38251_126.58514"><span class="pt">해남 달마산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.47714_126.61663"><span class="pt">해남 대흥사 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.47194_126.63763"><span class="pt">해남 두륜산 여행</span><span class="pm">전라남도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.57417_126.59750"><span class="pt">해남 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.30013_126.52709"><span class="pt">해남 땅끝마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.29246_126.52382"><span class="pt">해남 땅끝탑 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=34.57327_126.31059"><span class="pt">해남 우수영 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.05944_126.98500"><span class="pt">화순 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.17174_127.16112"><span class="pt">화순 백아산 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.16382_127.08424"><span class="pt">화순 적벽 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.25796_127.49807"><span class="pt">화엄사 여행</span><span class="pm">전라남도</span></a></li>
+</ul></section>
+<section class="group">
+<h2>전북특별자치도 <span class="cnt">89곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81406_127.15326"><span class="pt">[🔴24HR LIVE] 계절의 시작과 끝에 듣는 노래 l 비긴어게인 코리아 l 이소라, 이수현, 이하이, 적재, 정승환</span><span class="pm">전주 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.40192_127.04838"><span class="pt">강천산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81566_127.14980"><span class="pt">경기전 여행</span><span class="pm">전주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.44807_126.64725"><span class="pt">고창 고인돌유적 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.42958_126.70482"><span class="pt">고창 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.41917_126.55972"><span class="pt">고창 무장읍성 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.49868_126.56899"><span class="pt">고창 선운산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.43333_126.70000"><span class="pt">고창 청보리밭축제</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.37380_126.54221"><span class="pt">고창 학원농장 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.42956_126.70480"><span class="pt">고창읍성 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.40280_127.37954"><span class="pt">광한루원 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.98139_126.73557"><span class="pt">군산 경암동철길마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.97861_126.71139"><span class="pt">군산 공설시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.99056_126.71140"><span class="pt">군산 근대역사박물관 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.98333_126.71667"><span class="pt">군산 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.82306_126.41361"><span class="pt">군산 선유도 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.98774_126.70842"><span class="pt">군산 시간여행마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.95997_126.68254"><span class="pt">군산 월명공원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.96603_126.74803"><span class="pt">군산 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.72278_127.05333"><span class="pt">김제 금산사 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.75444_126.85444"><span class="pt">김제 벽골제 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.80167_126.88889"><span class="pt">김제 시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.34198_127.58448"><span class="pt">남원 뱀사골 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.41642_127.63540"><span class="pt">남원 실상사 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.41000_127.39000"><span class="pt">남원 춘향제</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.41639_127.39028"><span class="pt">남원 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.47833_126.88899"><span class="pt">내장산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.47802_126.88886"><span class="pt">내장산 케이블카</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.87173_127.77012"><span class="pt">덕유산 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.76659_127.41457"><span class="pt">마이산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.90317_127.79971"><span class="pt">무주 구천동 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.86001_127.74652"><span class="pt">무주 덕유산 곤돌라</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.00683_127.66065"><span class="pt">무주 시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.94638_127.69019"><span class="pt">무주 적상산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.00687_127.66074"><span class="pt">무주 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.00958_127.77543"><span class="pt">무주 태권도원 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.00865_127.02852"><span class="pt">미륵사지 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64776_126.58312"><span class="pt">변산반도 브이로그</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62044_126.46982"><span class="pt">부안 격포 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.61798_126.58743"><span class="pt">부안 내소사 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.68089_126.53139"><span class="pt">부안 변산해수욕장 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.72806_126.73194"><span class="pt">부안 붉은노을 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.71733_126.70098"><span class="pt">부안 새만금 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62610_126.46650"><span class="pt">부안 채석강 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.49701_126.57850"><span class="pt">선운사 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.37361_127.14278"><span class="pt">순창 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62414_127.03663"><span class="pt">순창 채계산 브이로그</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.33862_127.18849"><span class="pt">순창 향가유원지 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81404_127.15415"><span class="pt">오목대 여행</span><span class="pm">전주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.59619_127.11196"><span class="pt">옥정호 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.11665_127.32948"><span class="pt">완주 대둔산 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.12460_127.32050"><span class="pt">완주 대둔산 케이블카</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.91056_127.25722"><span class="pt">완주 위봉사 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.95095_126.69608"><span class="pt">은파호수공원 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.94389_126.95444"><span class="pt">익산 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.98942_127.09973"><span class="pt">익산 보석박물관 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.97361_127.05306"><span class="pt">익산 왕궁리유적 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=36.06651_126.87623"><span class="pt">익산 웅포곰개나루 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.94833_126.95750"><span class="pt">익산 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.67189_127.27587"><span class="pt">임실 사선대 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.63539_127.29543"><span class="pt">임실 치즈마을 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.60733_127.28361"><span class="pt">임실 치즈축제</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.64731_127.52122"><span class="pt">장수 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81224_127.14746"><span class="pt">전주 남부시장 4K 도보여행</span><span class="pm">전주 · 전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81197_127.14735"><span class="pt">전주 남부시장 야시장</span><span class="pm">전주 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.84780_127.12196"><span class="pt">전주 덕진공원 4K 드론여행</span><span class="pm">전주 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.72863_127.08511"><span class="pt">전주 모악산 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81343_127.15141"><span class="pt">전주 베테랑 칼국수 맛집 식당</span><span class="pm">완산구 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.83907_127.12644"><span class="pt">전주 비빔밥축제</span><span class="pm">전주 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81795_127.14110"><span class="pt">전주 삼백집 본점 콩나물국밥 맛집 식당</span><span class="pm">완산구 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81743_127.14536"><span class="pt">전주 성미당 비빔밥 맛집 식당</span><span class="pm">완산구 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81414_127.15716"><span class="pt">전주 자만벽화마을 4K 도보여행</span><span class="pm">전주 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81333_127.14946"><span class="pt">전주 전동성당 여행</span><span class="pm">전주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.82194_127.14889"><span class="pt">전주 카페 투어</span><span class="pm">전주 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.82389_127.14750"><span class="pt">전주 파노라마 라이브 캠</span><span class="pm">전주 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81187_127.16081"><span class="pt">전주 한벽당 여행</span><span class="pm">전주</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81480_127.15300"><span class="pt">전주 한옥마을 · 라이브 검색</span><span class="pm">전주 · 실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81816_127.15305"><span class="pt">전주 한옥마을 드론 항공뷰</span><span class="pm">전주 · 드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81832_127.15361"><span class="pt">전주 한옥마을 한옥 카페 투어</span><span class="pm">전주 · 카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.81278_127.15694"><span class="pt">전주향교 4K 도보여행</span><span class="pm">전주 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.60194_126.98361"><span class="pt">정읍 무성서원 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.56667_126.85000"><span class="pt">정읍 샘고을시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.60004_126.91699"><span class="pt">정읍 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.76776_127.41284"><span class="pt">진안 마이산 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.89381_127.49539"><span class="pt">진안 용담호 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.97897_127.40135"><span class="pt">진안 운일암반일암 4K 트레킹</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.79292_126.90413"><span class="pt">진짜 끝장나게 잘하는 11살 초특급 실력에 김제 관객 전부 뒤집어졌습니다 김용임 / 송가인 / 양지은 / 태연 / 골든</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.62704_126.46818"><span class="pt">채석강 여행</span><span class="pm">전북특별자치도</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.40203_127.38944"><span class="pt">춘향테마파크 여행</span><span class="pm">전북특별자치도</span></a></li>
+</ul></section>
+<section class="group">
+<h2>광주광역시 <span class="cnt">24곳</span></h2>
+<ul class="places">
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13662_126.79269"><span class="pt">1913송정역시장 도보여행</span><span class="pm">전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.16009_126.85153"><span class="pt">251231 오늘광주는 : 광주시, 2026년 달라지는 제도·시책 공개</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13739_126.79147"><span class="pt">광주 도시철도</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15067_126.92611"><span class="pt">광주 동명동 카페거리</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15944_126.85250"><span class="pt">광주 드론 항공뷰</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.12444_127.00917"><span class="pt">광주 무등산 케이블카</span><span class="pm">드라이브·기차·배·케이블카</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11238_126.93524"><span class="pt">광주 사직동 여행</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13996_126.79422"><span class="pt">광주 송정 동성떡갈비 떡갈비 맛집 식당</span><span class="pm">광산구 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15447_126.90182"><span class="pt">광주 양동시장 도보여행</span><span class="pm">전통시장·맛집·길거리 음식 · 4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15451_126.90177"><span class="pt">광주 양동시장 먹거리</span><span class="pm">전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13811_126.91867"><span class="pt">광주 양림동 라이브 캠</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.13373_126.87491"><span class="pt">광주 월드컵경기장 4K 드론여행</span><span class="pm">드론 항공뷰·야경</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.16314_126.89693"><span class="pt">광주 유달식당 김치찌개 백반 맛집 식당</span><span class="pm">북구 · 전통시장·맛집·길거리 음식</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.14870_126.91700"><span class="pt">광주 충장로 · 라이브 검색</span><span class="pm">실시간 라이브 캠·CCTV</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.16528_126.84861"><span class="pt">광주 카페 투어</span><span class="pm">카페·온천·리조트·축제</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18378_127.00060"><span class="pt">광주 호수생태원 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.15503_126.88852"><span class="pt">광주시립미술관 여행</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11164_126.93671"><span class="pt">광주천 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.23678_126.93868"><span class="pt">국립5·18민주묘지 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.18896_126.88310"><span class="pt">국립광주박물관 여행</span><span class="pm">광주광역시</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.14727_126.92081"><span class="pt">국립아시아문화전당 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.11500_126.99735"><span class="pt">무등산 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.14024_126.91687"><span class="pt">양림동 펭귄마을 4K 도보여행</span><span class="pm">4K 도보여행</span></a></li>
+<li><a class="place" href="https://maplive1.vercel.app/?p=35.12694_126.87667"><span class="pt">풍암호수공원 여행</span><span class="pm">광주광역시</span></a></li>
+</ul></section>
+<p class="note">※ 장소 제목을 누르면 나눔N 지도가 해당 위치로 열립니다. 영상은 각 원본 게시자(유튜브 등)로 연결됩니다.</p>
+<section class="panel" style="margin-top:20px"><h2>테마별로 둘러보기</h2><div class="chips"><a class="chip" href="/places/theme/live-cam/">실시간 라이브 캠·CCTV <span class="n">768</span></a><a class="chip" href="/places/theme/drone-night/">드론 항공뷰·야경 <span class="n">508</span></a><a class="chip" href="/places/theme/ride/">드라이브·기차·배·케이블카 <span class="n">389</span></a><a class="chip" href="/places/theme/market-food/">전통시장·맛집·길거리 음식 <span class="n">612</span></a><a class="chip" href="/places/theme/cafe-resort/">카페·온천·리조트·축제 <span class="n">649</span></a><a class="chip" href="/places/theme/walking/">4K 도보여행 <span class="n">3,208</span></a></div></section>
+<footer class="foot">
+  <p><a href="https://maplive1.vercel.app/">나눔N 실시간 라이브·추천 장소 영상 지도</a> · <a href="/places/">전체 지역·테마 안내</a></p>
+  <p>장소를 누르면 나눔N 지도에서 해당 위치와 영상이 바로 열립니다. 영상의 저작권은 각 원본 게시자에게 있습니다.</p>
+  <p>© 2026 나눔N (NanumN)</p>
+</footer>
+</div>
+</body>
+</html>
