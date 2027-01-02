@@ -232,7 +232,7 @@ label.file-btn:active { transform: translateY(0); }
       <input type="file" id="camPhotoInput" accept="image/*" capture="environment" style="display:none">
       <input type="file" id="galleryInput" accept="image/*,video/*" style="display:none">
     </div>
-    <div class="help" style="margin-top:6px;">🔴 지금 생방 시작: 이 위치에서 카메라로 바로 실시간 방송을 켭니다. (동시 시청 최대 5명 · 영상은 시청자 기기로 바로 전송)</div>
+    <div class="help" style="margin-top:6px;">🔴 지금 생방 시작: 유튜브 설정 없이 버튼 한 번으로 바로 실시간 방송을 켭니다. (동시 시청 최대 100명 · LiveKit 무료 플랜 월 5,000분)</div>
     <div id="uploadStatus" style="display:none;font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;"></div>
     <div id="uploadPreview" style="display:none;margin-top:8px;"></div>
     <label for="url">또는 유튜브 / 웹사이트 주소 (선택)</label>
@@ -270,7 +270,7 @@ label.file-btn:active { transform: translateY(0); }
   </div>
 </div>
 
-<!-- 실시간 생방송 송출 모달 (WebRTC P2P · Firestore 시그널링) -->
+<!-- 실시간 생방송 송출 모달 (LiveKit Cloud SFU · 구 P2P 호환) -->
 <div id="liveHostModal" class="modal">
   <div class="modal-card">
     <div class="modal-head" style="gap:8px;flex-wrap:wrap;">
@@ -285,6 +285,7 @@ label.file-btn:active { transform: translateY(0); }
     <div id="liveHostStatus" style="font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;line-height:1.5;"></div>
     <div class="actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <button type="button" class="btn-light" id="liveSwitchCamBtn">🔄 카메라 전환</button>
+      <button type="button" class="btn-light" id="liveMuteBtn">🔇 음소거</button>
       <button type="button" class="btn-primary" id="liveHostShareBtn" style="flex:1 1 130px;">📤 생방 공유</button>
       <button type="button" class="btn-live" id="liveStopBtn">⏹ 생방 종료</button>
     </div>
@@ -351,6 +352,7 @@ label.file-btn:active { transform: translateY(0); }
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, writeBatch, increment, query, orderBy, limit, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, getDocs, addDoc, serverTimestamp, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -1631,6 +1633,13 @@ label.file-btn:active { transform: translateY(0); }
   async function stopLiveHost(){
     hostToken++;                       // 준비 중이던 getUserMedia·쓰기 결과를 무효로 만듦
     hostStarting = false;
+    if(lkHost){                       // LiveKit 생방송 연결 정리
+      const h = lkHost; lkHost = null; h.closing = true;
+      try { h.room.removeAllListeners && h.room.removeAllListeners(); } catch(e){}
+      try { await h.room.disconnect(); } catch(e){}
+      try { if(h.videoTrack && h.videoTrack.detach) h.videoTrack.detach(); } catch(e){}
+      try { h.tracks.forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){}
+    }
     const key = hostKey;
     if(hostRoomUnsub){ try { hostRoomUnsub(); } catch(e){} hostRoomUnsub = null; }
     Object.keys(hostPeers).forEach(id => dropHostPeer(id));
@@ -1749,6 +1758,209 @@ label.file-btn:active { transform: translateY(0); }
     });
   }
 
+  // ===== 🔴 실시간 생방송 송출 (LiveKit Cloud SFU · 동시 시청 최대 100명) =====
+  // 영상·소리는 LiveKit 서버를 거쳐 시청자에게 전달됩니다. 토큰은 /api/livekit-token 에서 발급받습니다.
+  const LIVEKIT_MAX_VIEWERS = 100;
+  let lkHost = null;               // { room, key, tracks, videoTrack, audioTrack, audioMuted, closing }
+
+  function lkLib(){
+    const LK = window.LivekitClient;
+    if(!LK || !LK.Room) throw new Error("LIVEKIT_LOAD_FAIL");
+    return LK;
+  }
+
+  function lkRoomName(key){
+    return "nanumn-" + String(key || "").replace(/[^a-zA-Z0-9_-]/g, "_");
+  }
+
+  function lkIsLiveKitItem(s){
+    return Boolean(s && (s.liveProvider === "livekit" || (s.mediaType === "live" && s.roomName)));
+  }
+
+  async function fetchLiveKitToken(roomName, role, identity, name){
+    let r;
+    try {
+      r = await fetch("/api/livekit-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ room: roomName, role, identity, name })
+      });
+    } catch(e) { throw new Error("LIVEKIT_NETWORK"); }
+    let data = null;
+    try { data = await r.json(); } catch(e) {}
+    if(!r.ok || !data || !data.token || !data.url){
+      throw new Error("LIVEKIT_TOKEN:" + ((data && data.error) || ("HTTP " + r.status)));
+    }
+    return data;
+  }
+
+  function lkTokenErrorMsg(err){
+    const m = String((err && err.message) || err || "");
+    if(m === "LIVEKIT_LOAD_FAIL") return "생방송 기능을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 페이지를 새로고침해 주세요.";
+    if(m === "LIVEKIT_NETWORK") return "생방송 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.";
+    if(/livekit_not_configured|HTTP 500/.test(m)) return "생방송 서버 설정이 아직 준비되지 않았어요. 잠시 후 다시 시도해 주세요.";
+    if(/invalid_room/.test(m)) return "이 위치에서는 생방송 방을 만들 수 없어요. 다른 위치에서 다시 시도해 주세요.";
+    return "생방송 연결에 실패했어요: " + (m.split(":").pop() || m);
+  }
+
+  function lkSetHostViewerCount(room){
+    const el = $("liveHostViewerCount");
+    if(el) el.textContent = "시청자 " + Math.max(0, ((room && typeof room.numParticipants === "number") ? room.numParticipants : 1) - 1) + "명";
+  }
+
+  async function openLiveHostKit(key, title, lat, lng){
+    if(hostKey || hostStarting){ alert("이미 생방송이 진행 중입니다."); return; }
+    const token = ++hostToken;
+    hostStarting = true;
+    liveFacing = "environment";
+    hostShareKey = key;
+    hostShareTitle = title;
+    const shareHintStart = $("liveHostShareHint");
+    if(shareHintStart){ shareHintStart.textContent = ""; shareHintStart.style.display = "none"; }
+    $("liveHostTitle").textContent = title;
+    $("liveHostViewerCount").textContent = "시청자 0명";
+    const muteBtn = $("liveMuteBtn"); if(muteBtn) muteBtn.textContent = "🔇 음소거";
+    const v = $("liveHostVideo"); if(v){ v.srcObject = null; try { v.style.transform = "none"; } catch(e){} }
+    $("liveHostModal").style.display = "flex";
+    setLiveHostStatus("생방송 방을 준비하는 중...", "#2563eb");
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      hostStarting = false; hostShareKey = null; hostShareTitle = "";
+      setLiveHostStatus(liveMediaErrorMsg(null), "#dc2626");
+      return;
+    }
+    const roomName = lkRoomName(key);
+    const owner = localStorage.getItem("userNickname") || "";
+    const identity = "h_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+
+    let LK, lkUrl, lkToken;
+    try {
+      LK = lkLib();
+      const tk = await fetchLiveKitToken(roomName, "host", identity, owner || title);
+      lkUrl = tk.url; lkToken = tk.token;
+    } catch(e) {
+      if(token !== hostToken) return;
+      hostStarting = false; hostShareKey = null; hostShareTitle = "";
+      setLiveHostStatus(lkTokenErrorMsg(e), "#dc2626");
+      return;
+    }
+    if(token !== hostToken){ hostStarting = false; return; }
+
+    setLiveHostStatus("카메라와 마이크를 준비하는 중... 권한 허용 창이 뜨면 허용을 눌러 주세요.", "#2563eb");
+    const vOpts = { facingMode: "environment", resolution: { width: 1280, height: 720 } };
+    let tracks = [];
+    try {
+      try { tracks = await LK.createLocalTracks({ video: vOpts, audio: true }); }
+      catch(e1){
+        if(token !== hostToken) return;
+        tracks = await LK.createLocalTracks({ video: vOpts, audio: false });   // 마이크가 없거나 막히면 영상만이라도 송출
+      }
+    } catch(e2) {
+      if(token !== hostToken) return;
+      hostStarting = false; hostShareKey = null; hostShareTitle = "";
+      setLiveHostStatus(liveMediaErrorMsg(e2), "#dc2626");
+      return;
+    }
+    if(token !== hostToken){ try { tracks.forEach(t => t.stop()); } catch(e){} return; }
+
+    const videoTrack = tracks.find(t => t.kind === "video") || null;
+    const audioTrack = tracks.find(t => t.kind === "audio") || null;
+    const room = new LK.Room({ adaptiveStream: false, dynacast: false });
+    try {
+      await room.connect(lkUrl, lkToken);
+      for(const t of tracks) await room.localParticipant.publishTrack(t);
+    } catch(e3) {
+      try { await room.disconnect(); } catch(_){}
+      try { tracks.forEach(t => t.stop()); } catch(_){}
+      if(token !== hostToken) return;
+      hostStarting = false; hostShareKey = null; hostShareTitle = "";
+      setLiveHostStatus("LiveKit 연결에 실패했어요: " + ((e3 && e3.message) || e3), "#dc2626");
+      return;
+    }
+    if(token !== hostToken){
+      try { await room.disconnect(); } catch(_){}
+      try { tracks.forEach(t => t.stop()); } catch(_){}
+      return;
+    }
+
+    hostStarting = false;
+    hostKey = key;
+    lkHost = { room, key, tracks, videoTrack, audioTrack, audioMuted: false, closing: false };
+
+    try {
+      await setDoc(doc(db, "streams", key), {
+        title, rawUrl: "live://" + key, videoId: "", mediaType: "live", isLive: true,
+        liveProvider: "livekit", roomName,
+        lat, lng, views: 0, owner, createdAt: serverTimestamp()
+      }, { merge: true });
+      await setDoc(doc(db, "live_rooms", key), { active: true, title, owner, provider: "livekit", roomName, startedAt: serverTimestamp() });
+    } catch(e4) {
+      try { await room.disconnect(); } catch(_){}
+      try { tracks.forEach(t => t.stop()); } catch(_){}
+      lkHost = null; hostKey = null; hostShareKey = null; hostShareTitle = "";
+      if(v){ try { v.srcObject = null; } catch(_){} }
+      if(token === hostToken) setLiveHostStatus(firestoreQuotaMsg(e4, "쓰기") || ("생방송 방을 열지 못했어요: " + ((e4 && e4.code) || (e4 && e4.message) || e4)), "#dc2626");
+      return;
+    }
+    if(token !== hostToken){   // 방을 여는 사이 종료를 눌렀으면 방을 다시 닫아 둠
+      try { await room.disconnect(); } catch(e){}
+      try { tracks.forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){}
+      try { await updateDoc(doc(db, "streams", key), { isLive: false }); } catch(e){}
+      try { await updateDoc(doc(db, "live_rooms", key), { active: false, endedAt: serverTimestamp() }); } catch(e){}
+      return;
+    }
+
+    if(v && videoTrack){
+      try { videoTrack.attach(v); v.muted = true; } catch(e){}
+      try { v.style.transform = liveFacing === "user" ? "scaleX(-1)" : "none"; } catch(e){}
+      try { const p = v.play(); if(p && p.catch) p.catch(() => {}); } catch(e){}
+    }
+    lkSetHostViewerCount(room);
+    setLiveHostStatus("🔴 생방 송출 중 · 이 장소 화면을 연 시청자가 실시간으로 볼 수 있어요. (동시 시청 최대 " + LIVEKIT_MAX_VIEWERS + "명)", "#dc2626");
+
+    room.on(LK.RoomEvent.ParticipantConnected, () => lkSetHostViewerCount(room));
+    room.on(LK.RoomEvent.ParticipantDisconnected, () => lkSetHostViewerCount(room));
+    room.on(LK.RoomEvent.Disconnected, () => {
+      if(lkHost && lkHost.room === room && !lkHost.closing) setLiveHostStatus("생방송 연결이 끊어졌어요. 다시 시도해 주세요.", "#dc2626");
+    });
+  }
+
+  async function switchLiveKitCamera(){
+    if(!lkHost) return;
+    const btn = $("liveSwitchCamBtn");
+    if(btn) btn.disabled = true;
+    setLiveHostStatus("카메라를 전환하는 중...", "#2563eb");
+    try {
+      const room = lkHost.room;
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      const cams = (devs || []).filter(d => d && d.kind === "videoinput" && d.deviceId);
+      if(cams.length < 2){ setLiveHostStatus("전환할 다른 카메라가 없어요. (이 기기에서는 카메라가 1개만 감지됨)", "#d97706"); return; }
+      let current = "";
+      try { current = await room.getActiveDevice("videoinput"); } catch(e) {}
+      const idx = cams.findIndex(c => c.deviceId === current);
+      const next = cams[(idx + 1) % cams.length];
+      await room.switchActiveDevice("videoinput", next.deviceId);
+      const label = String(next.label || "").toLowerCase();
+      liveFacing = /front|전면|user|selfie/.test(label) ? "user" : "environment";
+      const v = $("liveHostVideo");
+      if(v) v.style.transform = liveFacing === "user" ? "scaleX(-1)" : "none";
+      setLiveHostStatus(liveFacing === "user" ? "전면 카메라로 전환됐어요." : "후면 카메라로 전환됐어요.", "#16a34a");
+    } catch(e) {
+      setLiveHostStatus("카메라 전환 실패: " + liveMediaErrorMsg(e), "#dc2626");
+    } finally { if(btn) btn.disabled = false; }
+  }
+
+  function toggleLiveKitMute(){
+    if(!lkHost || !lkHost.audioTrack) return;
+    try {
+      if(lkHost.audioMuted){ lkHost.audioTrack.unmute(); lkHost.audioMuted = false; }
+      else { lkHost.audioTrack.mute(); lkHost.audioMuted = true; }
+      const b = $("liveMuteBtn");
+      if(b) b.textContent = lkHost.audioMuted ? "🔊 음소거 해제" : "🔇 음소거";
+      setLiveHostStatus(lkHost.audioMuted ? "마이크가 음소거됐어요. (영상은 계속 나갑니다)" : "마이크가 켜졌어요.", lkHost.audioMuted ? "#d97706" : "#16a34a");
+    } catch(e) {}
+  }
+
   function startLiveFromRegister(){
     if(hostKey || hostStarting){ alert("이미 생방송이 진행 중입니다."); return; }
     if(!selectedKey){ alert("먼저 지도에서 생방송할 위치를 선택해 주세요."); return; }
@@ -1759,18 +1971,27 @@ label.file-btn:active { transform: translateY(0); }
     const lng = (typeof window.tempLng === "number" && isFinite(window.tempLng)) ? window.tempLng : ((st && typeof st.lng === "number") ? st.lng : 126.9780);
     closeModal("broadcastModal");                       // 인페이지 카메라·임시 드래프트도 함께 정리됨
     try { sessionStorage.removeItem("nanumn_reg_draft"); } catch(e) {}
-    openLiveHost(key, title, lat, lng);
+    openLiveHostKit(key, title, lat, lng);
   }
 
   if($("startLiveBtn")) $("startLiveBtn").addEventListener("click", startLiveFromRegister);
   if($("liveStopBtn")) $("liveStopBtn").addEventListener("click", () => { stopLiveHost(); });
   if($("liveHostClose")) $("liveHostClose").addEventListener("click", () => { stopLiveHost(); });
-  if($("liveSwitchCamBtn")) $("liveSwitchCamBtn").addEventListener("click", switchLiveCamera);
+  if($("liveSwitchCamBtn")) $("liveSwitchCamBtn").addEventListener("click", () => { if(lkHost) switchLiveKitCamera(); else switchLiveCamera(); });
+  if($("liveMuteBtn")) $("liveMuteBtn").addEventListener("click", toggleLiveKitMute);
   if($("liveHostShareBtn")) $("liveHostShareBtn").addEventListener("click", function(){
     if(!hostKey || !hostShareKey){ flashHostShare("카메라 연결이 끝나면 공유할 수 있어요. 잠시만 기다려 주세요.", "#d97706"); return; }
     shareLiveRoom(hostKey, hostShareTitle, this);
   });
   window.addEventListener("pagehide", () => { if(hostKey) stopLiveHost(); });   // 탭을 닫거나 앱을 벗어나면 방송 종료
+  window.addEventListener("beforeunload", () => {   // 페이지를 닫는 순간에도 LiveKit 연결을 먼저 끊어 시청자에게 종료가 빨리 보이게 함
+    if(lkHost){
+      const h = lkHost; lkHost = null; h.closing = true;
+      try { h.room.removeAllListeners && h.room.removeAllListeners(); } catch(e){}
+      try { h.room.disconnect(); } catch(e){}
+      try { h.tracks.forEach(t => { try { t.stop(); } catch(e){} }); } catch(e){}
+    }
+  });
 
   window.startRegister = function(key, lat, lng){
     selectedKey = key;
@@ -2115,12 +2336,13 @@ label.file-btn:active { transform: translateY(0); }
     });
   }
 
-  // ===== 🔴 실시간 생방송 시청 (WebRTC P2P · Firestore 시그널링) =====
+  // ===== 🔴 실시간 생방송 시청 (WebRTC P2P · Firestore 시그널링) — 예전 P2P 항목 호환용 =====
   let liveViewer = null;        // { key, viewerId, pc, unsubAnswer, unsubHostCand, viewerRef, dead }
+  let liveKitViewer = null;     // { key, item, viewerId, room, hostIdentity, dead, unsubRoomDoc, hostTimer }
   let liveSoundBtn = null;
 
   function setLiveViewerMsg(lv, msg, color){
-    if(lv && (lv.dead || liveViewer !== lv)) return;
+    if(lv && (lv.dead || (liveViewer !== lv && liveKitViewer !== lv))) return;
     const el = $("liveViewerStatus");
     if(el){ el.textContent = msg || ""; el.style.color = color || "#2563eb"; }
   }
@@ -2138,6 +2360,9 @@ label.file-btn:active { transform: translateY(0); }
     if(liveSoundBtn) liveSoundBtn.textContent = v.muted ? "🔊 소리 켜기" : "🔇 소리 끄기";
     if(liveViewer && liveViewer.pc && liveViewer.pc.connectionState === "connected"){
       setLiveViewerMsg(liveViewer, v.muted ? "🔴 실시간 시청 중 (무음)" : "🔴 실시간 시청 중 (소리 켜짐)", "#dc2626");
+    }
+    if(liveKitViewer && liveKitViewer.hostIdentity && !liveKitViewer.dead){
+      setLiveViewerMsg(liveKitViewer, v.muted ? "🔴 실시간 시청 중 (무음)" : "🔴 실시간 시청 중 (소리 켜짐)", "#dc2626");
     }
   }
 
@@ -2260,6 +2485,7 @@ label.file-btn:active { transform: translateY(0); }
 
   function openLiveViewer(key, s){
     closeLiveViewer();
+    closeLiveKitViewer();
     const title = s.title || "현장 생방송";
     openPlayer(title,
       `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
@@ -2281,13 +2507,153 @@ label.file-btn:active { transform: translateY(0); }
     connectLiveViewer(lv);
   }
 
+  // ===== 🔴 실시간 생방송 시청 (LiveKit Cloud SFU · 동시 시청 최대 100명) =====
+  function closeLiveKitViewer(){
+    const lv = liveKitViewer;
+    liveKitViewer = null;
+    if(!lv) return;
+    lv.dead = true;
+    try { clearTimeout(lv.hostTimer); } catch(e){}
+    try { if(lv.unsubRoomDoc) lv.unsubRoomDoc(); } catch(e){}
+    if(lv.room){
+      try { lv.room.removeAllListeners && lv.room.removeAllListeners(); } catch(e){}
+      try { lv.room.disconnect(); } catch(e){}
+    }
+    const v = $("liveViewerVideo");
+    if(v){ try { v.pause(); } catch(e){} try { v.srcObject = null; } catch(e){} }
+  }
+
+  async function connectLiveKitViewer(lv){
+    const s = lv.item;
+    const roomName = s.roomName || lkRoomName(lv.key);
+    let LK, tk;
+    try {
+      LK = lkLib();
+      tk = await fetchLiveKitToken(roomName, "viewer", lv.viewerId, localStorage.getItem("userNickname") || "시청자");
+    } catch(e) {
+      if(lv.dead || liveKitViewer !== lv) return;
+      setLiveViewerMsg(lv, lkTokenErrorMsg(e), "#dc2626");
+      setLiveViewerEnded();
+      return;
+    }
+    if(lv.dead || liveKitViewer !== lv) return;
+
+    // 방송이 아직 진행 중인지 한 건만 확인 (Firestore 읽기 실패는 무시하고 LiveKit 연결로 확인)
+    let activeFlag = null;
+    try {
+      if(db){ const snap = await getDoc(doc(db, "live_rooms", lv.key)); if(snap.exists()) activeFlag = snap.data().active === true; }
+    } catch(e) {}
+    if(lv.dead || liveKitViewer !== lv) return;
+    if(activeFlag === false){
+      setLiveViewerMsg(lv, "생방송이 종료되었습니다.", "#dc2626");
+      setLiveViewerEnded();
+      return;
+    }
+
+    const room = new LK.Room();
+    lv.room = room;
+    const updateViewerCount = () => {
+      if(lv.dead) return;
+      const el = $("liveViewerCount");
+      if(el) el.textContent = "시청자 " + Math.max(0, room.numParticipants - 1) + "명";
+    };
+    const markEnded = () => {
+      if(lv.dead || liveKitViewer !== lv) return;
+      setLiveViewerMsg(lv, "생방송이 종료되었습니다.", "#dc2626");
+      setLiveViewerEnded();
+      const el = $("liveViewerCount"); if(el) el.textContent = "시청자 0명";
+    };
+    room.on(LK.RoomEvent.TrackSubscribed, (track, pub, participant) => {
+      if(lv.dead || liveKitViewer !== lv) return;
+      if(participant && participant.identity) lv.hostIdentity = participant.identity;
+      const el = $("liveViewerVideo");
+      if(el && track && track.attach){ try { track.attach(el); } catch(e){} }
+      try { const p = el && el.play(); if(p && p.catch) p.catch(() => {}); } catch(e){}
+      updateViewerCount();
+      const ve = $("liveViewerVideo");
+      setLiveViewerMsg(lv, "🔴 실시간 시청 중" + ((ve && ve.muted) ? " · 아래 '소리 켜기'를 누르면 소리가 나요." : ""), "#dc2626");
+    });
+    room.on(LK.RoomEvent.TrackUnsubscribed, (track) => {
+      if(lv.dead) return;
+      try { track && track.detach && track.detach(); } catch(e){}
+    });
+    room.on(LK.RoomEvent.ParticipantConnected, () => updateViewerCount());
+    room.on(LK.RoomEvent.ParticipantDisconnected, (participant) => {
+      if(lv.dead || liveKitViewer !== lv) return;
+      updateViewerCount();
+      if(participant && lv.hostIdentity && participant.identity === lv.hostIdentity){ lv.hostIdentity = null; markEnded(); }
+    });
+    room.on(LK.RoomEvent.Disconnected, () => { if(!lv.dead) markEnded(); });
+
+    try {
+      await room.connect(tk.url, tk.token);
+    } catch(e) {
+      if(lv.dead || liveKitViewer !== lv) return;
+      setLiveViewerMsg(lv, "실시간 방송에 연결하지 못했어요: " + ((e && e.message) || e), "#dc2626");
+      setLiveViewerEnded();
+      return;
+    }
+    if(lv.dead || liveKitViewer !== lv){ try { room.disconnect(); } catch(e){} return; }
+    updateViewerCount();
+    setLiveViewerMsg(lv, "방송에 연결됐어요. 호스트 영상을 기다리는 중...", "#2563eb");
+
+    try {
+      if(db){
+        lv.unsubRoomDoc = onSnapshot(doc(db, "live_rooms", lv.key), snap => {
+          if(lv.dead) return;
+          const d = snap.data();
+          if(d && d.active === false) markEnded();
+        }, () => {});
+      }
+    } catch(e) {}
+
+    lv.hostTimer = setTimeout(async () => {
+      if(lv.dead || liveKitViewer !== lv || lv.hostIdentity) return;
+      if(room.remoteParticipants && room.remoteParticipants.size > 0){
+        setLiveViewerMsg(lv, "방송 시작을 기다리는 중입니다...", "#2563eb");
+        return;
+      }
+      let active = null;
+      try { if(db){ const snap = await getDoc(doc(db, "live_rooms", lv.key)); if(snap.exists()) active = snap.data().active === true; } } catch(e) {}
+      if(lv.dead || liveKitViewer !== lv || lv.hostIdentity) return;
+      if(active === false) markEnded();
+      else setLiveViewerMsg(lv, "방송 시작을 기다리는 중입니다. 화면이 계속 나오지 않으면 방송이 종료된 것일 수 있어요.", "#d97706");
+    }, 8000);
+  }
+
+  function openLiveViewerKit(key, s){
+    closeLiveViewer();
+    closeLiveKitViewer();
+    const title = s.title || "현장 생방송";
+    openPlayer(title,
+      `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+         <span id="liveViewerBadge" class="live-pill">🔴 LIVE</span>
+         <span id="liveViewerCount" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:99px;">시청자 0명</span>
+         <span style="font-size:12px;font-weight:700;color:#64748b;">LiveKit 실시간 방송 · 동시 시청 최대 100명</span>
+       </div>
+       <video id="liveViewerVideo" autoplay playsinline muted controls style="width:100%;max-height:70vh;border-radius:12px;background:#000;"></video>
+       <div id="liveViewerStatus" class="help" style="margin-top:8px;font-weight:700;color:#2563eb;">연결 중...</div>`,
+      "",
+      [["🔊 소리 켜기", "btn-light", toggleLiveViewerSound],
+       ["📤 공유", "btn-light", () => shareLiveRoom(key, title, $("liveViewerShareBtn")), "liveViewerShareBtn"]]);
+    liveSoundBtn = $("playerActions") ? $("playerActions").querySelector("button") : null;
+    const lv = {
+      key, item: s,
+      viewerId: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      room: null, hostIdentity: null, dead: false, unsubRoomDoc: null, hostTimer: null
+    };
+    liveKitViewer = lv;
+    connectLiveKitViewer(lv);
+  }
+
   window.openWebLink = function(key){
     const s = streams[key];
     if(!s || !s.rawUrl) return;
     bumpViews(key);
-    if(s.mediaType === "live" || /^live:\/\//i.test(String(s.rawUrl || ""))){   // 🔴 실시간 생방송은 WebRTC P2P로 시청
+    if(s.mediaType === "live" || /^live:\/\//i.test(String(s.rawUrl || ""))){   // 🔴 실시간 생방송 시청 (LiveKit · 예전 P2P 항목은 호환 처리)
       if(map) map.closePopup();
-      openLiveViewer(key, s);
+      if(lkIsLiveKitItem(s)) openLiveViewerKit(key, s);
+      else openLiveViewer(key, s);
       return;
     }
     let url = s.rawUrl.trim();
@@ -2338,7 +2704,7 @@ label.file-btn:active { transform: translateY(0); }
       closeInPageCam();   // 브라우저 안 카메라가 열려 있으면 스트림을 정리합니다
       clearRegDraft();    // 취소·저장 완료 시 임시 드래프트를 지웁니다
     }
-    if(id === "playerModal") closeLiveViewer();   // 생방송 시청 연결·구독을 끄고 방에 남긴 내 문서를 지웁니다
+    if(id === "playerModal"){ closeLiveViewer(); closeLiveKitViewer(); }   // 생방송 시청 연결·구독을 끄고 방에 남긴 내 문서를 지웁니다
     $(id).style.display = "none";
     if(id === "playerModal"){
       $("playerBody").innerHTML = "";
